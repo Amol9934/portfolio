@@ -39,7 +39,7 @@ main{max-width:900px;margin:0 auto;padding:44px 24px 40px}
 .intro h1 b{font-weight:700}
 .intro .sub{color:var(--muted);font-size:16px;margin-bottom:22px;text-align:left}
 .intro p{margin-bottom:14px;text-align:justify;hyphens:auto}
-.portrait img{width:100%;height:auto;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 18%}
+.portrait img{width:100%;height:auto;border-radius:50%;aspect-ratio:1;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .contact{text-align:center;margin-top:14px;font-size:15px;line-height:1.9}
 .contact .mail{color:var(--muted);font-size:14px}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
@@ -68,6 +68,8 @@ h2 small{font-size:14px;font-weight:400;color:var(--faint);margin-left:8px}
 .entry .note{color:#c0392b;font-style:normal;font-weight:700}
 .entry .desc{margin:6px 0 4px;color:#333}
 .btns{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:15px}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--link);cursor:pointer}
+.lnk:hover{color:var(--hover)}
 .btns button{background:none;border:0;font:inherit;color:var(--link);cursor:pointer;padding:0}
 .btns button:hover{color:var(--hover)}
 .abs{display:none;margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg-soft);font-size:15px}
@@ -186,11 +188,11 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
       <p class="sub">B.Tech CSE, Siliguri Institute of Technology &nbsp;|&nbsp; Full Stack Developer Intern, Algoritmo Lab</p>
       <p>I am a final-year B.Tech student in Computer Science &amp; Engineering at <b>Siliguri Institute of Technology</b> (MAKAUT, West Bengal), graduating in June 2027. Since March 2026 I work as a Full Stack Developer Intern at <b>Algoritmo Lab</b>.</p>
       <p>At Algoritmo Lab I built <b>Proc Desk</b> for <b>RAAH Group</b> (headquartered in Singapore). It is a production AI workflow that reads supplier RFQ emails, matches suppliers with the Claude API, and drafts replies. A person approves every draft before it is sent. I also built and deployed <b>Sustanix</b>, an ESG consulting platform.</p>
-      <p>My research is about <b>verification</b>: cheap, reliable ways to check that something is genuine. I work on a lightweight protocol that lets a bank confirm a mobile app is authentic, on certificate verification with digital signatures and threshold key sharing, and on plausibility checks for medical IoT sensor data. I am looking for roles in software engineering, AI engineering and security research, and I am happy to talk about collaboration.</p>
+      <p>My research is about <b>verification</b>: cheap, reliable ways to check that something is genuine. I work on a lightweight protocol that lets a bank confirm a mobile app is authentic, on certificate verification with digital signatures and threshold key sharing, and on plausibility checks for medical IoT sensor data. I am also Senior Coordinator of the Computer Engineers’ Society at my department. I am looking for roles in software engineering, AI engineering and security research, and I am happy to talk about collaboration.</p>
       <p class="interests"><b>Interests:</b> applied cryptography · software integrity · AI workflows with human review · anomaly detection · edge computing</p>
     </div>
     <div class="portrait">
-      <img src="assets/img/portrait.jpg" alt="Portrait of Amol Kumar" width="1000" height="1500">
+      <img src="assets/img/portrait-square.jpg" alt="Portrait of Amol Kumar" width="600" height="600">
       <div class="contact">
         <div class="mail">revelamol [at] gmail [dot] com</div>
         <div class="links">
@@ -207,11 +209,15 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <h2 id="news">News</h2>
   <ul class="news">
     <li><span class="d">Now</span><span>Working on a <a href="#v2x">V2X network simulation</a>: V2V and V2I communication, roadside units (RSUs), and attacker models.</span></li>
+    <li><span class="d">2026</span><span>Wrote <i>“When AI Hacking Tools Get Hacked”</i>, an article on prompt-injection attacks against AI security agents, for the magazine of the Computer Engineers’ Society (CES), CSE Department, SIT. <button class="lnk" data-lb="assets/img/magazine-ces-article.jpg" data-cap="“When AI Hacking Tools Get Hacked” by Amol Kumar, CES club magazine, CSE Department, SIT.">[read]</button></span></li>
+    <li><span class="d">2026</span><span>Won the <b>Smart India Hackathon 2026</b> internal round at SIT, for the second year in a row.</span></li>
     <li><span class="d">Oct 2026</span><span>Attended <a href="#gallery">AWS Builder Center: Future Builders Connect</a> in Kolkata.</span></li>
     <li><span class="d">Mar 2026</span><span>Joined <b>Algoritmo Lab</b> as a Full Stack Developer Intern. Started work on Proc Desk for RAAH Group.</span></li>
     <li><span class="d">Feb 2026</span><span>Took part in the five-day <a href="#gallery">Workshop on Gravitational Waves &amp; LIGO-India</a> (SIT, University of North Bengal, sponsored by IUCAA Pune).</span></li>
     <li><span class="d">Jan 2026</span><span>Team TrustVitals won <b>2nd Runner-up</b> at SIT Ideathon 4.0. I was also event manager for the event.</span></li>
     <li><span class="d">Jun 2025</span><span>Received a Certificate of Recognition from the Head of the CSE Department for my work in the Computer Engineers’ Society.</span></li>
+    <li><span class="d">2025</span><span>Our CyberShield team was featured in the <b>Techno India Group magazine</b>: Amol Kumar, Bhaskar Kumar, Rohini Kumari and Masaddur Rahaman, mentored by Dr. Prasanta Kumar Roy. <button class="lnk" data-lb="assets/img/magazine-techno-india.jpg" data-cap="Techno India Group magazine on the team’s result at the National CyberShield Hackathon 2025.">[view]</button></span></li>
+    <li><span class="d">2025</span><span>Won the <b>Smart India Hackathon 2025</b> internal round at SIT.</span></li>
     <li><span class="d">2025</span><span>Our APK authenticity design reached the <b>Top 10</b> of 1,400+ teams at the National CyberShield Hackathon 2025. Final round at MANIT Bhopal.</span></li>
   </ul>
 
@@ -416,13 +422,20 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     <li><span class="y">2026</span><span><b>2nd Runner-up</b>, SIT Ideathon 4.0 (Team TrustVitals)</span></li>
     <li><span class="y">2025</span><span><b>Top 10 Finalist</b>, National CyberShield Hackathon 2025, among 1,400+ teams (final round at MANIT Bhopal)</span></li>
     <li><span class="y">2025</span><span><b>Certificate of Recognition</b>, Head of CSE Department, SIT, for the Computer Engineers’ Society 2024–25 session</span></li>
-    <li><span class="y">—</span><span><b>Winner (2 times)</b>, Smart India Hackathon, internal round, SIT</span></li>
+    <li><span class="y">2026</span><span><b>Winner</b>, Smart India Hackathon 2026, internal round, SIT</span></li>
+    <li><span class="y">2025</span><span><b>Winner</b>, Smart India Hackathon 2025, internal round, SIT</span></li>
   </ul>
 
   <h2 id="service">Service &amp; leadership</h2>
   <ul class="dot">
-    <li>Team Lead, Computer Engineers’ Society, CSE Department, SIT</li>
+    <li><b>Senior Coordinator</b>, Computer Engineers’ Society (CES), CSE Department, SIT</li>
     <li>Event Manager &amp; Technical Support, SIT Ideathon 4.0 (2026)</li>
+  </ul>
+
+  <h2 id="writing">Writing &amp; media</h2>
+  <ul class="plain">
+    <li><span class="when">2026</span><b>“When AI Hacking Tools Get Hacked”</b> <button class="lnk" data-lb="assets/img/magazine-ces-article.jpg" data-cap="“When AI Hacking Tools Get Hacked” by Amol Kumar, CES club magazine.">[read]</button><br><span class="role">Article, CES club magazine, CSE Department, SIT. How prompt injection can turn AI security agents against the systems they test, and why it is hard to fix.</span></li>
+    <li><span class="when">2025</span><b>Techno India Group magazine</b> <button class="lnk" data-lb="assets/img/magazine-techno-india.jpg" data-cap="Techno India Group magazine on the National CyberShield Hackathon 2025.">[view]</button><br><span class="role">Feature on our team’s result at the National CyberShield Hackathon 2025.</span></li>
   </ul>
 
   <h2 id="certs">Certifications</h2>
@@ -495,7 +508,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   const items = [...document.querySelectorAll('[data-lb]')];
   const lb = document.getElementById('lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-t');
   let cur = 0;
-  const show = i => { cur = (i + items.length) % items.length; const it = items[cur]; img.src = it.dataset.lb; img.alt = it.querySelector('img').alt; cap.textContent = it.dataset.cap || ''; };
+  const show = i => { cur = (i + items.length) % items.length; const it = items[cur]; img.src = it.dataset.lb; img.alt = (it.querySelector('img') || {}).alt || it.dataset.cap; cap.textContent = it.dataset.cap || ''; };
   items.forEach((it, i) => it.addEventListener('click', () => { show(i); lb.showModal(); }));
   document.getElementById('lb-c').onclick = () => lb.close();
   document.getElementById('lb-p').onclick = () => show(cur - 1);
