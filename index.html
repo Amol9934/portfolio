@@ -3,825 +3,849 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amol Kumar — Technical Portfolio</title>
-<meta name="description" content="Amol Kumar — software engineer and security researcher. Production AI workflows (RAAH Group, Sustanix) and research on APK authenticity, credential verification and physiological data plausibility.">
-<meta name="theme-color" content="#f4f1ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f1ea'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23161513'%3EA%3C/text%3E%3Crect x='14' y='50' width='36' height='3' fill='%23a8231a'/%3E%3C/svg%3E">
+<title>Amol Kumar</title>
+<meta name="description" content="Amol Kumar — final-year B.Tech CSE student at SIT Siliguri and Full Stack Developer Intern at Algoritmo Lab. Research on verification: APK authenticity, certificate verification, and medical sensor data plausibility.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231772d0'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#f4f1ea; --paper-2:#ece7dc; --paper-3:#e3dccd;
-  --ink:#161513; --ink-2:#47443d; --ink-3:#78746a;
-  --rule:#d3ccbd; --red:#a8231a;
-  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
-  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
-  --col:660px; --gut:44px; --side:250px;
-}
+:root{--text:#222;--muted:#666;--faint:#999;--line:#e5e5e5;--link:#1772d0;--hover:#f09228;--bg-soft:#f7f7f7;--hl:#fffbe6}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--paper);color:var(--ink);font:18px/1.62 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"onum" 1,"kern" 1}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:16px/1.6 'Lato',Verdana,Helvetica,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover,a:focus{color:var(--hover)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 img{display:block;max-width:100%}
-a{color:inherit;text-decoration:underline;text-decoration-color:rgba(168,35,26,.45);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .2s}
-a:hover{text-decoration-color:var(--red)}
-::selection{background:#e7c9b8}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;font-feature-settings:normal}
-.skip{position:absolute;left:-999px;top:6px;z-index:300;background:var(--ink);color:var(--paper);padding:6px 12px}
-.skip:focus{left:8px}
+.skip{position:absolute;left:-999px;top:6px;background:#000;color:#fff;padding:6px 10px;z-index:99}
+.skip:focus{left:8px;color:#fff}
 
-/* ---------- Running head ---------- */
-.head{position:fixed;inset:0 0 auto;z-index:50;height:48px;background:rgba(244,241,234,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.head-in{max-width:1240px;margin:0 auto;height:100%;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.head .l{display:flex;gap:18px;align-items:center;color:var(--ink-2)}
-.head .l b{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);letter-spacing:0}
-#running{color:var(--ink-3)}
-.head .r{display:flex;gap:18px}
-.head .r a{text-decoration:none;color:var(--ink-2)}
-.head .r a:hover{color:var(--red)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav-in{max-width:900px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav .home{font-weight:700;color:var(--text);font-size:17px}
+.nav .home span{font-weight:400}
+.nav ul{list-style:none;display:flex;gap:22px}
+.nav ul a{color:var(--muted);font-size:15px;text-transform:lowercase}
+.nav ul a:hover,.nav ul a.on{color:var(--link)}
 
-/* ---------- Page grid ---------- */
-.page{max-width:1240px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px}
-.toc{position:sticky;top:96px;align-self:start;padding-top:8px}
-.toc p{color:var(--ink-3);margin-bottom:12px;text-transform:uppercase}
-.toc ol{list-style:none;border-left:1px solid var(--rule)}
-.toc a{display:flex;gap:10px;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:14.5px;line-height:1.35;color:var(--ink-3);text-decoration:none;transition:color .2s,border-color .2s}
-.toc a span{font-family:var(--mono);font-size:11.5px;min-width:16px;padding-top:2px}
-.toc a:hover{color:var(--ink)}
-.toc a.on{color:var(--ink);border-left-color:var(--red)}
-.doc{max-width:calc(var(--col) + var(--gut) + var(--side));padding:120px 0 80px}
-.col{max-width:var(--col)}
+main{max-width:900px;margin:0 auto;padding:44px 24px 40px}
 
-/* ---------- Title block ---------- */
-.kicker{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-3);padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:40px;text-transform:uppercase}
-h1{font-size:clamp(46px,7vw,78px);font-weight:700;line-height:1;letter-spacing:-.025em;margin-bottom:18px}
-.deck{font-size:clamp(21px,2.4vw,26px);font-style:italic;line-height:1.35;color:var(--ink-2);margin-bottom:28px;max-width:30em}
-.authors{font-size:17px;line-height:1.55;margin-bottom:6px}
-.authors sup,.aff sup{font-family:var(--mono);font-size:10px;color:var(--red);margin-left:1px}
-.aff{font-size:15.5px;color:var(--ink-2);line-height:1.6}
-.access{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.access a{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink)}
-.access a b{color:var(--red);font-weight:500}
-.access a:hover{color:var(--red)}
-.abstract{margin-top:36px}
-.abstract h2,.kw b{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.abstract h2{margin-bottom:8px}
-.abstract p{font-size:17.5px;text-align:justify;hyphens:auto}
-.kw{margin-top:14px;font-size:15.5px;color:var(--ink-2)}
-.kw b{margin-right:8px;color:var(--ink)}
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 230px;gap:44px;align-items:start}
+.intro h1{font-size:38px;font-weight:400;line-height:1.15;margin-bottom:4px}
+.intro h1 b{font-weight:700}
+.intro .sub{color:var(--muted);font-size:16px;margin-bottom:22px;text-align:left}
+.intro p{margin-bottom:14px;text-align:justify;hyphens:auto}
+.portrait img{width:100%;height:auto;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 18%}
+.contact{text-align:center;margin-top:14px;font-size:15px;line-height:1.9}
+.contact .mail{color:var(--muted);font-size:14px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
 
-/* ---------- Sections ---------- */
-.sec{padding-top:72px}
-.sec>h2{font-size:31px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin-bottom:22px;display:flex;gap:18px;align-items:baseline}
-h2 .n,h3 .n{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--red);min-width:28px}
-h3{font-size:22px;font-weight:600;line-height:1.3;margin:44px 0 14px;display:flex;gap:14px;align-items:baseline}
-h3 .n{font-size:13px;min-width:32px}
-h4{font-size:18px;font-weight:600;font-style:italic;margin:26px 0 6px}
-p{margin-bottom:16px}
-.col p{hyphens:auto}
-.lead{font-size:19.5px;line-height:1.55}
-ul.l,ol.l{margin:0 0 18px 1.3em}
-ul.l li,ol.l li{margin-bottom:7px;padding-left:4px}
-ol.l li::marker{font-family:var(--mono);font-size:13px;color:var(--red)}
-ul.l li::marker{color:var(--red)}
-.meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--ink-3);margin:-4px 0 18px}
-.status{display:inline-flex;align-items:center;gap:7px;color:var(--red)}
-.status::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
-em.k{font-style:italic}
-.math{font-family:var(--serif);font-style:italic;white-space:nowrap}
+/* sections */
+h2{font-size:22px;font-weight:700;margin:46px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 small{font-size:14px;font-weight:400;color:var(--faint);margin-left:8px}
+.interests{color:var(--muted);margin-top:-2px}
+.interests b{color:var(--text)}
 
-/* ---------- Sidenotes ---------- */
-.sn{float:right;clear:right;width:var(--side);margin:4px calc(-1 * (var(--side) + var(--gut))) 18px 0;font-size:14px;line-height:1.5;color:var(--ink-2);position:relative}
-.sn b.i,.snr{font-family:var(--mono);font-size:10.5px;color:var(--red);font-weight:500}
-.snr{vertical-align:super;line-height:0;margin-left:1px}
-.sn b.i{margin-right:6px}
-.sn .h{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
-.sn.box{border-top:2px solid var(--ink);padding-top:10px}
-.sn.box dl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)}
-.sn.box dt{color:var(--ink-3)}
-.sn.box dd{font-weight:600;color:var(--ink);text-align:right}
+/* news */
+.news{list-style:none}
+.news li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:5px 0}
+.news .d{font-weight:700;color:var(--text);white-space:nowrap}
 
-/* ---------- Figures & tables ---------- */
-figure{margin:30px 0}
-figure.wide,.rec,footer.end{width:calc(100% + var(--gut) + var(--side))}
-.doc>figure.wide{width:100%}
-figcaption{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:10px;max-width:var(--col)}
-figcaption b{color:var(--ink);font-weight:700}
-.frame{border:1px solid var(--rule);background:var(--paper-2)}
-.fig-3d{position:relative;height:470px;cursor:grab;touch-action:pan-y;overflow:hidden}
-.fig-3d:active{cursor:grabbing}
-.fig-3d canvas{display:block;width:100%;height:100%}
-.fig-3d .lab{position:absolute;left:0;top:0;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);pointer-events:none;white-space:nowrap}
-.fig-3d .lab.ax{color:var(--ink);font-weight:500}
-.fig-3d .hint{position:absolute;right:12px;bottom:10px;color:var(--ink-3)}
-.fig-3d .legend{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:4px;color:var(--ink-2)}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle}
-.legend i.dash{border-radius:0;height:0;width:16px;border-top:1.5px dashed var(--ink);margin-right:5px}
-.fig-3d .fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-3);font-family:var(--mono);font-size:13px}
-svg.dia{display:block;width:100%;height:auto}
-svg.dia text{font-family:'Source Serif 4',Georgia,serif;fill:#161513}
-svg.dia .m{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#47443d}
-svg.dia .r{fill:#a8231a}
-table.bt{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45;margin:6px 0 4px;font-feature-settings:"lnum" 1,"tnum" 1}
-table.bt caption{caption-side:top;text-align:left;font-size:15px;color:var(--ink-2);margin-bottom:8px}
-table.bt caption b{color:var(--ink)}
-table.bt th,table.bt td{text-align:left;padding:8px 12px 8px 0;vertical-align:top}
-table.bt thead th{font-weight:600;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
-table.bt:not(:has(thead)) tbody tr:first-child td{border-top:2px solid var(--ink)}
-table.bt tbody tr:last-child td{border-bottom:2px solid var(--ink)}
-table.bt td.num,table.bt th.num{text-align:right;padding-right:0;padding-left:16px;white-space:nowrap}
-table.bt tr.tot td{border-top:1px solid var(--ink);font-weight:600}
-.toggles{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px 0}
-.toggles label{font-family:var(--mono);font-size:12px;border:1px solid var(--rule);background:var(--paper);padding:4px 11px;cursor:pointer;user-select:none;color:var(--ink-3)}
-.toggles input{position:absolute;opacity:0;pointer-events:none}
-.toggles label:has(input:checked){border-color:var(--ink);color:var(--ink)}
-.toggles label:has(input:checked)::before{content:'✓ ';color:var(--red)}
-.toggles label:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
-#plaus{display:block;width:100%;height:300px}
+/* entries (research + projects) */
+.entry{display:grid;grid-template-columns:180px 1fr;gap:22px;padding:18px 10px;margin:0 -10px;border-radius:6px}
+.entry.hl{background:var(--hl)}
+.thumb{width:180px;height:124px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg-soft);cursor:zoom-in;padding:0;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.svg{cursor:default;display:grid;place-items:center}
+.thumb.svg svg{width:100%;height:100%}
+.entry .t{font-weight:700;font-size:16.5px;line-height:1.4;display:block;margin-bottom:2px}
+.entry .au{margin-bottom:2px}
+.entry .v{font-style:italic;color:var(--muted)}
+.entry .note{color:#c0392b;font-style:normal;font-weight:700}
+.entry .desc{margin:6px 0 4px;color:#333}
+.btns{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:15px}
+.btns button{background:none;border:0;font:inherit;color:var(--link);cursor:pointer;padding:0}
+.btns button:hover{color:var(--hover)}
+.abs{display:none;margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg-soft);font-size:15px}
+.abs.open{display:block}
+.abs p{margin-bottom:8px}
+.abs ol,.abs ul{margin:0 0 8px 20px}
+.abs li{margin-bottom:3px}
+.abs figure{margin:12px 0 6px}
+.abs figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.abs svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px}
+.abs svg text{font-family:Lato,Arial,sans-serif}
+table.sz{border-collapse:collapse;width:100%;margin:6px 0 8px;font-size:14.5px;background:#fff}
+table.sz th,table.sz td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+table.sz th{background:#efefef}
+table.sz td.n{text-align:right;white-space:nowrap}
+table.sz tr.tot td{font-weight:700}
 
-/* ---------- Record ---------- */
-.rec{border-top:2px solid var(--ink)}
-.entry{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:26px 0 28px;border-bottom:1px solid var(--rule)}
-.entry .when{color:var(--ink-3);line-height:1.5;padding-top:5px}
-.entry h3{margin:0 0 2px;font-size:21px;display:block}
-.entry .res{font-style:italic;color:var(--red);margin-bottom:8px;font-size:17px}
-.entry p{font-size:16.5px;color:var(--ink-2);max-width:var(--col);margin-bottom:12px}
-.plates{display:flex;flex-wrap:wrap;gap:8px}
-.pl{position:relative;height:132px;padding:0;border:1px solid var(--rule);background:var(--paper-3);cursor:zoom-in;overflow:hidden;flex:0 0 auto}
-.pl img{height:100%;width:auto;filter:saturate(.88) contrast(1.02);transition:filter .3s,transform .5s}
-.pl:hover img{filter:none;transform:scale(1.03)}
-.pl .pn{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-top:1px solid var(--rule);border-right:1px solid var(--rule)}
-.pl.full{height:auto;width:100%}
-.pl.full img{width:100%;height:auto}
+/* lists */
+ul.plain{list-style:none}
+ul.plain>li{padding:7px 0}
+ul.plain .when{color:var(--muted);float:right;margin-left:12px;font-size:15px}
+ul.plain .role{color:#444}
+ul.awards{list-style:none}
+ul.awards li{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:4px 0}
+ul.awards .y{color:var(--muted)}
+ul.dot{margin-left:20px}
+ul.dot li{padding:2px 0}
 
-/* ---------- Bio ---------- */
-.bio{overflow:hidden}
-.bio .ph{float:left;width:128px;height:auto;margin:6px 20px 8px 0;border:1px solid var(--rule)}
-.bio p{text-align:justify;hyphens:auto;font-size:17px}
-.refs{list-style:none;counter-reset:ref;font-size:15.5px}
-.refs li{counter-increment:ref;display:grid;grid-template-columns:34px 1fr;padding:5px 0}
-.refs li::before{content:'[' counter(ref) ']';font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px}
-footer.end{margin-top:56px;padding-top:14px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-3)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gal button{padding:0;border:0;background:var(--bg-soft);aspect-ratio:1;overflow:hidden;cursor:zoom-in;border-radius:4px;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.05)}
+.gal-note{color:var(--muted);font-size:14.5px;margin-bottom:10px}
 
-/* ---------- Lightbox ---------- */
+footer{max-width:900px;margin:30px auto 0;padding:18px 24px 40px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* lightbox */
 dialog#lb{border:0;background:transparent;width:100vw;height:100vh;max-width:none;max-height:none}
-dialog#lb::backdrop{background:rgba(18,17,15,.93)}
-.lb-in{height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:28px 28px 20px}
-.lb-in img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain}
-.lb-bar{width:100%;max-width:980px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:14px;color:#e9e4d9;font-size:15.5px}
-.lb-bar .mono{color:#b9b2a3;margin-right:10px}
-.lb-btns{display:flex;gap:6px;flex-shrink:0}
-.lb-btns button{font-family:var(--mono);font-size:12px;background:none;color:#e9e4d9;border:1px solid #6d675c;padding:7px 12px;cursor:pointer}
-.lb-btns button:hover{border-color:#e9e4d9}
+dialog#lb::backdrop{background:rgba(0,0,0,.88)}
+.lb-in{height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:24px}
+.lb-in img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain}
+.lb-bar{width:100%;max-width:960px;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#eee;padding-top:12px;font-size:15px}
+.lb-bar button{background:none;border:1px solid #777;color:#eee;padding:5px 12px;border-radius:4px;cursor:pointer;font:inherit;font-size:14px;margin-left:6px}
+.lb-bar button:hover{border-color:#fff}
 
-/* ---------- Responsive ---------- */
-@media(max-width:1180px){
-  .page{grid-template-columns:1fr;gap:0}
-  .toc{display:none}
-  .doc{max-width:var(--col);margin:0 auto}
-  figure.wide,.rec,footer.end{width:100%}
-  .sn{float:none;width:auto;margin:6px 0 20px;padding:10px 0 10px 14px;border-left:2px solid var(--rule)}
-  .sn.box{border-top:0;border-left:2px solid var(--ink)}
-  #running{display:none}
-}
-@media(max-width:640px){
-  body{font-size:17px}
-  .page,.head-in{padding:0 18px}
-  .head .l span.mono{display:none}
-  .head .r{gap:12px}
-  .doc{padding-top:92px}
-  .entry{grid-template-columns:1fr;gap:6px}
-  .pl{height:100px}
-  .fig-3d{height:360px}
-  .abstract p,.bio p{text-align:left}
-  table.bt{font-size:14.5px}
-  .bio .ph{width:96px}
+/* 3D simulations */
+.sim{grid-column:1/-1;margin-top:4px;border:1px solid #d9dee4;border-radius:6px;overflow:hidden;background:#fff}
+.sim-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.sim-bar b{margin-right:6px;font-size:14px}
+.sim-bar button{border:1px solid #ccd3db;background:#fff;border-radius:4px;padding:3px 10px;font:inherit;font-size:13.5px;color:#333;cursor:pointer}
+.sim-bar button:hover{border-color:var(--link);color:var(--link)}
+.sim-bar button[aria-pressed="true"]{background:var(--link);border-color:var(--link);color:#fff}
+.sim-bar .sp{flex:1}
+.sim-stage{position:relative;height:460px;background:linear-gradient(#fbfcfd,#e9edf1);cursor:grab;touch-action:pan-y;overflow:hidden}
+.sim-stage:active{cursor:grabbing}
+.sim-stage canvas{display:block;width:100%;height:100%}
+.sim-panel{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.93);border:1px solid #dde2e7;border-radius:4px;padding:6px 10px;font-size:13px;line-height:1.55;pointer-events:none;font-variant-numeric:tabular-nums;min-width:170px}
+.sim-panel div{display:flex;justify-content:space-between;gap:14px}
+.sim-panel b{font-weight:700}
+.sim-legend{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.93);border:1px solid #dde2e7;border-radius:4px;padding:6px 10px;font-size:12.5px;line-height:1.7;pointer-events:none}
+.sim-legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:7px;border-radius:2px}
+.sim-legend i.dot{width:9px;height:9px;border-radius:50%;margin-right:10px}
+.sim-step{position:absolute;left:10px;bottom:10px;right:10px;max-width:620px;background:rgba(255,255,255,.95);border:1px solid #dde2e7;border-left:3px solid var(--link);border-radius:4px;padding:6px 10px;font-size:14px;pointer-events:none}
+.sim-step small{display:block;color:var(--muted);font-size:12px}
+.sim-hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:var(--faint);pointer-events:none}
+.sim-cap{padding:8px 12px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+.lab3{position:absolute;left:0;top:0;font-size:12px;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:3px;white-space:nowrap;pointer-events:none;color:#222;border:1px solid #dde2e7;will-change:transform}
+.lab3.bad{color:#fff;background:#c0392b;border-color:#c0392b}
+.lab3.good{color:#fff;background:#2e9d5b;border-color:#2e9d5b}
+.lab3.pk{background:#1772d0;color:#fff;border-color:#1772d0}
+.sim-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+
+@media(max-width:720px){
+  .sim-stage{height:360px}
+  .sim-panel{font-size:11.5px;min-width:0;padding:4px 7px}
+  .sim-legend{display:none}
+  .sim-step{font-size:13px;max-width:none}
+  .sim-hint{display:none}
+  .nav ul{gap:14px}.nav ul li.hide-sm{display:none}
+  .intro{grid-template-columns:1fr;gap:22px}
+  .portrait{order:-1;max-width:190px;margin:0 auto}
+  .intro h1{font-size:32px;text-align:center}.sub{text-align:center}
+  .intro p{text-align:left}
+  .entry{grid-template-columns:1fr;gap:12px}
+  .thumb{width:100%;height:180px}
+  .news li{grid-template-columns:1fr;gap:0}
+  ul.plain .when{float:none;display:block;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{
-  .head,.toc,.toggles,.fig-3d .hint{display:none}
-  .page{display:block}.doc{padding-top:0}
-  body{font-size:11pt}
-  .entry,figure,table{break-inside:avoid}
-}
 </style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-<a class="skip" href="#abstract">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="head">
-  <div class="head-in">
-    <div class="l"><b>A. Kumar</b><span class="mono">Technical Portfolio</span><span class="mono" id="running" aria-hidden="true"></span></div>
-    <nav class="r mono" aria-label="Quick links">
-      <a href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-      <a href="https://github.com/Amol9934" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:revelamol@gmail.com">Email</a>
-    </nav>
+<header class="nav">
+  <div class="nav-in">
+    <a class="home" href="#top"><b>Amol</b> <span>Kumar</span></a>
+    <ul id="navlinks">
+      <li><a href="#about">about</a></li>
+      <li><a href="#news">news</a></li>
+      <li><a href="#research">research</a></li>
+      <li class="hide-sm"><a href="#experience">experience</a></li>
+      <li class="hide-sm"><a href="#awards">awards</a></li>
+      <li><a href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener">cv</a></li>
+    </ul>
   </div>
 </header>
 
-<div class="page">
-  <aside class="toc" aria-label="Contents">
-    <p class="mono">Contents</p>
-    <ol id="toc">
-      <li><a href="#abstract"><span>—</span>Abstract</a></li>
-      <li><a href="#intro"><span>1</span>Introduction</a></li>
-      <li><a href="#industry"><span>2</span>Industry work</a></li>
-      <li><a href="#research"><span>3</span>Research</a></li>
-      <li><a href="#record"><span>4</span>Record</a></li>
-      <li><a href="#service"><span>5</span>Service</a></li>
-      <li><a href="#education"><span>6</span>Education</a></li>
-      <li><a href="#skills"><span>7</span>Methods &amp; tools</a></li>
-      <li><a href="#author"><span>8</span>About the author</a></li>
-      <li><a href="#refs"><span>—</span>References</a></li>
-    </ol>
-  </aside>
-
-  <main class="doc" id="main">
-    <div class="kicker mono"><span>Technical portfolio · Working paper No. 2026-12</span><span>Revised December 2026</span></div>
-    <div class="col">
-      <h1>Amol Kumar</h1>
-      <p class="deck">Production AI systems in industry, and research on verifying what is easy to fake: software, documents and sensor data.</p>
-
-      <aside class="sn box" aria-label="At a glance">
-        <span class="h">At a glance</span>
-        <dl>
-          <div><dt>Production systems</dt><dd>2</dd></div>
-          <div><dt>Manuscripts in prep.</dt><dd>2</dd></div>
-          <div><dt>CyberShield 2025</dt><dd>Top 10</dd></div>
-          <div><dt>Field of teams</dt><dd>1,400+</dd></div>
-          <div><dt>CGPA</dt><dd>8.11 / 10</dd></div>
-        </dl>
-      </aside>
-
-      <p class="authors"><b>Amol Kumar</b><sup>1,2</sup></p>
-      <p class="aff"><sup>1</sup>Algoritmo Lab — Full Stack Developer Intern, March 2026 – present<br>
-        <sup>2</sup>Siliguri Institute of Technology (MAKAUT) — B.Tech, Computer Science &amp; Engineering, 2023 – 2027<br>
-        Correspondence: <a href="mailto:revelamol@gmail.com">revelamol@gmail.com</a> · Bounsi, Banka, Bihar, India</p>
-
-      <div class="access">
-        <a href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener"><b>[PDF]</b> Résumé</a>
-        <a href="https://github.com/Amol9934" target="_blank" rel="noopener"><b>[Code]</b> GitHub</a>
-        <a href="https://www.linkedin.com/in/amol-kumar-3522a6330" target="_blank" rel="noopener"><b>[Profile]</b> LinkedIn</a>
-        <a href="mailto:revelamol@gmail.com"><b>[Mail]</b> Contact</a>
-      </div>
-
-      <section class="abstract" id="abstract" data-title="Abstract">
-        <h2>Abstract</h2>
-        <p>I am a final-year Computer Science student with more than eight months of industry experience building production web applications and AI workflows. At Algoritmo Lab I built <em class="k">Proc Desk</em> for the Singapore-headquartered RAAH Group: a system that reads supplier RFQ emails, matches suppliers with the Claude API, and drafts replies that a person must approve before they are sent. My research asks one question across three domains — <em class="k">how can a system cheaply prove that something is genuine?</em> I study it for mobile banking apps (a hash-and-signature protocol whose prototype exchanges 332 bytes in total), for academic certificates (RSA signatures with threshold key sharing, QR and OCR), and for medical IoT sensors (rule layers plus ML anomaly detection, under 200 ms at the edge). This page reports the systems, the methods, the measured results, and the open questions.</p>
-        <p class="kw"><b>Keywords</b>AI workflows · human-in-the-loop · applied cryptography · RSA · SHA-256 · secret sharing · anomaly detection · edge computing</p>
-      </section>
+<main id="main">
+  <!-- ===== ABOUT ===== -->
+  <section class="intro" id="about">
+    <div id="top">
+      <h1><b>Amol</b> Kumar</h1>
+      <p class="sub">B.Tech CSE, Siliguri Institute of Technology &nbsp;|&nbsp; Full Stack Developer Intern, Algoritmo Lab</p>
+      <p>I am a final-year B.Tech student in Computer Science &amp; Engineering at <b>Siliguri Institute of Technology</b> (MAKAUT, West Bengal), graduating in June 2027. Since March 2026 I work as a Full Stack Developer Intern at <b>Algoritmo Lab</b>.</p>
+      <p>At Algoritmo Lab I built <b>Proc Desk</b> for <b>RAAH Group</b> (headquartered in Singapore). It is a production AI workflow that reads supplier RFQ emails, matches suppliers with the Claude API, and drafts replies. A person approves every draft before it is sent. I also built and deployed <b>Sustanix</b>, an ESG consulting platform.</p>
+      <p>My research is about <b>verification</b>: cheap, reliable ways to check that something is genuine. I work on a lightweight protocol that lets a bank confirm a mobile app is authentic, on certificate verification with digital signatures and threshold key sharing, and on plausibility checks for medical IoT sensor data. I am looking for roles in software engineering, AI engineering and security research, and I am happy to talk about collaboration.</p>
+      <p class="interests"><b>Interests:</b> applied cryptography · software integrity · AI workflows with human review · anomaly detection · edge computing</p>
     </div>
-
-    <figure class="wide" id="fig1">
-      <div class="frame fig-3d" id="fig3d" role="img" aria-label="Interactive 3D scatter plot of synthetic sensor readings with an implausibility box">
-        <canvas id="c3d"></canvas>
-        <div class="legend mono">
-          <span><i style="background:var(--ink)"></i>plausible reading</span>
-          <span><i style="background:var(--red)"></i>flagged by limit layer</span>
-          <span><i class="dash"></i>physiological limits</span>
+    <div class="portrait">
+      <img src="assets/img/portrait.jpg" alt="Portrait of Amol Kumar" width="1000" height="1500">
+      <div class="contact">
+        <div class="mail">revelamol [at] gmail [dot] com</div>
+        <div class="links">
+          <a href="mailto:revelamol@gmail.com">Email</a>
+          <a href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener">CV</a>
+          <a href="https://github.com/Amol9934" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/amol-kumar-3522a6330" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-        <span class="hint mono">drag to rotate</span>
       </div>
-      <figcaption><b>Fig. 1.</b> Readings from three sensors in one space: heart rate, SpO₂ and skin temperature. The dashed box is the physiological-limit layer of the plausibility engine (§3.2). Red points fall outside it — for example SpO₂ above 100%, or a heart rate of zero from a detached lead. <i>Synthetic data for illustration — not patient data, and not the engine’s ML layer.</i></figcaption>
-    </figure>
+    </div>
+  </section>
 
-    <!-- ================= 1 INTRODUCTION ================= -->
-    <section class="sec col" id="intro" data-title="§1 Introduction">
-      <h2><span class="n">1</span>Introduction</h2>
-      <p class="lead">Most of my work starts from a practical worry: <em class="k">what if this input is wrong?</em> An email may ask for a product the database does not have. An app may look like a bank app and not be one. A sensor may report a pulse of zero because it fell off the wrist.</p>
-      <p>I deal with this worry in two ways. In industry, I design systems where an AI model does the slow work and a person keeps the final decision. In research, I look for checks that are small enough to run on a phone or an edge device, and strict enough to trust.</p>
-      <p>This page has the following parts:</p>
-      <ol class="l">
-        <li>Two production systems built at Algoritmo Lab, with architecture and design decisions (§2).</li>
-        <li>Three research lines on verification, with methods, numbers and status (§3).</li>
-        <li>A dated record of competitions and events, with photographs as plates (§4).</li>
-        <li>Service, education, tools, and a short biography (§5–§8).</li>
-      </ol>
-    </section>
+  <!-- ===== NEWS ===== -->
+  <h2 id="news">News</h2>
+  <ul class="news">
+    <li><span class="d">Now</span><span>Working on a <a href="#v2x">V2X network simulation</a>: V2V and V2I communication, roadside units (RSUs), and attacker models.</span></li>
+    <li><span class="d">Oct 2026</span><span>Attended <a href="#gallery">AWS Builder Center: Future Builders Connect</a> in Kolkata.</span></li>
+    <li><span class="d">Mar 2026</span><span>Joined <b>Algoritmo Lab</b> as a Full Stack Developer Intern. Started work on Proc Desk for RAAH Group.</span></li>
+    <li><span class="d">Feb 2026</span><span>Took part in the five-day <a href="#gallery">Workshop on Gravitational Waves &amp; LIGO-India</a> (SIT, University of North Bengal, sponsored by IUCAA Pune).</span></li>
+    <li><span class="d">Jan 2026</span><span>Team TrustVitals won <b>2nd Runner-up</b> at SIT Ideathon 4.0. I was also event manager for the event.</span></li>
+    <li><span class="d">Jun 2025</span><span>Received a Certificate of Recognition from the Head of the CSE Department for my work in the Computer Engineers’ Society.</span></li>
+    <li><span class="d">2025</span><span>Our APK authenticity design reached the <b>Top 10</b> of 1,400+ teams at the National CyberShield Hackathon 2025. Final round at MANIT Bhopal.</span></li>
+  </ul>
 
-    <!-- ================= 2 INDUSTRY ================= -->
-    <section class="sec col" id="industry" data-title="§2 Industry work">
-      <h2><span class="n">2</span>Industry work</h2>
-      <p>Both systems below were built at Algoritmo Lab, working directly with client teams. I took them from requirements to deployment, and both went live within eight months.</p>
+  <!-- ===== RESEARCH ===== -->
+  <h2 id="research">Research <small>ongoing work, manuscripts in preparation and research projects</small></h2>
 
-      <h3><span class="n">2.1</span>Proc Desk — an AI workflow for supplier RFQs, RAAH Group</h3>
-      <p class="meta mono"><span class="status">In production</span><span>Client: RAAH Group, Singapore HQ</span><span>2026</span></p>
-      <aside class="sn"><span class="h">Stack</span>Next.js · Supabase (PostgreSQL) · Make.com · Microsoft Graph REST API · Claude API</aside>
-      <p><b>Problem.</b> RAAH Group’s procurement team gets requests for quotation (RFQs) by email. Each one had to be read, matched with the right suppliers from a standard product list, and answered by hand. The work is slow and repetitive, and any mistake reaches an outside supplier.</p>
-      <p><b>System.</b> Proc Desk joins four services into one flow (Fig. 2). The Microsoft Graph API reads new RFQ emails. A Make.com scenario runs each step in order. The Claude API matches the request against the standard product database and drafts a reply. Supabase (PostgreSQL) stores the products and the state of every RFQ. Each draft then waits for a person to approve it.</p>
+  <div class="entry hl" id="v2x">
+    <div class="thumb svg" aria-hidden="true">
+      <svg viewBox="0 0 180 124"><rect width="180" height="124" fill="#eef1f4"/><rect x="30" y="16" width="70" height="70" fill="none" stroke="#bfc7d0" stroke-width="9"/><rect x="0" y="100" width="180" height="9" fill="#bfc7d0"/><circle cx="20" cy="51" r="26" fill="#2e9d5b" fill-opacity=".08" stroke="#2e9d5b" stroke-opacity=".5"/><rect x="17" y="40" width="6" height="11" fill="#2e9d5b"/><g fill="#1772d0"><rect x="45" y="13" width="10" height="6"/><rect x="96" y="40" width="6" height="10"/><rect x="60" y="83" width="10" height="6"/><rect x="120" y="98" width="10" height="6"/></g><rect x="27" y="62" width="6" height="10" fill="#c0392b"/><path d="M50 16 L99 45 M99 45 L65 86 M30 67 L20 47" stroke="#1772d0" stroke-width="1.2" fill="none"/><path d="M30 67 L65 86" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3 2"/></svg>
+    </div>
+    <div>
+      <span class="t">Secure V2X Communication: V2V, V2I, Roadside Units and Attackers</span>
+      <div class="au"><b>Amol Kumar</b></div>
+      <div class="v">Ongoing research, 2026 &nbsp;<span class="note">network simulation</span></div>
+      <p class="desc">Vehicles talk to each other (V2V) and to roadside units (V2I). An attacker can inject fake messages, such as a false position. I am building a network simulation to study how vehicles and RSUs can detect and reject these messages without slowing down normal traffic.</p>
+      <div class="btns"><button data-abs="v1">[Details]</button></div>
+      <div class="abs" id="v1">
+        <ul>
+          <li><b>V2V:</b> vehicles in range share beacons and relay messages when no RSU is near.</li>
+          <li><b>V2I:</b> vehicles inside an RSU&rsquo;s coverage send messages to it for checking.</li>
+          <li><b>Attacker:</b> a malicious vehicle broadcasts fake beacons (for example a spoofed position).</li>
+          <li><b>Goal:</b> find checks that reject fake messages quickly and cheaply, using the same verification idea as my other work.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sim" aria-label="Interactive 3D V2X simulation">
+      <div class="sim-bar" id="v2x-bar">
+        <b>Live 3D simulation</b>
+        <button data-k="play" aria-pressed="true">&#10074;&#10074; Pause</button>
+        <button data-k="v2v" aria-pressed="true">V2V links</button>
+        <button data-k="v2i" aria-pressed="true">V2I links</button>
+        <button data-k="att" aria-pressed="true">Attacker</button>
+        <button data-k="speed" aria-pressed="false">Speed 2&times;</button>
+        <span class="sp"></span>
+        <button data-k="view">Reset view</button>
+      </div>
+      <div class="sim-stage" id="v2x-stage">
+        <div class="sim-legend">
+          <div><i style="background:#1772d0"></i>V2V link</div>
+          <div><i style="background:#2e9d5b"></i>V2I link (vehicle &rarr; RSU)</div>
+          <div><i style="background:#c0392b"></i>attacker traffic</div>
+          <div><i class="dot" style="background:#2e9d5b;opacity:.5"></i>RSU coverage</div>
+        </div>
+        <div class="sim-panel" id="v2x-stats"></div>
+        <span class="sim-hint">drag to rotate</span>
+      </div>
+      <div class="sim-cap">Illustrative simulation running in your browser. Blue cars are normal vehicles; the red car is the attacker. Fake messages carry an invalid signature, so RSUs reject them, also when they arrive through another vehicle. This is a teaching view, not the research simulator or its results.</div>
+    </div>
+  </div>
 
-      <figure class="wide">
-        <div class="frame" style="padding:18px 18px 10px">
-          <svg class="dia" viewBox="0 0 900 300" role="img" aria-label="Proc Desk architecture: email intake, orchestration, AI matching and drafting, database, human approval, reply">
-            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#161513"/></marker>
-            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a8231a"/></marker></defs>
-            <g fill="#f4f1ea" stroke="#161513" stroke-width="1.2">
-              <rect x="10" y="20" width="190" height="70"/><rect x="250" y="20" width="190" height="70"/><rect x="490" y="20" width="190" height="70"/>
-              <rect x="700" y="160" width="190" height="70"/><rect x="460" y="160" width="190" height="70"/>
-              <rect x="220" y="160" width="190" height="70" stroke="#a8231a" stroke-width="2"/>
-              <rect x="10" y="160" width="166" height="70"/>
-            </g>
-            <g font-size="15" font-weight="600">
-              <text x="24" y="47">Supplier RFQ email</text><text x="264" y="47">Microsoft Graph API</text><text x="504" y="47">Make.com scenario</text>
-              <text x="714" y="187">Claude API</text><text x="474" y="187">Supabase · PostgreSQL</text><text x="234" y="187" class="r">Human approval</text><text x="24" y="187">Reply to supplier</text>
-            </g>
-            <g class="m">
-              <text x="24" y="70">inbox (Microsoft 365)</text><text x="264" y="70">read new messages</text><text x="504" y="70">run steps in order</text>
-              <text x="714" y="210">match suppliers, draft reply</text><text x="474" y="210">product DB · RFQ state</text><text x="234" y="210">approve or edit every draft</text><text x="24" y="210">sent only after approval</text>
-            </g>
-            <g stroke="#161513" stroke-width="1.2" fill="none">
-              <path d="M200 55 H244" marker-end="url(#ar)"/><path d="M440 55 H484" marker-end="url(#ar)"/>
-              <path d="M680 55 H795 V154" marker-end="url(#ar)"/>
-              <path d="M700 195 H656" marker-end="url(#ar)" marker-start="url(#ar)"/>
-              <path d="M460 195 H416" marker-end="url(#ar)"/>
-            </g>
-            <path d="M220 195 H182" stroke="#a8231a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
-            <path d="M315 230 V262 H555 V236" stroke="#78746a" stroke-dasharray="4 4" fill="none" marker-end="url(#ar)"/>
-            <text x="330" y="284" class="m">rejected or edited drafts return to the RFQ record</text>
-            <text x="805" y="120" class="m">model call</text>
+  <div class="entry hl">
+    <button class="thumb" data-lb="assets/img/cybershield-arch.jpg" data-cap="Presenting the protocol architecture at the CyberShield Hackathon 2025 final round." aria-label="Enlarge photo"><img src="assets/img/cybershield-arch.jpg" alt="Presenting the APK verification architecture" loading="lazy"></button>
+    <div>
+      <span class="t">A Lightweight Hash-and-Signature Protocol for Verifying Banking App Authenticity</span>
+      <div class="au"><b>Amol Kumar</b></div>
+      <div class="v">Manuscript in preparation, 2026 &nbsp;<span class="note">Top 10, National CyberShield Hackathon 2025</span></div>
+      <p class="desc">Lets a bank confirm that the exact APK on a phone is the one it published, before installation finishes. The full exchange is three messages and 332 bytes.</p>
+      <div class="btns"><button data-abs="a1">[Details]</button><button data-abs="a1f">[Protocol figure]</button></div>
+      <div class="abs" id="a1">
+        <p><b>Problem.</b> Fake banking apps are repackaged copies of real apps, spread through links and third-party stores. They look and run like the real app and steal login details.</p>
+        <p><b>Protocol.</b> The store ships only a partial bundle (first part of the code, a link to the bank server, and a signature). Installation finishes only after a short exchange with the bank:</p>
+        <ol>
+          <li>The device sends <i>I′ = SHA-256(APK)</i> with a timestamp.</li>
+          <li>The bank checks freshness and compares <i>I′</i> with its stored digest <i>I</i>. If they differ, the session ends.</li>
+          <li>If they match, the bank sends a second code <i>J</i>. The device builds <i>KEY = I′ || J</i>.</li>
+          <li>The bank sends the signature <i>σ</i>. The device checks it against <i>KEY</i>. Only a match lets the install finish.</li>
+        </ol>
+        <table class="sz">
+          <tr><th>Message</th><th>Direction</th><th>Contents</th><th>Size</th></tr>
+          <tr><td>M1</td><td>Device → Bank</td><td>digest I′ (32 B) + timestamp (4 B)</td><td class="n">36 B</td></tr>
+          <tr><td>M2</td><td>Bank → Device</td><td>second code J (32 B) + timestamp (4 B)</td><td class="n">36 B</td></tr>
+          <tr><td>M3</td><td>Bank → Device</td><td>signature σ (256 B) + timestamp (4 B)</td><td class="n">260 B</td></tr>
+          <tr class="tot"><td colspan="3">Total, as measured in the prototype</td><td class="n">332 B</td></tr>
+        </table>
+        <p><b>Status.</b> Prototype with a replayable audit trail is built. Design, security analysis and experiments are being written up.</p>
+      </div>
+      <div class="abs" id="a1f">
+        <figure>
+          <svg viewBox="0 0 900 400" role="img" aria-label="Sequence diagram between third-party store, client device and bank server">
+            <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+            <g font-size="15" font-weight="700" text-anchor="middle"><text x="130" y="30">Third-party store</text><text x="450" y="30">Client device</text><text x="770" y="30">Bank server (stores I)</text></g>
+            <g stroke="#aaa" stroke-dasharray="3 5"><path d="M130 42 V390"/><path d="M450 42 V390"/><path d="M770 42 V390"/></g>
+            <g stroke="#222" stroke-width="1.3" fill="none"><path d="M130 74 H444" marker-end="url(#a2)"/><path d="M450 134 H764" marker-end="url(#a2)"/><path d="M770 224 H456" marker-end="url(#a2)"/><path d="M770 304 H456" marker-end="url(#a2)"/></g>
+            <g font-size="14" text-anchor="middle" fill="#222"><text x="290" y="66">partial code + auth link + signature</text><text x="610" y="126">M1 = (I′, T1) · 36 B</text><text x="610" y="216">M2 = (J, T2) · 36 B</text><text x="610" y="296">M3 = (σ, T3) · 260 B</text></g>
+            <g fill="#f7f7f7" stroke="#222"><rect x="350" y="88" width="200" height="26"/><rect x="680" y="158" width="200" height="40"/><rect x="350" y="244" width="200" height="26"/><rect x="340" y="330" width="220" height="44" stroke="#1772d0" stroke-width="1.8"/></g>
+            <g font-size="13" text-anchor="middle" fill="#444"><text x="450" y="105">I′ = SHA-256(APK)</text><text x="780" y="174">freshness check; I′ = I ?</text><text x="780" y="190">no → end session (fake)</text><text x="450" y="261">KEY = I′ || J (64 B)</text><text x="450" y="348" fill="#1772d0">verify σ against KEY</text><text x="450" y="365" fill="#1772d0">install | reject as forgery</text></g>
           </svg>
-        </div>
-        <figcaption><b>Fig. 2.</b> Proc Desk architecture. Black boxes are automated. The red box is the required human step: no email reaches a supplier without passing through it.</figcaption>
-      </figure>
-
-      <h4>Design decisions</h4>
-      <ol class="l">
-        <li><b>A person approves every draft.</b> The model never sends email on its own. Approval is part of the flow, not an optional extra, so a wrong supplier match is caught inside the company, not by the supplier.</li>
-        <li><b>The model works from the company’s own data.</b> Claude matches suppliers against a standard product database, not from its general knowledge. This keeps answers tied to products the company really sells.</li>
-        <li><b>Plain services, clearly joined.</b> Graph reads mail, Make.com runs the steps, Supabase keeps the state. Each step can be checked and replaced on its own.</li>
-      </ol>
-      <aside class="sn"><b class="i">1</b>The 60% figure is an estimate against the earlier manual process. It is not a controlled measurement.</aside>
-      <p><b>Outcome.</b> Manual RFQ handling went down by an estimated 60%<sup class="snr">1</sup>. Email intake, AI processing and database updates now run as one automated flow.</p>
-
-      <table class="bt">
-        <caption><b>Table 1.</b> Proc Desk components and their roles.</caption>
-        <thead><tr><th>Layer</th><th>Technology</th><th>Role in the system</th></tr></thead>
-        <tbody>
-          <tr><td>Intake</td><td>Microsoft Graph REST API</td><td>Reads supplier RFQ emails from the mailbox</td></tr>
-          <tr><td>Orchestration</td><td>Make.com</td><td>Runs intake, AI and database steps in order</td></tr>
-          <tr><td>Reasoning</td><td>Claude API</td><td>Matches suppliers; drafts the reply</td></tr>
-          <tr><td>Data</td><td>Supabase (PostgreSQL)</td><td>Standard product database; RFQ records</td></tr>
-          <tr><td>Application</td><td>Next.js</td><td>Web application around the flow</td></tr>
-        </tbody>
-      </table>
-
-      <h3><span class="n">2.2</span>Sustanix — an ESG consulting platform</h3>
-      <p class="meta mono"><span class="status">Live on Vercel</span><span>2026</span></p>
-      <p>Sustanix is an AI-powered platform for an ESG (environmental, social and governance) consulting business. It has service pages, an insights section, whitepapers, and lead-generation workflows that bring new enquiries to the team. I built and deployed it end to end, after working with the client team to understand how they find and win clients.</p>
-    </section>
-
-    <!-- ================= 3 RESEARCH ================= -->
-    <section class="sec col" id="research" data-title="§3 Research">
-      <h2><span class="n">3</span>Research</h2>
-      <p class="lead">My research question: <em class="k">what is the smallest check that still lets a system trust its input?</em></p>
-      <p>“Small” matters because the checks run on phones, on slow networks and on edge devices. “Still trust” matters because each of these systems fails quietly: a fake app installs, a fake certificate is accepted, a bad sensor reading reaches a doctor. I work on three versions of this question.</p>
-
-      <h3><span class="n">3.1</span>A lightweight protocol for banking-app authenticity</h3>
-      <p class="meta mono"><span class="status">Manuscript in preparation</span><span>Prototype built</span><span>From CyberShield 2025 (Top 10)</span></p>
-      <aside class="sn"><span class="h">Threat model</span>An attacker repackages a real banking APK, adds malicious code, and spreads it through a third-party store. The fake app looks and runs like the real one.</aside>
-      <p><b>Motivation.</b> Fake banking apps are a common way to steal login details. Users often install apps from links and third-party stores, so the store itself cannot be trusted. The question is whether the <em class="k">bank</em> can confirm that the exact app on a phone is the one it published, before the app finishes installing.</p>
-      <p><b>Protocol.</b> The store ships only a partial bundle: the first part of the code, a link to the bank server, and a signature. Installation can finish only after a short exchange with the bank (Fig. 3):</p>
-      <ol class="l">
-        <li>The device computes <span class="math">I′ = SHA-256(APK)</span> and sends it with a timestamp.</li>
-        <li>The bank checks freshness and compares <span class="math">I′</span> with the original digest <span class="math">I</span> it stored. If they differ, the session ends: the app is fake.</li>
-        <li>If they match, the bank sends a second code <span class="math">J</span>. The device builds the key <span class="math">KEY = I′ || J</span> (64 bytes).</li>
-        <li>The bank sends the signature <span class="math">σ</span>, and the device checks it against <span class="math">KEY</span>. Only a match lets the installation finish; otherwise it reports a forgery.</li>
-      </ol>
-
-      <figure class="wide">
-        <div class="frame" style="padding:16px 16px 8px">
-          <svg class="dia" viewBox="0 0 900 430" role="img" aria-label="Sequence diagram of the APK authenticity protocol between third-party store, client device and bank server">
-            <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#161513"/></marker></defs>
-            <g font-size="15" font-weight="600" text-anchor="middle">
-              <text x="130" y="26">Third-party store</text><text x="450" y="26">Client device</text><text x="770" y="26">Bank server</text>
-            </g>
-            <g class="m" text-anchor="middle"><text x="130" y="44">TPS</text><text x="450" y="44">CD</text><text x="770" y="44">BS · stores I</text></g>
-            <g stroke="#78746a" stroke-dasharray="3 5"><path d="M130 54 V420"/><path d="M450 54 V420"/><path d="M770 54 V420"/></g>
-            <g stroke="#161513" stroke-width="1.3" fill="none">
-              <path d="M130 84 H444" marker-end="url(#a2)"/>
-              <path d="M450 144 H764" marker-end="url(#a2)"/>
-              <path d="M770 234 H456" marker-end="url(#a2)"/>
-              <path d="M770 324 H456" marker-end="url(#a2)"/>
-            </g>
-            <g font-size="14" text-anchor="middle">
-              <text x="290" y="76">initial bundle: partial code + auth link + signature</text>
-              <text x="610" y="136">M1 = (I′, T1)</text>
-              <text x="610" y="226">M2 = (J, T2)</text>
-              <text x="610" y="316">M3 = (σ, T3)</text>
-            </g>
-            <g class="m" text-anchor="middle"><text x="610" y="162">36 B</text><text x="610" y="252">36 B</text><text x="610" y="342">260 B</text></g>
-            <g fill="#f4f1ea" stroke="#161513" stroke-width="1">
-              <rect x="350" y="98" width="200" height="26"/>
-              <rect x="680" y="168" width="200" height="40"/>
-              <rect x="350" y="264" width="200" height="26"/>
-              <rect x="340" y="356" width="220" height="44" stroke="#a8231a" stroke-width="1.6"/>
-            </g>
-            <g class="m" text-anchor="middle">
-              <text x="450" y="115">I′ = SHA-256(APK)</text>
-              <text x="780" y="184">freshness check; I′ = I ?</text>
-              <text x="780" y="200">no → end session (fake)</text>
-              <text x="450" y="281">KEY = I′ || J  (64 B)</text>
-              <text x="450" y="374" class="r">verify σ against KEY</text>
-              <text x="450" y="391" class="r">install  |  reject: forgery</text>
-            </g>
-          </svg>
-        </div>
-        <figcaption><b>Fig. 3.</b> Message flow of the protocol, as run in the prototype. <span class="math">T1–T3</span> are timestamps used for the freshness check. The red box is the only point where the device decides to install.</figcaption>
-      </figure>
-
-      <aside class="sn"><b class="i">2</b>The sizes match a 32-byte SHA-256 digest, a 4-byte timestamp, and a 256-byte signature (the size of an RSA-2048 signature).</aside>
-      <p><b>Cost.</b> The prototype logs every step with its size, and the full audit trail can be replayed. The whole exchange is three messages and <b>332 bytes</b><sup class="snr">2</sup> (Table 2), small enough for slow mobile networks.</p>
-      <table class="bt">
-        <caption><b>Table 2.</b> Per-message overhead measured in the prototype.</caption>
-        <thead><tr><th>Message</th><th>Direction</th><th>Contents</th><th class="num">Size</th></tr></thead>
-        <tbody>
-          <tr><td>M1</td><td>CD → BS</td><td>digest <span class="math">I′</span> (32 B) + timestamp <span class="math">T1</span> (4 B)</td><td class="num">36 B</td></tr>
-          <tr><td>M2</td><td>BS → CD</td><td>second code <span class="math">J</span> (32 B) + timestamp <span class="math">T2</span> (4 B)</td><td class="num">36 B</td></tr>
-          <tr><td>M3</td><td>BS → CD</td><td>signature <span class="math">σ</span> (256 B) + timestamp <span class="math">T3</span> (4 B)</td><td class="num">260 B</td></tr>
-          <tr class="tot"><td colspan="3">Total protocol overhead</td><td class="num">332 B</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top:18px"><b>Status.</b> The first version reached the final round of the National CyberShield Hackathon 2025 (Top 10 of more than 1,400 teams). The design, a security analysis and experiments are now being written up as a paper.</p>
-      <figure>
-        <button class="pl full" data-lb="assets/img/research-desk.jpg" data-cap="Protocol prototype with replayable audit trail (left) and the manuscript in progress (right)."><img src="assets/img/research-desk.jpg" alt="Two laptops: a protocol demo showing message sizes and an audit trail, and a LaTeX manuscript" width="1428" height="1071" loading="lazy"><span class="pn"></span></button>
-        <figcaption><b>Fig. 4.</b> Working session: the prototype’s step log and overhead panel (left), and the manuscript (right).</figcaption>
-      </figure>
-
-      <h3><span class="n">3.2</span>A plausibility engine for medical IoT data</h3>
-      <p class="meta mono"><span class="status">Ongoing</span><span>June 2025 – present</span><span>Python · TensorFlow · Scikit-learn · Streamlit</span></p>
-      <p><b>Problem.</b> Medical IoT sensors can report values that no human body could produce: a pulse of zero from a loose lead, an SpO₂ above 100%, a temperature from a probe that slipped off the skin. If these readings are trusted, they cause false alarms — or worse, they hide real ones.</p>
-      <p><b>Method.</b> The engine checks every reading in layers. Fast rules run first, and a learned model handles what rules cannot describe:</p>
-      <ul class="l">
-        <li><b>Physiological limits</b> — is the value possible at all? (Fig. 1)</li>
-        <li><b>Continuity</b> — can the value change this fast between two samples?</li>
-        <li><b>Cross-sensor consistency</b> — do two sensors that measure the same thing agree?</li>
-        <li><b>ML anomaly detection</b> — does the pattern look unusual, even when every rule passes?</li>
-      </ul>
-      <aside class="sn"><b class="i">3</b>All three figures are approximate.</aside>
-      <p><b>Results.</b> Anomaly detection improved by about 30–40%, and false alerts fell by about 25%. Latency stayed under 200 ms per reading at the edge<sup class="snr">3</sup>.</p>
-
-      <figure class="wide">
-        <div class="frame">
-          <div class="toggles" role="group" aria-label="Rule layers shown in Fig. 5">
-            <label><input type="checkbox" id="r-limits" checked>limits</label>
-            <label><input type="checkbox" id="r-cont" checked>continuity</label>
-            <label><input type="checkbox" id="r-cross" checked>cross-sensor</label>
-          </div>
-          <canvas id="plaus" role="img" aria-label="Two heart-rate traces with flagged samples for each rule layer"></canvas>
-        </div>
-        <figcaption><b>Fig. 5.</b> What each rule layer catches on a synthetic heart-rate signal (bpm). A spike is caught by limits and continuity; a slow drift in one sensor only by the cross-sensor check; a sudden jump that stays in range only by continuity. <b id="plaus-count"></b> Switch layers off to see the gaps. <i>Synthetic data; simplified thresholds 30–220 bpm, jump &gt; 35 bpm, sensor gap &gt; 15 bpm.</i></figcaption>
-      </figure>
-
-      <h3><span class="n">3.3</span>Verifying academic certificates</h3>
-      <p class="meta mono"><span class="status">Manuscript in preparation</span><span>System: Oct 2025 – Jan 2026</span><span>Python · Streamlit · RSA · OCR</span></p>
-      <p><b>Problem.</b> Fake degree certificates are hard to detect by eye, and checking with a university by hand is slow. Employers need an answer in minutes, not weeks.</p>
-      <p><b>System.</b> I built a verification system that uses RSA digital signatures and hashing to prove who issued a certificate and that nobody changed it. OCR and machine learning check the printed content. Universities, employers and authorities each get their own dashboard with a role-based view.</p>
-      <aside class="sn"><span class="h">Draft notation</span>The master key <span class="math">S</span> is shared with a <span class="math">(t − 1)</span>-degree polynomial over <span class="math">ℤ<sub>p</sub></span> [4]. Any <span class="math">t</span> of <span class="math">n</span> shares rebuild it; fewer reveal nothing.</aside>
-      <p><b>Paper in progress.</b> The draft extends the system in two directions. First, <em class="k">no single party holds the signing key</em>: the master key is split with Shamir secret sharing, so a threshold of parties must cooperate to issue. Second, verification combines several kinds of evidence — QR-embedded data, RSA signatures [5], and an OCR confidence threshold — before a certificate is accepted.</p>
-
-      <h3><span class="n">3.4</span>Open questions</h3>
-      <ol class="l">
-        <li>How small can a proof of authenticity be before it stops being secure on a slow mobile network?</li>
-        <li>When a rule says “fine” and a learned model says “unusual”, which one should win, and who decides?</li>
-        <li>Can issuers share signing power, so that one stolen key cannot issue fake certificates?</li>
-      </ol>
-    </section>
-
-    <!-- ================= 4 RECORD ================= -->
-    <section class="sec col" id="record" data-title="§4 Record">
-      <h2><span class="n">4</span>Record of competitions and events</h2>
-      <p>Most recent first. Photographs are numbered as plates; click a plate to enlarge it.</p>
-      <div class="rec">
-        <article class="entry">
-          <div class="when mono">30 Oct 2026<br>Kolkata</div>
-          <div>
-            <h3>AWS Builder Center: Future Builders Connect</h3>
-            <p class="res">Attendee</p>
-            <p>Builder community event at Biswa Bangla Mela Prangan, Kolkata.</p>
-            <div class="plates">
-              <button class="pl" data-lb="assets/img/aws-wall.jpg" data-cap="AWS Builder Center: Future Builders Connect, Kolkata."><img src="assets/img/aws-wall.jpg" alt="At the Future Builders Connect backdrop" loading="lazy" width="900" height="1200"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/aws-connect.jpg" data-cap="With the event passport."><img src="assets/img/aws-connect.jpg" alt="Holding the event passport under a green Connect sign" loading="lazy" width="900" height="1200"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/aws-bag.jpg" data-cap="With the event kit."><img src="assets/img/aws-bag.jpg" alt="Holding the AWS Builder Center bag" loading="lazy" width="900" height="1200"><span class="pn"></span></button>
-            </div>
-          </div>
-        </article>
-        <article class="entry">
-          <div class="when mono">16–20 Feb 2026<br>Siliguri</div>
-          <div>
-            <h3>Workshop on Gravitational Waves &amp; LIGO-India</h3>
-            <p class="res">Participant · five-day workshop</p>
-            <p>Organised by Siliguri Institute of Technology and ICARD, University of North Bengal, and sponsored by IUCAA, Pune.</p>
-            <div class="plates">
-              <button class="pl" data-lb="assets/img/ligo-team.jpg" data-cap="Participants at the Gravitational Waves &amp; LIGO-India workshop, SIT campus."><img src="assets/img/ligo-team.jpg" alt="Five participants in front of the LIGO-India workshop banner" loading="lazy" width="900" height="1200"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/ligo-certificate.jpg" data-cap="Certificate of participation, 20 February 2026."><img src="assets/img/ligo-certificate.jpg" alt="Certificate of participation for the LIGO-India workshop" loading="lazy" width="900" height="1600"><span class="pn"></span></button>
-            </div>
-          </div>
-        </article>
-        <article class="entry">
-          <div class="when mono">20 Jan 2026<br>Siliguri</div>
-          <div>
-            <h3>SIT Ideathon 4.0</h3>
-            <p class="res">2nd Runner-up · Team TrustVitals</p>
-            <p>Placed third overall with Team TrustVitals. I also served as event manager and technical support for the same event (§5).</p>
-            <div class="plates">
-              <button class="pl" data-lb="assets/img/ideathon-team.jpg" data-cap="Team TrustVitals with the trophy and certificates."><img src="assets/img/ideathon-team.jpg" alt="Team TrustVitals holding a trophy and certificates" loading="lazy" width="1500" height="844"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/ideathon-award.jpg" data-cap="Receiving the award on stage."><img src="assets/img/ideathon-award.jpg" alt="Team receiving an award on stage" loading="lazy" width="1296" height="864"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/ideathon-group.jpg" data-cap="Winners and organisers, SIT Ideathon 4.0."><img src="assets/img/ideathon-group.jpg" alt="Ideathon winners and organisers on stage" loading="lazy" width="1280" height="960"><span class="pn"></span></button>
-            </div>
-          </div>
-        </article>
-        <article class="entry">
-          <div class="when mono">2025<br>MANIT Bhopal</div>
-          <div>
-            <h3>National CyberShield Hackathon 2025 — Final round</h3>
-            <p class="res">Top 10 finalist · 1,400+ teams</p>
-            <p>Presented the APK authenticity design (§3.1) to the final-round jury at Maulana Azad National Institute of Technology, Bhopal: the bank checks the app’s hash first, then a signature, and only then lets the install finish.</p>
-            <div class="plates">
-              <button class="pl" data-lb="assets/img/cybershield-final.jpg" data-cap="Final-round presentation to the jury, MANIT Bhopal."><img src="assets/img/cybershield-final.jpg" alt="Team presenting to the jury" loading="lazy" width="1500" height="1000"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/cybershield-idea.jpg" data-cap="Explaining the idea: hash comparison, then signature check."><img src="assets/img/cybershield-idea.jpg" alt="Presenting the idea slide" loading="lazy" width="1500" height="1000"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/cybershield-arch.jpg" data-cap="Walking through the distributed architecture."><img src="assets/img/cybershield-arch.jpg" alt="Pointing at the architecture diagram" loading="lazy" width="1500" height="1000"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/cybershield-judges.jpg" data-cap="A teammate discusses the prototype with the evaluators."><img src="assets/img/cybershield-judges.jpg" alt="Teammate discussing the prototype with two evaluators" loading="lazy" width="1400" height="1050"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/manit-team.jpg" data-cap="The team at MANIT Bhopal."><img src="assets/img/manit-team.jpg" alt="Team of four in a Welcome to MANIT Bhopal photo frame" loading="lazy" width="900" height="1200"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/manit-selfie.jpg" data-cap="In front of the main building, MANIT Bhopal."><img src="assets/img/manit-selfie.jpg" alt="Team selfie in front of MANIT Bhopal" loading="lazy" width="1400" height="1050"><span class="pn"></span></button>
-            </div>
-          </div>
-        </article>
-        <article class="entry">
-          <div class="when mono">Internal round<br>SIT Siliguri</div>
-          <div>
-            <h3>Smart India Hackathon</h3>
-            <p class="res">Winner, two times</p>
-            <p>Won the college internal round twice. One presentation covered an email-forensics pipeline: SPF, DKIM and DMARC checks, route and timing analysis, then a risk score with an explainable report.</p>
-            <div class="plates">
-              <button class="pl" data-lb="assets/img/sih-award.jpg" data-cap="Receiving the winner’s award, Smart India Hackathon internal round."><img src="assets/img/sih-award.jpg" alt="Receiving the award from a faculty member" loading="lazy" width="900" height="1200"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/sih-present.jpg" data-cap="Presenting the technical approach to the judges."><img src="assets/img/sih-present.jpg" alt="Presenting a technical approach slide" loading="lazy" width="1428" height="1071"><span class="pn"></span></button>
-              <button class="pl" data-lb="assets/img/sih-team.jpg" data-cap="The winning team, Siliguri Institute of Technology."><img src="assets/img/sih-team.jpg" alt="Team holding the trophy on stage" loading="lazy" width="1400" height="1050"><span class="pn"></span></button>
-            </div>
-          </div>
-        </article>
+          <figcaption>Message flow of the protocol, as run in the prototype. T1–T3 are timestamps for the freshness check.</figcaption>
+        </figure>
       </div>
-    </section>
-
-    <!-- ================= 5 SERVICE ================= -->
-    <section class="sec col" id="service" data-title="§5 Service">
-      <h2><span class="n">5</span>Service and leadership</h2>
-      <aside class="sn"><span class="h">Recognition</span>Certificate of Recognition from the Head of the CSE Department, 18 June 2025, for a key role in the society’s 2024–25 session.</aside>
-      <ul class="l">
-        <li><b>Team Lead, Computer Engineers’ Society</b>, CSE Department, SIT. The society runs technical events on campus, including SIT HackVerse (3–4 April 2025).</li>
-        <li><b>Event Manager &amp; Technical Support</b>, SIT Ideathon 4.0 (January 2026).</li>
-      </ul>
-      <div class="plates" style="margin-top:6px">
-        <button class="pl" data-lb="assets/img/hackverse.jpg" data-cap="SIT HackVerse, 3–4 April 2025, presented by the Computer Engineers’ Society."><img src="assets/img/hackverse.jpg" alt="Standing in front of the SIT HackVerse banner" loading="lazy" width="900" height="1200"><span class="pn"></span></button>
-        <button class="pl" data-lb="assets/img/ces-recognition.jpg" data-cap="Receiving the Certificate of Recognition from the Head of the Department, June 2025."><img src="assets/img/ces-recognition.jpg" alt="Receiving a certificate of recognition from the head of department" loading="lazy" width="900" height="1200"><span class="pn"></span></button>
+    </div>
+    <div class="sim" aria-label="Interactive 3D animation of the banking app verification protocol">
+      <div class="sim-bar" id="bank-bar">
+        <b>3D protocol animation</b>
+        <button data-k="genuine" aria-pressed="true">Genuine APK</button>
+        <button data-k="tampered" aria-pressed="false">Tampered APK</button>
+        <button data-k="play" aria-pressed="true">&#10074;&#10074; Pause</button>
+        <button data-k="replay">&#8634; Replay</button>
+        <span class="sp"></span>
+        <button data-k="view">Reset view</button>
       </div>
-    </section>
-
-    <!-- ================= 6 EDUCATION ================= -->
-    <section class="sec col" id="education" data-title="§6 Education">
-      <h2><span class="n">6</span>Education and certification</h2>
-      <table class="bt">
-        <caption><b>Table 3.</b> Education.</caption>
-        <thead><tr><th>Institution</th><th>Programme</th><th class="num">Result</th><th class="num">Years</th></tr></thead>
-        <tbody>
-          <tr><td>Siliguri Institute of Technology</td><td>B.Tech, Computer Science &amp; Engineering (MAKAUT)</td><td class="num">CGPA 8.11</td><td class="num">2023–27</td></tr>
-          <tr><td>SBP Vidya Vihar, Bounsi</td><td>Higher Secondary (12th), CBSE</td><td class="num">84%</td><td class="num">2022</td></tr>
-          <tr><td>Adwaita Mission High School, Bounsi</td><td>Secondary (10th), CBSE</td><td class="num">81%</td><td class="num">2020</td></tr>
-        </tbody>
-      </table>
-      <table class="bt" style="margin-top:26px">
-        <caption><b>Table 4.</b> Certifications.</caption>
-        <thead><tr><th>Course</th><th class="num">Issuer</th></tr></thead>
-        <tbody>
-          <tr><td>Computer Networks &amp; Network Security</td><td class="num">Coursera</td></tr>
-          <tr><td>Data Analysis &amp; Data Visualization</td><td class="num">Coursera</td></tr>
-          <tr><td>Cyber Security Virtual Experience</td><td class="num">Deloitte Forage</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- ================= 7 SKILLS ================= -->
-    <section class="sec col" id="skills" data-title="§7 Methods &amp; tools">
-      <h2><span class="n">7</span>Methods and tools</h2>
-      <table class="bt">
-        <caption><b>Table 5.</b> Tools I use, grouped by purpose.</caption>
-        <tbody>
-          <tr><td><b>Languages</b></td><td>Python, Java, JavaScript, C, SQL</td></tr>
-          <tr><td><b>Backend &amp; APIs</b></td><td>REST APIs, webhooks, Node.js, Express.js, Microsoft Graph API, Claude API</td></tr>
-          <tr><td><b>Frontend</b></td><td>React.js, Next.js</td></tr>
-          <tr><td><b>Data</b></td><td>PostgreSQL, MongoDB, Supabase (Auth, Storage, Row Level Security)</td></tr>
-          <tr><td><b>AI &amp; agents</b></td><td>LLM integration, prompt engineering, RAG, MCP, AI agents, Make.com, n8n</td></tr>
-          <tr><td><b>ML</b></td><td>TensorFlow, Keras, Scikit-learn, OpenCV, OCR, anomaly detection</td></tr>
-          <tr><td><b>Security</b></td><td>RSA, SHA-256, digital signatures, secret sharing, input validation</td></tr>
-          <tr><td><b>Foundations</b></td><td>Data structures &amp; algorithms, OOP, operating systems, SDLC, testing, debugging</td></tr>
-          <tr><td><b>Deploy &amp; tools</b></td><td>Git, GitHub, Vercel, Render, Railway, Azure Static Web Apps, VS Code, IntelliJ, LaTeX</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- ================= 8 AUTHOR ================= -->
-    <section class="sec col" id="author" data-title="§8 About the author">
-      <h2><span class="n">8</span>About the author</h2>
-      <div class="bio">
-        <img class="ph" src="assets/img/portrait.jpg" alt="Portrait of Amol Kumar" width="1000" height="1500" loading="lazy">
-        <p><b>Amol Kumar</b> is a final-year B.Tech student in Computer Science and Engineering at Siliguri Institute of Technology, affiliated to MAKAUT, West Bengal, India, with a CGPA of 8.11. Since March 2026, Amol has been a Full Stack Developer Intern at Algoritmo Lab, building Proc Desk, an AI workflow for supplier RFQs at RAAH Group, and the Sustanix ESG platform.</p>
-        <p>Amol’s research is on verification: lightweight protocols that let a bank confirm an app is genuine, certificate verification with digital signatures and threshold key sharing, and plausibility checks for medical sensor data. Other work includes a Top 10 finish at the National CyberShield Hackathon 2025, two wins in the Smart India Hackathon internal round, and leading the Computer Engineers’ Society in the CSE department. Amol is looking for roles in software engineering, AI engineering and security research.</p>
+      <div class="sim-stage" id="bank-stage">
+        <div class="sim-panel" id="bank-stats"></div>
+        <div class="sim-step" id="bank-step"></div>
       </div>
-      <h3 style="margin-top:40px"><span class="n">—</span>Correspondence</h3>
-      <p>Email <a href="mailto:revelamol@gmail.com">revelamol@gmail.com</a> · Phone <a href="tel:+916202540295">+91 62025 40295</a>. Email gets the fastest reply.</p>
-    </section>
+      <div class="sim-cap">Step-by-step view of the protocol above. Switch to &ldquo;Tampered APK&rdquo; to see the bank stop a fake app after the first message. Byte sizes are the ones measured in the prototype.</div>
+    </div>
+  </div>
 
-    <section class="sec col" id="refs" data-title="References">
-      <h2><span class="n">—</span>References</h2>
-      <ol class="refs">
-        <li><span>A. Kumar, “Résumé,” Dec. 2026. [Online]. Available: <a href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener">assets/Amol_Kumar_Resume.pdf</a></span></li>
-        <li><span>A. Kumar, “Source code and projects,” GitHub. [Online]. Available: <a href="https://github.com/Amol9934" target="_blank" rel="noopener">github.com/Amol9934</a></span></li>
-        <li><span>A. Kumar, “Professional profile,” LinkedIn. [Online]. Available: <a href="https://www.linkedin.com/in/amol-kumar-3522a6330" target="_blank" rel="noopener">linkedin.com/in/amol-kumar-3522a6330</a></span></li>
-        <li><span>A. Shamir, “How to share a secret,” <i>Communications of the ACM</i>, vol. 22, no. 11, pp. 612–613, 1979.</span></li>
-        <li><span>R. L. Rivest, A. Shamir and L. Adleman, “A method for obtaining digital signatures and public-key cryptosystems,” <i>Communications of the ACM</i>, vol. 21, no. 2, pp. 120–126, 1978.</span></li>
-      </ol>
-      <footer class="end mono"><span>© <span id="yr">2026</span> Amol Kumar</span><span>Set in Source Serif 4 and IBM Plex Mono</span></footer>
-    </section>
-  </main>
-</div>
+  <div class="entry">
+    <button class="thumb" data-lb="assets/img/research-desk.jpg" data-cap="Prototype and manuscript in progress." aria-label="Enlarge photo"><img src="assets/img/research-desk.jpg" alt="Two laptops with a protocol demo and a LaTeX manuscript" loading="lazy"></button>
+    <div>
+      <span class="t">Certificate Verification with RSA Signatures, Threshold Key Sharing, QR and OCR</span>
+      <div class="au"><b>Amol Kumar</b></div>
+      <div class="v">Manuscript in preparation, 2026 &nbsp;·&nbsp; research project, Oct 2025 – Jan 2026</div>
+      <p class="desc">Detects forged academic certificates. Cryptography proves who issued a certificate; OCR and ML check its printed content. Separate role-based dashboards for universities, employers and authorities.</p>
+      <div class="btns"><button data-abs="a2">[Details]</button></div>
+      <div class="abs" id="a2">
+        <p><b>System.</b> RSA digital signatures and hashing prove the issuer and detect any change. OCR and machine learning check the printed text. Built in Python and Streamlit.</p>
+        <p><b>Paper in progress.</b> The draft extends the system in two ways. First, no single party holds the signing key: the master key is split with Shamir secret sharing, so a threshold of parties must cooperate to issue. Second, the decision combines several kinds of evidence: QR-embedded data, signatures, and an OCR confidence threshold.</p>
+      </div>
+    </div>
+  </div>
 
-<dialog id="lb" aria-label="Plate viewer">
+  <div class="entry">
+    <div class="thumb svg" aria-hidden="true">
+      <svg viewBox="0 0 180 124"><rect width="180" height="124" fill="#f7f7f7"/><path d="M10 34 H170 M10 96 H170" stroke="#999" stroke-dasharray="3 3"/><polyline fill="none" stroke="#222" stroke-width="1.4" points="10,78 22,76 34,79 46,77 52,78 56,22 60,77 72,79 84,76 96,78 108,77 114,55 120,56 126,55 132,77 144,79 156,76 170,78"/><polyline fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="2 2" points="10,80 34,80 60,79 72,72 80,64 88,72 96,80 170,80"/><g fill="#c0392b"><circle cx="56" cy="22" r="3.2"/><circle cx="80" cy="64" r="3.2"/><circle cx="114" cy="55" r="3.2"/><circle cx="132" cy="77" r="3.2"/></g><text x="10" y="116" font-size="10" fill="#666" font-family="Lato,Arial">rule layers flag implausible readings</text></svg>
+    </div>
+    <div>
+      <span class="t">Physiological Data Plausibility Engine for Medical IoT</span>
+      <div class="au"><b>Amol Kumar</b></div>
+      <div class="v">Ongoing research project, June 2025 – present</div>
+      <p class="desc">Catches fake or biologically impossible readings from medical IoT sensors in real time. Anomaly detection improved by about 30–40%, false alerts fell by about 25%, latency under 200 ms at the edge.</p>
+      <div class="btns"><button data-abs="a3">[Details]</button></div>
+      <div class="abs" id="a3">
+        <p>Each reading passes through layers. Fast rules run first; a learned model handles what rules cannot describe.</p>
+        <ul>
+          <li><b>Physiological limits</b>: is the value possible at all (e.g. SpO₂ above 100%)?</li>
+          <li><b>Continuity</b>: can the value change this fast between two samples?</li>
+          <li><b>Cross-sensor consistency</b>: do two sensors measuring the same thing agree?</li>
+          <li><b>ML anomaly detection</b>: does the pattern look unusual even when every rule passes?</li>
+        </ul>
+        <p>Python, TensorFlow, Scikit-learn, Streamlit, edge computing. All figures are approximate.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROJECTS ===== -->
+  <h2 id="projects">Industry projects</h2>
+
+  <div class="entry hl">
+    <div class="thumb svg" aria-hidden="true">
+      <svg viewBox="0 0 180 124"><rect width="180" height="124" fill="#f7f7f7"/><g fill="#fff" stroke="#222"><rect x="8" y="14" width="46" height="24"/><rect x="67" y="14" width="46" height="24"/><rect x="126" y="14" width="46" height="24"/><rect x="126" y="62" width="46" height="24"/><rect x="67" y="62" width="46" height="24" stroke="#1772d0" stroke-width="2"/><rect x="8" y="62" width="46" height="24"/></g><g font-size="9" font-family="Lato,Arial" text-anchor="middle" fill="#222"><text x="31" y="29">Email</text><text x="90" y="29">Graph</text><text x="149" y="29">Make</text><text x="149" y="77">Claude</text><text x="90" y="77" fill="#1772d0">Approve</text><text x="31" y="77">Reply</text></g><g stroke="#222" fill="none"><path d="M54 26 H66 M113 26 H125 M149 38 V61 M126 74 H114 M67 74 H55"/></g><text x="8" y="110" font-size="10" fill="#666" font-family="Lato,Arial">human approves every draft</text></svg>
+    </div>
+    <div>
+      <span class="t">Proc Desk — AI Workflow for Supplier RFQs</span>
+      <div class="au">Client: <b>RAAH Group</b>, Singapore &nbsp;·&nbsp; built at Algoritmo Lab</div>
+      <div class="v">In production, 2026 &nbsp;<span class="note">~60% less manual RFQ handling (estimate)</span></div>
+      <p class="desc">Reads incoming supplier RFQ emails, matches suppliers from a standard product database with the Claude API, and drafts replies. A person approves every draft before it is sent.</p>
+      <div class="btns"><button data-abs="p1">[Details]</button></div>
+      <div class="abs" id="p1">
+        <p><b>Flow.</b> Microsoft Graph API reads the mailbox → a Make.com scenario runs each step → Claude matches suppliers and drafts the reply → Supabase (PostgreSQL) stores products and RFQ state → a person approves → the reply is sent.</p>
+        <p><b>Design decisions.</b></p>
+        <ol>
+          <li><b>Human approval is required.</b> The model never sends email on its own, so a wrong match is caught inside the company.</li>
+          <li><b>The model works from company data.</b> Suppliers are matched against the standard product database, not from the model’s general knowledge.</li>
+          <li><b>Simple, replaceable parts.</b> Graph reads mail, Make.com runs steps, Supabase keeps state. Each part can be checked on its own.</li>
+        </ol>
+        <p>Next.js · Supabase (PostgreSQL) · Make.com · Microsoft Graph REST API · Claude API</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="thumb svg" aria-hidden="true">
+      <svg viewBox="0 0 180 124"><rect width="180" height="124" fill="#f7f7f7"/><rect x="14" y="14" width="152" height="96" rx="4" fill="#fff" stroke="#222"/><path d="M14 30 H166" stroke="#222"/><g fill="#ccc"><circle cx="22" cy="22" r="2.5"/><circle cx="30" cy="22" r="2.5"/><circle cx="38" cy="22" r="2.5"/></g><rect x="24" y="40" width="70" height="10" fill="#2e7d32" opacity=".8"/><rect x="24" y="56" width="110" height="5" fill="#ccc"/><rect x="24" y="66" width="96" height="5" fill="#ccc"/><rect x="24" y="84" width="40" height="14" rx="2" fill="#1772d0"/><text x="104" y="96" font-size="10" fill="#666" font-family="Lato,Arial">ESG</text></svg>
+    </div>
+    <div>
+      <span class="t">Sustanix — ESG Consulting Platform</span>
+      <div class="au">Built at Algoritmo Lab</div>
+      <div class="v">Live on Vercel, 2026</div>
+      <p class="desc">An AI-powered platform for an ESG consulting business, with service pages, insights, whitepapers and lead-generation workflows. Built and deployed end to end, working directly with the client team.</p>
+    </div>
+  </div>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <h2 id="experience">Experience</h2>
+  <ul class="plain">
+    <li><span class="when">Mar 2026 – present</span><b>Algoritmo Lab</b>, Remote<br><span class="role">Full Stack Developer Intern. Built Proc Desk for RAAH Group and the Sustanix platform; delivered two web products in under 8 months.</span></li>
+  </ul>
+
+  <h2 id="education">Education</h2>
+  <ul class="plain">
+    <li><span class="when">2023 – 2027 (expected)</span><b>Siliguri Institute of Technology</b>, Siliguri<br><span class="role">B.Tech in Computer Science &amp; Engineering (MAKAUT, West Bengal). CGPA: 8.11 / 10</span></li>
+    <li><span class="when">2022</span><b>SBP Vidya Vihar</b>, Bounsi<br><span class="role">Higher Secondary (12th), CBSE. 84%</span></li>
+    <li><span class="when">2020</span><b>Adwaita Mission High School</b>, Bounsi<br><span class="role">Secondary (10th), CBSE. 81%</span></li>
+  </ul>
+
+  <!-- ===== AWARDS ===== -->
+  <h2 id="awards">Awards &amp; honors</h2>
+  <ul class="awards">
+    <li><span class="y">2026</span><span><b>2nd Runner-up</b>, SIT Ideathon 4.0 (Team TrustVitals)</span></li>
+    <li><span class="y">2025</span><span><b>Top 10 Finalist</b>, National CyberShield Hackathon 2025, among 1,400+ teams (final round at MANIT Bhopal)</span></li>
+    <li><span class="y">2025</span><span><b>Certificate of Recognition</b>, Head of CSE Department, SIT, for the Computer Engineers’ Society 2024–25 session</span></li>
+    <li><span class="y">—</span><span><b>Winner (2 times)</b>, Smart India Hackathon, internal round, SIT</span></li>
+  </ul>
+
+  <h2 id="service">Service &amp; leadership</h2>
+  <ul class="dot">
+    <li>Team Lead, Computer Engineers’ Society, CSE Department, SIT</li>
+    <li>Event Manager &amp; Technical Support, SIT Ideathon 4.0 (2026)</li>
+  </ul>
+
+  <h2 id="certs">Certifications</h2>
+  <ul class="dot">
+    <li>Computer Networks &amp; Network Security — Coursera</li>
+    <li>Data Analysis &amp; Data Visualization — Coursera</li>
+    <li>Cyber Security Virtual Experience — Deloitte Forage</li>
+  </ul>
+
+  <h2 id="skills">Skills</h2>
+  <ul class="dot">
+    <li><b>Languages:</b> Python, Java, JavaScript, C, SQL</li>
+    <li><b>Backend &amp; APIs:</b> REST APIs, Webhooks, Node.js, Express.js, Microsoft Graph API, Claude API</li>
+    <li><b>Frontend:</b> React.js, Next.js</li>
+    <li><b>Data:</b> PostgreSQL, MongoDB, Supabase (Auth, Storage, Row Level Security)</li>
+    <li><b>AI &amp; ML:</b> LLM integration, prompt engineering, RAG, MCP, AI agents, Make.com, n8n, TensorFlow, Keras, Scikit-learn, OpenCV, OCR</li>
+    <li><b>Security:</b> RSA, SHA-256, digital signatures, secret sharing, input validation</li>
+    <li><b>Tools:</b> Git, GitHub, Vercel, Render, Railway, Azure Static Web Apps, VS Code, IntelliJ, LaTeX</li>
+  </ul>
+
+  <!-- ===== GALLERY ===== -->
+  <h2 id="gallery">Memories</h2>
+  <p class="gal-note">Competitions, workshops and events. Click a photo to enlarge.</p>
+  <div class="gal">
+    <button data-lb="assets/img/cybershield-final.jpg" data-cap="National CyberShield Hackathon 2025, final round, MANIT Bhopal."><img src="assets/img/cybershield-final.jpg" alt="Final-round presentation at MANIT Bhopal" loading="lazy"></button>
+    <button data-lb="assets/img/cybershield-idea.jpg" data-cap="Explaining the APK verification idea to the jury."><img src="assets/img/cybershield-idea.jpg" alt="Presenting the idea slide" loading="lazy"></button>
+    <button data-lb="assets/img/manit-team.jpg" data-cap="The team at MANIT Bhopal."><img src="assets/img/manit-team.jpg" alt="Team at MANIT Bhopal" loading="lazy"></button>
+    <button data-lb="assets/img/manit-selfie.jpg" data-cap="In front of the main building, MANIT Bhopal."><img src="assets/img/manit-selfie.jpg" alt="Team selfie at MANIT Bhopal" loading="lazy"></button>
+    <button data-lb="assets/img/cybershield-judges.jpg" data-cap="A teammate discusses the prototype with the evaluators."><img src="assets/img/cybershield-judges.jpg" alt="Teammate with evaluators" loading="lazy"></button>
+    <button data-lb="assets/img/ideathon-team.jpg" data-cap="Team TrustVitals, 2nd Runner-up at SIT Ideathon 4.0 (January 2026)."><img src="assets/img/ideathon-team.jpg" alt="Team TrustVitals with trophy" loading="lazy"></button>
+    <button data-lb="assets/img/ideathon-award.jpg" data-cap="Receiving the award at SIT Ideathon 4.0."><img src="assets/img/ideathon-award.jpg" alt="Receiving the Ideathon award" loading="lazy"></button>
+    <button data-lb="assets/img/sih-award.jpg" data-cap="Smart India Hackathon internal round, winner’s award."><img src="assets/img/sih-award.jpg" alt="Receiving the SIH internal round award" loading="lazy"></button>
+    <button data-lb="assets/img/sih-present.jpg" data-cap="Presenting the technical approach at the SIH internal round."><img src="assets/img/sih-present.jpg" alt="Presenting the technical approach" loading="lazy"></button>
+    <button data-lb="assets/img/ligo-team.jpg" data-cap="Workshop on Gravitational Waves &amp; LIGO-India, February 2026."><img src="assets/img/ligo-team.jpg" alt="Participants at the LIGO-India workshop" loading="lazy"></button>
+    <button data-lb="assets/img/ligo-certificate.jpg" data-cap="Certificate of participation, LIGO-India workshop."><img src="assets/img/ligo-certificate.jpg" alt="LIGO-India workshop certificate" loading="lazy"></button>
+    <button data-lb="assets/img/aws-wall.jpg" data-cap="AWS Builder Center: Future Builders Connect, Kolkata, October 2026."><img src="assets/img/aws-wall.jpg" alt="At the AWS Future Builders Connect backdrop" loading="lazy"></button>
+    <button data-lb="assets/img/aws-connect.jpg" data-cap="With the Future Builders Connect passport."><img src="assets/img/aws-connect.jpg" alt="Holding the event passport" loading="lazy"></button>
+    <button data-lb="assets/img/ces-recognition.jpg" data-cap="Certificate of Recognition from the Head of the CSE Department, June 2025."><img src="assets/img/ces-recognition.jpg" alt="Receiving the certificate of recognition" loading="lazy"></button>
+    <button data-lb="assets/img/hackverse.jpg" data-cap="SIT HackVerse, April 2025, presented by the Computer Engineers’ Society."><img src="assets/img/hackverse.jpg" alt="At the SIT HackVerse banner" loading="lazy"></button>
+  </div>
+</main>
+
+<footer>
+  <span>© <span id="yr">2026</span> Amol Kumar</span>
+  <span>Last updated: December 2026</span>
+</footer>
+
+<dialog id="lb" aria-label="Photo viewer">
   <div class="lb-in">
     <img id="lb-img" alt="">
     <div class="lb-bar">
-      <span><span class="mono" id="lb-n"></span><span id="lb-t"></span></span>
-      <div class="lb-btns">
-        <button id="lb-p" aria-label="Previous plate">←</button>
-        <button id="lb-x" aria-label="Next plate">→</button>
-        <button id="lb-c" aria-label="Close">Close</button>
-      </div>
+      <span id="lb-t"></span>
+      <span><button id="lb-p" aria-label="Previous photo">←</button><button id="lb-x" aria-label="Next photo">→</button><button id="lb-c">Close</button></span>
     </div>
   </div>
 </dialog>
 
 <script>
 (function(){
-'use strict';
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-/* ---------- Plates: numbering + lightbox ---------- */
-const plates = [...document.querySelectorAll('[data-lb]')];
-plates.forEach((p, i) => { const s = p.querySelector('.pn'); if(s) s.textContent = 'Pl. ' + (i + 1); p.setAttribute('aria-label', 'Open plate ' + (i + 1) + ': ' + p.dataset.cap); });
-const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
-let cur = 0;
-function show(i){
-  cur = (i + plates.length) % plates.length;
-  const p = plates[cur];
-  lbImg.src = p.dataset.lb; lbImg.alt = p.querySelector('img').alt;
-  document.getElementById('lb-n').textContent = 'Pl. ' + (cur + 1);
-  document.getElementById('lb-t').textContent = p.dataset.cap;
-}
-plates.forEach((p, i) => p.addEventListener('click', () => { show(i); lb.showModal(); }));
-document.getElementById('lb-c').onclick = () => lb.close();
-document.getElementById('lb-p').onclick = () => show(cur - 1);
-document.getElementById('lb-x').onclick = () => show(cur + 1);
-lb.addEventListener('click', e => { if(e.target === lb || e.target.classList.contains('lb-in')) lb.close(); });
-lb.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') show(cur - 1); if(e.key === 'ArrowRight') show(cur + 1); });
+  // [Details] toggles
+  document.querySelectorAll('[data-abs]').forEach(b => {
+    const box = document.getElementById(b.dataset.abs);
+    b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls', box.id);
+    b.addEventListener('click', () => { const o = box.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  });
 
-/* ---------- Contents + running head ---------- */
-const running = document.getElementById('running');
-const tocLinks = {};
-document.querySelectorAll('#toc a').forEach(a => tocLinks[a.getAttribute('href').slice(1)] = a);
-const spy = new IntersectionObserver(es => es.forEach(e => {
-  if(!e.isIntersecting) return;
-  Object.values(tocLinks).forEach(a => a.classList.remove('on'));
-  const a = tocLinks[e.target.id]; if(a) a.classList.add('on');
-  running.textContent = '· ' + e.target.dataset.title;
-}), {rootMargin:'-30% 0px -65% 0px'});
-document.querySelectorAll('[data-title]').forEach(s => spy.observe(s));
+  // lightbox
+  const items = [...document.querySelectorAll('[data-lb]')];
+  const lb = document.getElementById('lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-t');
+  let cur = 0;
+  const show = i => { cur = (i + items.length) % items.length; const it = items[cur]; img.src = it.dataset.lb; img.alt = it.querySelector('img').alt; cap.textContent = it.dataset.cap || ''; };
+  items.forEach((it, i) => it.addEventListener('click', () => { show(i); lb.showModal(); }));
+  document.getElementById('lb-c').onclick = () => lb.close();
+  document.getElementById('lb-p').onclick = () => show(cur - 1);
+  document.getElementById('lb-x').onclick = () => show(cur + 1);
+  lb.addEventListener('click', e => { if(e.target === lb || e.target.classList.contains('lb-in')) lb.close(); });
+  lb.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') show(cur - 1); if(e.key === 'ArrowRight') show(cur + 1); });
 
-/* ---------- Seeded random ---------- */
-function rng(seed){ let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
-function gauss(r){ let u = 0, v = 0; while(!u) u = r(); while(!v) v = r(); return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v); }
-
-/* ---------- Fig. 5: rule layers ---------- */
-(function(){
-  const cv = document.getElementById('plaus'); if(!cv) return;
-  const ctx = cv.getContext('2d'), N = 140, LIM = [30,220], JUMP = 35, GAP = 15, r = rng(7);
-  const A = [], B = [];
-  for(let i = 0; i < N; i++){ const b = 72 + 6*Math.sin(i/9) + 2.5*Math.sin(i/3.1); A.push(b + (r()-.5)*3); B.push(b + (r()-.5)*3.4); }
-  A[38] = B[38] = 236; A[39] = B[39] = 234;
-  for(let i = 68; i <= 82; i++){ const k = Math.min(i-67, 83-i); B[i] += Math.min(k*6, 46); }
-  for(let i = 112; i <= 117; i++){ A[i] = 118 + (r()-.5)*3; B[i] = 117 + (r()-.5)*3; }
-  const F = {limits:[], cont:[], cross:[]};
-  for(let i = 0; i < N; i++){
-    if([A[i],B[i]].some(v => v < LIM[0] || v > LIM[1])) F.limits.push(i);
-    if(i && (Math.abs(A[i]-A[i-1]) > JUMP || Math.abs(B[i]-B[i-1]) > JUMP)) F.cont.push(i);
-    if(Math.abs(A[i]-B[i]) > GAP) F.cross.push(i);
+  // active nav link
+  const links = {}; document.querySelectorAll('#navlinks a[href^="#"]').forEach(a => links[a.hash.slice(1)] = a);
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if(!e.isIntersecting) return;
+    Object.values(links).forEach(a => a.classList.remove('on'));
+    links[e.target.id].classList.add('on');
+  }), {rootMargin:'-20% 0px -75% 0px'});
+  Object.keys(links).forEach(id => { const el = document.getElementById(id); if(el) spy.observe(el); });
+  /* ================= 3D: shared stage ================= */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stage(host, o){
+    const canvas = document.createElement('canvas'); host.prepend(canvas);
+    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a96a3, .62));
+    const sun = new THREE.DirectionalLight(0xffffff, .5); sun.position.set(10, 18, 8); scene.add(sun);
+    const camera = new THREE.PerspectiveCamera(o.fov || 38, 1, .1, 300);
+    const target = o.target || new THREE.Vector3();
+    let yaw = o.yaw, pitch = o.pitch, drag = null;
+    const labels = [], v = new THREE.Vector3();
+    function size(){ const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    function render(){
+      const d = o.dist * (host.clientWidth < 560 ? 1.45 : 1);
+      camera.position.set(target.x + d*Math.cos(pitch)*Math.sin(yaw), target.y + d*Math.sin(pitch), target.z + d*Math.cos(pitch)*Math.cos(yaw));
+      camera.lookAt(target); renderer.render(scene, camera);
+      const w = host.clientWidth, h = host.clientHeight;
+      labels.forEach(L => {
+        if(!L.on){ L.el.style.display = 'none'; return; }
+        v.copy(L.pos).project(camera);
+        if(v.z > 1){ L.el.style.display = 'none'; return; }
+        L.el.style.display = '';
+        L.el.style.transform = `translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-115%)`;
+      });
+    }
+    function label(text, cls){ const el = document.createElement('span'); el.className = 'lab3 ' + (cls || ''); el.textContent = text; host.appendChild(el); const L = {el, pos:new THREE.Vector3(), on:true}; labels.push(L); return L; }
+    canvas.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, yaw, pitch}; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => { if(!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * .006; pitch = Math.max(.12, Math.min(1.4, drag.pitch + (e.clientY - drag.y) * .005)); });
+    const end = () => { drag = null; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+    let visible = false, raf = 0, last = 0, tick = null;
+    function loop(t){ raf = 0; if(!visible) return; const dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t; if(tick) tick(dt); render(); raf = requestAnimationFrame(loop); }
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible && !raf){ last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(host);
+    addEventListener('resize', size); size();
+    return {scene, label, render, onTick(f){ tick = f; }, resetView(){ yaw = o.yaw; pitch = o.pitch; }};
   }
-  const on = {limits:document.getElementById('r-limits'), cont:document.getElementById('r-cont'), cross:document.getElementById('r-cross')};
-  const names = {limits:'limits', cont:'continuity', cross:'cross-sensor'};
-  const INK = '#161513', INK3 = '#78746a', RULE = '#d3ccbd', RED = '#a8231a';
-  function draw(){
-    const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
-    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-    const L = 92, R = 16, T = 22, lane = 18, cb = H - 3*lane - 30;
-    const x = i => L + (W-L-R) * i/(N-1), y = v => T + (cb-T) * (1 - v/260);
-    ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textBaseline = 'middle';
-    [0,60,120,180,240].forEach(v => { ctx.strokeStyle = RULE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L,y(v)); ctx.lineTo(W-R,y(v)); ctx.stroke(); ctx.fillStyle = INK3; ctx.textAlign = 'right'; ctx.fillText(v, L-8, y(v)); });
-    if(on.limits.checked){ ctx.strokeStyle = INK; ctx.setLineDash([5,4]); [LIM[0],LIM[1]].forEach(v => { ctx.beginPath(); ctx.moveTo(L,y(v)); ctx.lineTo(W-R,y(v)); ctx.stroke(); }); ctx.setLineDash([]); }
-    const tr = (arr, col, w, dash) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); arr.forEach((v,i) => i ? ctx.lineTo(x(i),y(v)) : ctx.moveTo(x(i),y(v))); ctx.stroke(); ctx.setLineDash([]); };
-    tr(B, INK3, 1.1, [3,2]); tr(A, INK, 1.4);
-    ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.fillText('— sensor A (ECG)', L+8, 10); ctx.fillStyle = INK3; ctx.fillText('- - sensor B (pulse-ox)', L+150, 10);
-    const u = new Set(); Object.keys(F).forEach(k => { if(on[k].checked) F[k].forEach(i => u.add(i)); });
-    ctx.fillStyle = RED; u.forEach(i => [A[i],B[i]].forEach(v => { ctx.beginPath(); ctx.arc(x(i), y(v), 3.2, 0, 7); ctx.fill(); }));
-    Object.keys(F).forEach((k, row) => {
-      const ly = cb + 20 + row*lane;
-      ctx.fillStyle = on[k].checked ? INK : '#b5afa2'; ctx.textAlign = 'right'; ctx.fillText(names[k], L-8, ly);
-      ctx.strokeStyle = RULE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L,ly); ctx.lineTo(W-R,ly); ctx.stroke();
-      if(on[k].checked){ ctx.strokeStyle = RED; ctx.lineWidth = 2; F[k].forEach(i => { ctx.beginPath(); ctx.moveTo(x(i), ly-6); ctx.lineTo(x(i), ly+6); ctx.stroke(); }); }
+  function bar(id, handler){
+    const b = document.getElementById(id);
+    b.addEventListener('click', e => { const btn = e.target.closest('button'); if(btn) handler(btn.dataset.k, btn); });
+    return k => b.querySelector(`[data-k="${k}"]`);
+  }
+  const lambert = c => new THREE.MeshLambertMaterial({color:c});
+
+  /* ================= 3D: V2X simulation ================= */
+  function initV2X(){
+    const host = document.getElementById('v2x-stage'); if(!host) return;
+    const S = stage(host, {yaw:.5, pitch:1.0, dist:64, fov:36, target:new THREE.Vector3(0,0,5)});
+    const sc = S.scene;
+    const R = 9, W = 3, H = 18, RANGE = 10, V2V = 7.5;
+    const opt = {play:!reduce, v2v:true, v2i:true, att:true, speed:1};
+    const GREEN = 0x2e9d5b, RED = 0xc0392b, BLUE = 0x1772d0;
+
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(76, 60), lambert(0xd3dbd2)); ground.rotation.x = -Math.PI/2; ground.position.z = 4.5; sc.add(ground);
+    const roadMat = lambert(0x5d6670);
+    const seg = (x,z,w,d) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w,.06,d), roadMat); m.position.set(x,.03,z); sc.add(m); };
+    seg(0,-R,2*R+W,W); seg(0,R,2*R+W,W); seg(-R,0,W,2*R+W); seg(R,0,W,2*R+W); seg(0,H,68,W); seg(0,(R+H)/2,W,H-R-W);
+    const dash = new THREE.MeshBasicMaterial({color:0xffffff});
+    for(let x = -33; x < 33; x += 2.4){ const d = new THREE.Mesh(new THREE.BoxGeometry(1.1,.02,.12), dash); d.position.set(x,.07,H); sc.add(d); }
+    const bMat = lambert(0xc5ccd6);
+    [[-3.2,-3,3,2.4],[3,-2.8,2.6,3.6],[-2.8,3.2,3.2,1.8],[3.2,3,2.6,3],[-22,-4,4,3],[22,-3,4.5,2.6],[-23,8,3,4],[22,9,4,2.2],[-13,27,5,2.4],[14,27,4,3.2]]
+      .forEach(([x,z,w,h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w,h,w), bMat); b.position.set(x,h/2,z); sc.add(b); });
+
+    // roadside units
+    const rsus = [[-13,0],[13,0],[0,H+3.2]].map(([x,z], i) => {
+      const g = new THREE.Group(); g.position.set(x,0,z);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,3.4,8), lambert(0x6b7785)); pole.position.y = 1.7; g.add(pole);
+      const headMat = new THREE.MeshLambertMaterial({color:0x3a4654, emissive:0x000000});
+      const head = new THREE.Mesh(new THREE.BoxGeometry(1,.62,.62), headMat); head.position.y = 3.5; g.add(head);
+      const ant = new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.9,6), lambert(0x3a4654)); ant.position.set(.3,4.2,0); g.add(ant);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(RANGE-.1, RANGE, 72), new THREE.MeshBasicMaterial({color:GREEN, transparent:true, opacity:.45, side:THREE.DoubleSide})); ring.rotation.x = -Math.PI/2; ring.position.y = .09; g.add(ring);
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(RANGE, 72), new THREE.MeshBasicMaterial({color:GREEN, transparent:true, opacity:.06, depthWrite:false})); disc.rotation.x = -Math.PI/2; disc.position.y = .08; g.add(disc);
+      sc.add(g);
+      const lab = S.label('RSU ' + (i+1)); lab.pos.set(x, 4.8, z);
+      const msg = S.label('', 'bad'); msg.pos.set(x, 6.3, z); msg.on = false;
+      return {x, z, pos:new THREE.Vector3(x,3.5,z), headMat, flash:0, flashCol:new THREE.Color(GREEN), msg, msgT:0};
     });
-    ctx.fillStyle = INK3; ctx.textAlign = 'center'; ctx.fillText('sample →', L + (W-L-R)/2, H-8);
-    document.getElementById('plaus-count').textContent = u.size + ' of ' + N + ' samples flagged.';
+
+    // vehicles
+    const carGeo = new THREE.BoxGeometry(1.7,.55,.86), cabGeo = new THREE.BoxGeometry(.9,.42,.74), cabMat = lambert(0xf3f5f7);
+    function makeCar(color){ const g = new THREE.Group(); const body = new THREE.Mesh(carGeo, lambert(color)); body.position.y = .42; g.add(body); const cab = new THREE.Mesh(cabGeo, cabMat); cab.position.set(-.12,.9,0); g.add(cab); sc.add(g); return {g, body}; }
+    function ringPoint(s, h){
+      const L = 8*h; s = ((s % L) + L) % L;
+      if(s < 2*h) return [-h+s, -h, 1, 0];
+      if(s < 4*h) return [h, -h+(s-2*h), 0, 1];
+      if(s < 6*h) return [h-(s-4*h), h, -1, 0];
+      return [-h, h-(s-6*h), 0, -1];
+    }
+    const cars = [], shades = [0x1772d0, 0x3d5a80, 0x5b8def, 0x2c3e50, 0x4a6fa5];
+    const add = (path, lane, s, v, color, att) => { const c = makeCar(color); cars.push({path, lane, s, v, g:c.g, att:!!att, pos:new THREE.Vector3(), top:new THREE.Vector3(), nbrs:[], rsu:null}); };
+    const outerL = 8*(R+.75), innerL = 8*(R-.75);
+    for(let i = 0; i < 6; i++) add('ring', 1, i*outerL/6, 4.4, i === 3 ? RED : shades[i%5], i === 3);
+    for(let i = 0; i < 5; i++) add('ring', -1, i*innerL/5 + 2, 4.0, shades[(i+2)%5]);
+    for(let i = 0; i < 5; i++) add('hw', 1, i*68/5, 6.2, shades[(i+1)%5]);
+    for(let i = 0; i < 4; i++) add('hw', -1, i*68/4 + 5, 5.6, shades[(i+3)%5]);
+    const attacker = cars.find(c => c.att);
+    const aura = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), new THREE.MeshBasicMaterial({color:RED, transparent:true, opacity:.1, depthWrite:false})); sc.add(aura);
+    const attLab = S.label('attacker', 'bad');
+    const ghost = makeCar(RED);
+    ghost.g.traverse(m => { if(m.material){ m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = .3; } });
+    ghost.g.visible = false;
+    const ghostLab = S.label('spoofed position', 'bad'); ghostLab.on = false;
+    let ghostT = 0;
+
+    function place(c){
+      if(c.path === 'ring'){
+        const [x,z,dx,dz] = ringPoint(c.s, R + (c.lane > 0 ? .75 : -.75));
+        c.pos.set(x,0,z); c.g.position.copy(c.pos); c.g.rotation.y = Math.atan2(-dz*c.lane, dx*c.lane);
+      } else {
+        let x = ((c.s % 68) + 68) % 68 - 34; x *= c.lane;
+        c.pos.set(x, 0, H + (c.lane > 0 ? .75 : -.75)); c.g.position.copy(c.pos); c.g.rotation.y = c.lane > 0 ? 0 : Math.PI;
+      }
+      c.top.set(c.pos.x, 1.25, c.pos.z);
+    }
+
+    // link lines
+    const MAXL = 400, lp = new Float32Array(MAXL*6), lc = new Float32Array(MAXL*6);
+    const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lp,3)); lg.setAttribute('color', new THREE.BufferAttribute(lc,3));
+    sc.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({vertexColors:true, transparent:true, opacity:.8})));
+    const cV = new THREE.Color(BLUE), cI = new THREE.Color(GREEN), cA = new THREE.Color(RED);
+    const pushL = (n,a,b,c) => { if(n >= MAXL) return n; lp.set([a.x,a.y,a.z,b.x,b.y,b.z], n*6); lc.set([c.r,c.g,c.b,c.r,c.g,c.b], n*6); return n+1; };
+
+    // message packets
+    const pkts = [], pGeo = new THREE.SphereGeometry(.3, 12, 8);
+    const pt = o => o.top || o.pos;
+    function send(a, b, color, onArrive){ const m = new THREE.Mesh(pGeo, new THREE.MeshBasicMaterial({color})); sc.add(m); pkts.push({a, b, t:0, m, onArrive}); }
+    const stats = {ok:0, relay:0, fake:0, bad:0};
+    function verify(r, ok){
+      r.flash = 1; r.flashCol.set(ok ? GREEN : RED);
+      if(ok) stats.ok++; else { stats.bad++; r.msg.el.textContent = 'rejected: invalid signature'; r.msg.on = true; r.msgT = 1.8; }
+    }
+
+    let tNorm = 0, tAtt = 0, tStat = 0, links = {v2v:0, v2i:0};
+    const statEl = document.getElementById('v2x-stats');
+    function drawStats(){
+      const n = cars.filter(c => !c.att || opt.att).length;
+      statEl.innerHTML = `<div>vehicles<b>${n}</b></div><div>V2V links now<b>${links.v2v}</b></div><div>V2I links now<b>${links.v2i}</b></div><div>verified at RSU<b style="color:#2e9d5b">${stats.ok}</b></div><div>relayed V2V<b>${stats.relay}</b></div><div>fake msgs sent<b style="color:#c0392b">${stats.fake}</b></div><div>fake msgs rejected<b style="color:#c0392b">${stats.bad}</b></div>`;
+    }
+
+    S.onTick(dt0 => {
+      const dt = opt.play ? dt0 * opt.speed : 0;
+      cars.forEach(c => { c.s += c.v * dt * (c.path === 'ring' ? c.lane : 1); place(c); c.g.visible = !c.att || opt.att; });
+      const act = cars.filter(c => !c.att || opt.att);
+      act.forEach(c => { c.nbrs = []; c.rsu = null; let best = RANGE;
+        rsus.forEach(r => { const d = Math.hypot(c.pos.x - r.x, c.pos.z - r.z); if(d < best){ best = d; c.rsu = r; } }); });
+      let n = 0; links = {v2v:0, v2i:0};
+      for(let i = 0; i < act.length; i++) for(let j = i+1; j < act.length; j++){
+        const a = act[i], b = act[j];
+        if(a.pos.distanceTo(b.pos) < V2V){ a.nbrs.push(b); b.nbrs.push(a); if(opt.v2v){ n = pushL(n, a.top, b.top, (a.att || b.att) ? cA : cV); links.v2v++; } }
+      }
+      if(opt.v2i) act.forEach(c => { if(c.rsu){ n = pushL(n, c.top, c.rsu.pos, c.att ? cA : cI); links.v2i++; } });
+      lg.setDrawRange(0, n*2); lg.attributes.position.needsUpdate = true; lg.attributes.color.needsUpdate = true;
+
+      aura.visible = opt.att; attLab.on = opt.att;
+      if(opt.att){ const k = 3 + Math.sin(performance.now()/260)*.8; aura.scale.setScalar(k); aura.position.set(attacker.pos.x, .6, attacker.pos.z); attLab.pos.set(attacker.pos.x, 2.1, attacker.pos.z); }
+
+      if(dt > 0){
+        tNorm += dt; tAtt += dt;
+        if(tNorm > .35){ tNorm = 0;
+          const pool = act.filter(c => !c.att), c = pool[Math.floor(Math.random()*pool.length)];
+          if(opt.v2i && c.rsu) send(c, c.rsu, GREEN, () => verify(c.rsu, true));
+          else if(opt.v2v && c.nbrs.length){
+            const nb = c.nbrs.find(x => x.rsu && !x.att) || c.nbrs.find(x => !x.att);
+            if(nb) send(c, nb, BLUE, () => { stats.relay++; if(opt.v2i && nb.rsu) send(nb, nb.rsu, GREEN, () => verify(nb.rsu, true)); });
+          }
+        }
+        if(opt.att && tAtt > 1.1){ tAtt = 0; stats.fake++;
+          ghostT = 1.2; ghost.g.visible = true; ghostLab.on = true;
+          ghost.g.position.set(attacker.pos.x + 4, 0, attacker.pos.z + 3); ghost.g.rotation.y = attacker.g.rotation.y;
+          ghostLab.pos.set(ghost.g.position.x, 2.1, ghost.g.position.z);
+          if(opt.v2i && attacker.rsu) send(attacker, attacker.rsu, RED, () => verify(attacker.rsu, false));
+          if(opt.v2v) attacker.nbrs.filter(x => !x.att).slice(0,2).forEach(nb => send(attacker, nb, RED, () => { if(opt.v2i && nb.rsu) send(nb, nb.rsu, RED, () => verify(nb.rsu, false)); }));
+        }
+      }
+      if(ghostT > 0){ ghostT -= dt0; if(ghostT <= 0){ ghost.g.visible = false; ghostLab.on = false; } }
+
+      for(let i = pkts.length - 1; i >= 0; i--){
+        const p = pkts[i], a = pt(p.a), b = pt(p.b), d = Math.max(1, a.distanceTo(b));
+        p.t += dt * 16 / d;
+        const q = Math.min(1, p.t);
+        p.m.position.lerpVectors(a, b, q); p.m.position.y += Math.sin(Math.PI * q) * 1.2;
+        if(p.t >= 1){ sc.remove(p.m); p.m.material.dispose(); pkts.splice(i, 1); if(p.onArrive) p.onArrive(); }
+      }
+      rsus.forEach(r => {
+        r.flash = Math.max(0, r.flash - dt0*2.2);
+        r.headMat.emissive.copy(r.flashCol).multiplyScalar(r.flash*.9);
+        if(r.msgT > 0){ r.msgT -= dt0; if(r.msgT <= 0) r.msg.on = false; }
+      });
+      tStat += dt0; if(tStat > .25){ tStat = 0; drawStats(); }
+    });
+
+    const btn = bar('v2x-bar', (k, b) => {
+      if(k === 'view'){ S.resetView(); return; }
+      if(k === 'speed'){ opt.speed = opt.speed === 1 ? 2 : 1; b.setAttribute('aria-pressed', opt.speed === 2); return; }
+      opt[k] = !opt[k]; b.setAttribute('aria-pressed', opt[k]);
+      if(k === 'play') b.innerHTML = opt.play ? '&#10074;&#10074; Pause' : '&#9654; Play';
+      if(k === 'att' && !opt.att){ ghost.g.visible = false; ghostLab.on = false; }
+    });
+    if(!opt.play){ const p = btn('play'); p.innerHTML = '&#9654; Play'; p.setAttribute('aria-pressed', 'false'); }
+    cars.forEach(place); drawStats();
   }
-  Object.values(on).forEach(c => c.addEventListener('change', draw));
-  addEventListener('resize', draw); draw();
-  if(document.fonts) document.fonts.ready.then(draw);
-})();
 
-/* ---------- Fig. 1: interactive 3D scatter ---------- */
-function initFig1(){
-  const host = document.getElementById('fig3d'), cv = document.getElementById('c3d');
-  if(!host) return;
-  if(typeof THREE === 'undefined'){ const d = document.createElement('div'); d.className = 'fallback'; d.textContent = '3D figure needs an internet connection to load.'; host.appendChild(d); return; }
-  const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 50);
-  const g = new THREE.Group(); scene.add(g);
+  /* ================= 3D: banking protocol animation ================= */
+  function initBank(){
+    const host = document.getElementById('bank-stage'); if(!host) return;
+    const S = stage(host, {yaw:0, pitch:.42, dist:23, fov:34, target:new THREE.Vector3(0,1.3,0)});
+    const sc = S.scene, X = {store:-7.5, phone:0, bank:7.5};
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(40,16), lambert(0xd6dce3)); ground.rotation.x = -Math.PI/2; sc.add(ground);
 
-  const AX = {hr:[0,280], sp:[60,110], tp:[24,48]};
-  const n = (v, [a,b]) => (v - a) / (b - a) * 2 - 1;
-  const P = (hr, sp, tp) => new THREE.Vector3(n(hr,AX.hr), n(sp,AX.sp), n(tp,AX.tp));
+    // third-party store
+    const store = new THREE.Group(); store.position.x = X.store;
+    const sb = new THREE.Mesh(new THREE.BoxGeometry(2.6,1.9,1.9), lambert(0xb9c6d6)); sb.position.y = .95; store.add(sb);
+    const aw = new THREE.Mesh(new THREE.BoxGeometry(2.8,.14,.8), lambert(0xf09228)); aw.position.set(0,1.55,1.2); aw.rotation.x = .25; store.add(aw);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(.7,1.1,.05), lambert(0x8a94a0)); door.position.set(0,.55,.96); store.add(door);
+    sc.add(store);
 
-  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2,2,2)), new THREE.LineBasicMaterial({color:0xb9b1a1})));
-  const grid = [];
-  for(let k = -1; k <= 1.001; k += .5){ grid.push(k,-1,-1, k,-1,1,  -1,-1,k, 1,-1,k,  -1,k,-1, 1,k,-1,  k,-1,-1, k,1,-1); }
-  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(grid,3));
-  g.add(new THREE.LineSegments(gg, new THREE.LineBasicMaterial({color:0xd8d1c2})));
+    // client device
+    const phone = new THREE.Group(); phone.position.set(X.phone, 1.25, 0);
+    phone.add(new THREE.Mesh(new THREE.BoxGeometry(1.05,2.05,.14), lambert(0x232a33)));
+    const screenMat = new THREE.MeshBasicMaterial({color:0xdfe9f5});
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(.88,1.75), screenMat); scr.position.z = .075; phone.add(scr);
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(.8,.1,.6), lambert(0xc9d0d8)); stand.position.y = -1.08; phone.add(stand);
+    sc.add(phone);
 
-  const lo = P(30,70,32), hi = P(220,100,42);
-  const lim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(hi.x-lo.x, hi.y-lo.y, hi.z-lo.z)), new THREE.LineDashedMaterial({color:0x161513, dashSize:.045, gapSize:.035}));
-  lim.position.set((hi.x+lo.x)/2, (hi.y+lo.y)/2, (hi.z+lo.z)/2); lim.computeLineDistances(); g.add(lim);
+    // bank server
+    const bank = new THREE.Group(); bank.position.x = X.bank;
+    const stone = lambert(0xc9d1db), stone2 = lambert(0xaab5c2);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(3.6,.3,2.4), stone2); base.position.y = .15; bank.add(base);
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(3,1.6,.3), stone2); wall.position.set(0,1.1,-.7); bank.add(wall);
+    [-1.25,-.42,.42,1.25].forEach(x => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,1.6,14), stone); c.position.set(x,1.1,.75); bank.add(c); });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(3.8,.3,2.6), stone2); top.position.y = 2.05; bank.add(top);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.25,.8,4), stone); roof.rotation.y = Math.PI/4; roof.scale.set(1,1,.66); roof.position.y = 2.6; bank.add(roof);
+    const db = new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.9,20), lambert(0x6c7a89)); db.position.set(1.4,.75,-1.6); bank.add(db);
+    sc.add(bank);
 
-  const r = rng(11), ok = [], bad = [], drops = [];
-  const push = (arr, hr, sp, tp) => arr.push(...P(hr, sp, tp).toArray());
-  for(let i = 0; i < 620; i++) push(ok, 76 + gauss(r)*12, Math.min(100, 96.6 + gauss(r)*1.5), 36.8 + gauss(r)*.4);
-  for(let i = 0; i < 170; i++) push(ok, 138 + gauss(r)*16, Math.min(100, 94.5 + gauss(r)*2), 37.7 + gauss(r)*.4);
-  for(let i = 0; i < 40; i++) push(ok, 58 + gauss(r)*6, Math.min(100, 93 + gauss(r)*2.5), 36.2 + gauss(r)*.5);
-  const out = [
-    ...Array.from({length:6}, () => [r()*12, 96 + gauss(r), 36.7 + gauss(r)*.3]),
-    ...Array.from({length:6}, () => [80 + gauss(r)*10, 102 + r()*6, 36.9 + gauss(r)*.3]),
-    ...Array.from({length:5}, () => [75 + gauss(r)*10, 96 + gauss(r), 26 + r()*3.5]),
-    ...Array.from({length:4}, () => [235 + r()*30, 95 + gauss(r), 37 + gauss(r)*.4]),
-    ...Array.from({length:3}, () => [90 + gauss(r)*10, 64 + r()*4, 37 + gauss(r)*.4]),
-  ];
-  out.forEach(([h,s,t]) => { push(bad, h, s, t); const v = P(h,s,t); drops.push(v.x, v.y, v.z, v.x, -1, v.z); });
+    const mkRing = x => { const m = new THREE.Mesh(new THREE.RingGeometry(1.75,2,56), new THREE.MeshBasicMaterial({color:0x2e9d5b, transparent:true, opacity:0, side:THREE.DoubleSide})); m.rotation.x = -Math.PI/2; m.position.set(x,.03,0); sc.add(m); return m; };
+    const ringPhone = mkRing(X.phone), ringBank = mkRing(X.bank);
 
-  const disc = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.beginPath(); x.arc(32,32,26,0,7); x.fillStyle = '#fff'; x.fill(); return new THREE.CanvasTexture(c); })();
-  const mk = (arr, col, size, op) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(arr,3)); return new THREE.Points(geo, new THREE.PointsMaterial({color:col, size, map:disc, transparent:true, opacity:op, alphaTest:.3, depthWrite:false})); };
-  g.add(mk(ok, 0x161513, .036, .72));
-  g.add(mk(bad, 0xa8231a, .07, 1));
-  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(drops,3));
-  g.add(new THREE.LineSegments(dg, new THREE.LineBasicMaterial({color:0xa8231a, transparent:true, opacity:.16})));
+    S.label('Third-party store').pos.set(X.store, 2.6, 0);
+    S.label('Client device').pos.set(X.phone, 2.75, 0);
+    S.label('Bank server (stores I)').pos.set(X.bank, 3.35, 0);
+    const vPhone = S.label('', 'good'), vBank = S.label('', 'good');
+    vPhone.pos.set(X.phone, 3.6, 0); vBank.pos.set(X.bank, 4.15, 0); vPhone.on = vBank.on = false;
+    const pkLab = S.label('', 'pk'); pkLab.on = false;
 
-  const labels = [
-    {t:'heart rate (bpm)', p:new THREE.Vector3(0,-1.22,1.18), ax:1},
-    {t:'SpO₂ (%)', p:new THREE.Vector3(-1.22,0,1.18), ax:1},
-    {t:'skin temp (°C)', p:new THREE.Vector3(1.25,-1.18,0), ax:1},
-    {t:'0', p:new THREE.Vector3(-1,-1.12,1.12)}, {t:'280', p:new THREE.Vector3(1,-1.12,1.12)},
-    {t:'60', p:new THREE.Vector3(-1.12,-1,1.1)}, {t:'110', p:new THREE.Vector3(-1.12,1,1.1)},
-    {t:'24', p:new THREE.Vector3(1.12,-1.08,-1)}, {t:'48', p:new THREE.Vector3(1.12,-1.08,1)},
-  ].map(l => { const d = document.createElement('span'); d.className = 'lab' + (l.ax ? ' ax' : ''); d.textContent = l.t; host.appendChild(d); return {...l, el:d}; });
+    // message paths
+    const V = (x,y,z) => new THREE.Vector3(x,y,z);
+    const curves = {
+      'store-phone': new THREE.QuadraticBezierCurve3(V(X.store,2.3,0), V((X.store+X.phone)/2,4.5,0), V(X.phone,2.3,0)),
+      'phone-bank':  new THREE.QuadraticBezierCurve3(V(X.phone,2.3,0), V((X.phone+X.bank)/2,4.5,0), V(X.bank,2.3,0)),
+      'bank-phone':  new THREE.QuadraticBezierCurve3(V(X.bank,1.9,.4), V((X.bank+X.phone)/2,3.4,1.3), V(X.phone,1.9,.4)),
+    };
+    Object.values(curves).forEach(c => { const g = new THREE.BufferGeometry().setFromPoints(c.getPoints(40)); const l = new THREE.Line(g, new THREE.LineDashedMaterial({color:0x9aa5b1, dashSize:.25, gapSize:.18})); l.computeLineDistances(); sc.add(l); });
+    const pkt = new THREE.Mesh(new THREE.BoxGeometry(.55,.38,.38), new THREE.MeshLambertMaterial({color:0x1772d0, emissive:0x0b2e55})); pkt.visible = false; sc.add(pkt);
 
-  let yaw = -.62, pitch = .38, auto = !reduce, drag = null, visible = true, raf = 0;
-  function size(){ const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
-  function render(){
-    const d = 5.4;
-    camera.position.set(d*Math.cos(pitch)*Math.sin(yaw), d*Math.sin(pitch), d*Math.cos(pitch)*Math.cos(yaw));
-    camera.lookAt(0,0,0);
-    renderer.render(scene, camera);
-    const w = host.clientWidth, h = host.clientHeight;
-    labels.forEach(l => { const v = l.p.clone().project(camera); l.el.style.transform = `translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-50%)`; });
+    const stepEl = document.getElementById('bank-step'), statEl = document.getElementById('bank-stats');
+    let mode = 'genuine', steps = [], i = 0, t = 0, bytes = 0, playing = !reduce, holdEnd = 0;
+    const SCREEN = {genuine:0xdfe9f5, tampered:0xf6d9d4};
+    function build(){
+      const tam = mode === 'tampered';
+      steps = [
+        {txt:'The third-party store sends a partial bundle: the first part of the code, a link to the bank, and a signature.', dur:2.4, path:'store-phone', col:0x8a94a0, tag:'partial bundle'},
+        {txt: tam ? 'The device hashes the APK it received: I′ = SHA-256(APK). This copy was tampered with.' : 'The device hashes the APK it received: I′ = SHA-256(APK).', dur:1.8, glow:true, note:'I′ = SHA-256(APK)'},
+        {txt:'M1 = (I′, T1) goes to the bank.', dur:2.2, path:'phone-bank', col:0x1772d0, tag:'M1 · 36 B', bytes:36},
+        tam ? {txt:'The bank compares I′ with its stored digest I. They differ, so the session ends. The fake app cannot install.', dur:4, verdict:['bank', false, 'I′ ≠ I · session ended']}
+            : {txt:'The bank checks that T1 is fresh and that I′ equals its stored digest I. It does.', dur:2, verdict:['bank', true, 'fresh · I′ = I ✓']},
+      ];
+      if(!tam) steps.push(
+        {txt:'M2 = (J, T2): the bank sends a second code back.', dur:2.2, path:'bank-phone', col:0x1772d0, tag:'M2 · 36 B', bytes:36},
+        {txt:'The device builds the key: KEY = I′ || J (64 bytes).', dur:1.8, glow:true, note:'KEY = I′ || J'},
+        {txt:'M3 = (σ, T3): the bank sends the signature.', dur:2.4, path:'bank-phone', col:0x6c3fc4, tag:'M3 · 260 B', bytes:260},
+        {txt:'The device checks σ against KEY. They match, so the installation finishes. Total on the wire: 332 bytes.', dur:4, verdict:['phone', true, 'verified · install ✓']}
+      );
+      i = 0; t = 0; bytes = 0; holdEnd = 0;
+      screenMat.color.set(SCREEN[mode]);
+      ringPhone.material.opacity = ringBank.material.opacity = 0;
+      vPhone.on = vBank.on = false; pkt.visible = false; pkLab.on = false;
+      show();
+    }
+    function show(){
+      const done = i >= steps.length, st = steps[Math.min(i, steps.length - 1)];
+      const res = done ? (mode === 'tampered' ? 'blocked' : 'installed') : '…';
+      const resCol = done ? (mode === 'tampered' ? '#c0392b' : '#2e9d5b') : '#666';
+      const msgs = bytes >= 332 ? 3 : bytes >= 72 ? 2 : bytes >= 36 ? 1 : 0;
+      stepEl.innerHTML = `<small>Step ${Math.min(i + 1, steps.length)} of ${steps.length} · ${mode === 'tampered' ? 'tampered APK' : 'genuine APK'}</small>${st.txt}`;
+      statEl.innerHTML = `<div>messages<b>${msgs} / 3</b></div><div>bytes on the wire<b>${bytes} B</b></div><div>result<b style="color:${resCol}">${res}</b></div>`;
+    }
+    const ease = p => p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+    S.onTick(dt => {
+      if(!playing) return;
+      if(i >= steps.length){ holdEnd += dt; if(holdEnd > 2.5) build(); return; }
+      const st = steps[i]; t += dt; const p = Math.min(1, t / st.dur);
+      if(st.path){
+        pkt.visible = true; pkt.material.color.set(st.col);
+        const q = curves[st.path].getPoint(ease(Math.min(1, p * 1.15)));
+        pkt.position.copy(q); pkt.rotation.y += dt * 3;
+        pkLab.on = true; pkLab.el.textContent = st.tag; pkLab.pos.set(q.x, q.y + .45, q.z);
+      } else { pkt.visible = false; pkLab.on = false; }
+      if(st.glow){ const k = .5 + .5*Math.sin(t*9); screenMat.color.set(SCREEN[mode]).lerp(new THREE.Color(0x8fb8ec), k*.8); vPhone.on = true; vPhone.el.className = 'lab3 pk'; vPhone.el.textContent = st.note; }
+      if(st.verdict){
+        const [who, ok, txt] = st.verdict, ring = who === 'bank' ? ringBank : ringPhone, L = who === 'bank' ? vBank : vPhone;
+        ring.material.color.set(ok ? 0x2e9d5b : 0xc0392b); ring.material.opacity = Math.min(.85, p*3);
+        L.on = true; L.el.className = 'lab3 ' + (ok ? 'good' : 'bad'); L.el.textContent = txt;
+        if(who === 'phone' && ok) screenMat.color.set(0xcdebd8);
+        if(!ok) screenMat.color.set(0xf2c4bd);
+      }
+      if(t >= st.dur){
+        if(st.bytes) bytes += st.bytes;
+        if(st.glow){ screenMat.color.set(SCREEN[mode]); vPhone.on = false; }
+        i++; t = 0; show();
+      }
+    });
+    function togglePlay(){ playing = !playing; const p = btn('play'); p.setAttribute('aria-pressed', playing); p.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play'; }
+    const btn = bar('bank-bar', k => {
+      if(k === 'view'){ S.resetView(); return; }
+      if(k === 'genuine' || k === 'tampered'){
+        mode = k; btn('genuine').setAttribute('aria-pressed', k === 'genuine'); btn('tampered').setAttribute('aria-pressed', k === 'tampered');
+        build(); if(!playing) togglePlay(); return;
+      }
+      if(k === 'replay'){ build(); if(!playing) togglePlay(); return; }
+      if(k === 'play') togglePlay();
+    });
+    if(!playing){ const p = btn('play'); p.setAttribute('aria-pressed', 'false'); p.innerHTML = '&#9654; Play'; }
+    build();
   }
-  function loop(){ raf = 0; if(!visible) return; if(auto && !drag) yaw += .0016; render(); if(auto) raf = requestAnimationFrame(loop); }
-  const kick = () => { if(!raf) raf = requestAnimationFrame(loop); };
-  host.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, yaw, pitch}; host.setPointerCapture(e.pointerId); auto = false; });
-  host.addEventListener('pointermove', e => { if(!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * .008; pitch = Math.max(-.2, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * .006)); render(); });
-  const end = () => { if(drag){ drag = null; setTimeout(() => { if(!drag && !reduce){ auto = true; kick(); } }, 2500); } };
-  host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible) kick(); }).observe(host);
-  addEventListener('resize', () => { size(); render(); });
-  size(); render(); kick();
-}
-if(document.readyState === 'complete') initFig1(); else addEventListener('load', initFig1);
+
+  function init3D(){
+    if(typeof THREE === 'undefined'){
+      document.querySelectorAll('.sim-stage').forEach(h => { const d = document.createElement('div'); d.className = 'sim-fallback'; d.textContent = 'The 3D view needs an internet connection to load.'; h.appendChild(d); });
+      return;
+    }
+    try { initV2X(); } catch(e){ console.error(e); }
+    try { initBank(); } catch(e){ console.error(e); }
+  }
+  if(document.readyState === 'complete') init3D(); else addEventListener('load', init3D);
 })();
 </script>
 </body>
