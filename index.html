@@ -3,1089 +3,861 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amol Kumar — AI Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<title>Amol Kumar — Software Engineer & Security Researcher</title>
+<meta name="description" content="Amol Kumar — software engineer building AI workflows and security systems. Final-year B.Tech CSE at SIT Siliguri. Research on credential verification and data plausibility.">
+<meta name="theme-color" content="#0d0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d0e11'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23d9a441'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+/* ---------- Tokens ---------- */
 :root{
-  --neon:#00d4ff;
-  --neon2:#0088ff;
-  --neon3:#00ffcc;
-  --dark:#020b18;
-  --dark2:#041428;
-  --panel:rgba(0,20,40,0.75);
-  --glass:rgba(0,212,255,0.05);
-  --border:rgba(0,212,255,0.2);
-  --border2:rgba(0,212,255,0.5);
-  --text:#c8e6f5;
-  --font-hud:'Orbitron',monospace;
-  --font-mono:'Share Tech Mono',monospace;
-  --font-body:'Rajdhani',sans-serif;
+  --bg:#0d0e11;
+  --bg-2:#13151a;
+  --bg-3:#1a1d23;
+  --line:rgba(236,232,224,.12);
+  --line-strong:rgba(236,232,224,.24);
+  --text:#ece8e0;
+  --muted:#a0a3aa;
+  --faint:#6c7079;
+  --accent:#d9a441;
+  --accent-soft:rgba(217,164,65,.14);
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --pad:clamp(20px,5vw,64px);
+  --max:1240px;
 }
-html{scroll-behavior:smooth}
-body{background:var(--dark);color:var(--text);font-family:var(--font-body);font-size:16px;overflow-x:hidden;cursor:none}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--accent);color:#111}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#111;padding:8px 14px;z-index:300;font-family:var(--mono);font-size:13px}
+.skip:focus{left:8px}
 
-/* CUSTOM CURSOR */
-#cursor{position:fixed;width:12px;height:12px;background:var(--neon);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s;mix-blend-mode:screen;box-shadow:0 0 10px var(--neon),0 0 20px var(--neon)}
-#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(0,212,255,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;mix-blend-mode:screen}
+/* ---------- Type helpers ---------- */
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.1}
+em{font-style:italic;color:var(--accent)}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line-strong);padding:2px 9px;margin:0 6px 6px 0;border-radius:2px;letter-spacing:.02em}
 
-/* CANVAS */
-#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.is-solid{background:rgba(13,14,17,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--serif);font-size:21px;text-decoration:none;letter-spacing:-.01em}
+.brand b{font-weight:400;color:var(--accent)}
+.nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+.nav-links a{font-size:14px;text-decoration:none;color:var(--muted);transition:color .2s;padding:6px 0;border-bottom:1px solid transparent}
+.nav-links a:hover,.nav-links a.is-active{color:var(--text);border-color:var(--accent)}
+.nav-links .cta{border:1px solid var(--line-strong);padding:7px 16px;color:var(--text);border-radius:2px;transition:border-color .2s,background .2s}
+.nav-links .cta:hover{border-color:var(--accent);background:var(--accent-soft)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-strong);color:var(--text);font-family:var(--mono);font-size:12px;padding:7px 12px;cursor:pointer;border-radius:2px;letter-spacing:.06em}
 
-/* SCANLINES */
-body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.05) 2px,rgba(0,0,0,0.05) 4px);pointer-events:none;z-index:1}
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 40px;overflow:hidden;border-bottom:1px solid var(--line)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(13,14,17,.82) 34%,rgba(13,14,17,0) 66%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.eyebrow::before{content:'';width:36px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(2.7rem,6vw,5.6rem);max-width:15ch;margin-bottom:28px}
+.hero .lede{max-width:54ch;font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--muted);margin-bottom:36px}
+.hero .lede strong{color:var(--text);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:64px}
+.btn{font-family:var(--sans);font-size:15px;font-weight:500;text-decoration:none;padding:13px 24px;border:1px solid var(--line-strong);border-radius:2px;transition:all .2s;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#14110a}
+.btn.primary:hover{background:#e6b556;border-color:#e6b556}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);position:relative;z-index:2}
+.facts>div{padding:18px 20px 0 0}
+.facts dt{margin-bottom:4px}
+.facts dd{font-size:15px;color:var(--text);line-height:1.45}
+.fig-note{position:absolute;right:var(--pad);top:88px;z-index:2;text-align:right;max-width:230px;font-size:11px;line-height:1.5;background:rgba(13,14,17,.7);padding:6px 0 6px 10px}
 
-/* NAVBAR */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:rgba(2,11,24,0.9);backdrop-filter:blur(10px)}
-.nav-logo{font-family:var(--font-hud);font-size:14px;color:var(--neon);letter-spacing:3px;text-transform:uppercase}
-.nav-logo span{color:#fff}
-.nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{color:rgba(200,230,245,0.6);text-decoration:none;font-family:var(--font-mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative;padding-bottom:4px}
-.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--neon);transition:width .3s}
-.nav-links a:hover{color:var(--neon)}
-.nav-links a:hover::after{width:100%}
-.nav-status{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--neon3)}
-.status-dot{width:6px;height:6px;background:var(--neon3);border-radius:50%;animation:pulse 1.5s infinite}
+/* ---------- Sections ---------- */
+section.block{padding:clamp(80px,11vw,150px) 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:clamp(40px,6vw,72px);align-items:start}
+.sec-head h2{font-size:clamp(2rem,4vw,3.3rem);max-width:20ch}
+.sec-head p{margin-top:18px;color:var(--muted);max-width:60ch}
+.sec-num{padding-top:14px;border-top:1px solid var(--accent);display:inline-block;min-width:120px}
 
-/* SECTIONS */
-section{position:relative;z-index:2;min-height:100vh;padding:100px 60px 80px}
-.section-inner{max-width:1200px;margin:0 auto}
+/* ---------- Case studies ---------- */
+.case{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:48px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top-color:var(--line-strong)}
+.case-meta dl>div{margin-bottom:18px}
+.case-meta dt{margin-bottom:2px}
+.case-meta dd{font-size:15px;color:var(--text);line-height:1.5}
+.case h3{font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:18px}
+.case .lead{font-size:1.1rem;color:var(--text);max-width:62ch;margin-bottom:12px}
+.case p{color:var(--muted);max-width:62ch;margin-bottom:14px}
+.pipeline{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:36px 0 12px;counter-reset:step;position:relative}
+.pipeline li{position:relative;padding:22px 16px 0 0;border-top:1px solid var(--line-strong);counter-increment:step}
+.pipeline li::before{content:'';position:absolute;top:-5px;left:0;width:9px;height:9px;background:var(--bg);border:1px solid var(--muted);border-radius:50%}
+.pipeline li.human{border-top-color:var(--accent)}
+.pipeline li.human::before{background:var(--accent);border-color:var(--accent)}
+.pipeline .n{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.08em}
+.pipeline h4{font-family:var(--sans);font-size:15.5px;font-weight:600;margin:3px 0 4px}
+.pipeline p{font-size:14px;line-height:1.5;margin:0;color:var(--muted)}
+.callout{border-left:2px solid var(--accent);padding:6px 0 6px 18px;margin:28px 0 8px;max-width:62ch;color:var(--text)}
+.callout .mono{display:block;margin-bottom:4px;color:var(--accent)}
+.outcome{display:flex;gap:40px;margin:26px 0 22px;flex-wrap:wrap}
+.outcome b{display:block;font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1;color:var(--text)}
+.outcome span{font-size:13.5px;color:var(--muted)}
 
-/* HERO */
-#hero{display:flex;align-items:center;justify-content:center;text-align:center;min-height:100vh;padding-top:80px;flex-direction:column;gap:20px}
-.hud-ring{position:absolute;border-radius:50%;border:1px solid rgba(0,212,255,0.15);animation:spin linear infinite}
-.hud-ring:nth-child(1){width:500px;height:500px;animation-duration:40s}
-.hud-ring:nth-child(2){width:700px;height:700px;animation-duration:60s;animation-direction:reverse}
-.hud-ring:nth-child(3){width:900px;height:900px;animation-duration:80s}
-.hero-content{position:relative;z-index:5}
-.init-text{font-family:var(--font-mono);font-size:13px;color:var(--neon);letter-spacing:4px;margin-bottom:20px;opacity:0}
-.hero-name{font-family:var(--font-hud);font-size:clamp(36px,6vw,72px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:6px;line-height:1;text-shadow:0 0 40px rgba(0,212,255,0.5);margin-bottom:10px}
-.hero-subtitle{font-family:var(--font-hud);font-size:clamp(10px,1.5vw,14px);color:var(--neon);letter-spacing:8px;text-transform:uppercase;margin-bottom:24px}
-.typing-wrap{height:40px;display:flex;justify-content:center;align-items:center}
-#typing-text{font-family:var(--font-mono);font-size:clamp(14px,2vw,22px);color:var(--neon3)}
-.cursor-blink{animation:blink .7s infinite}
-.hero-metrics{display:flex;gap:40px;justify-content:center;margin-top:30px}
-.metric{text-align:center;border:1px solid var(--border);padding:14px 24px;background:var(--glass);backdrop-filter:blur(10px)}
-.metric-val{font-family:var(--font-hud);font-size:28px;color:var(--neon);font-weight:700}
-.metric-label{font-family:var(--font-mono);font-size:10px;color:rgba(200,230,245,0.5);letter-spacing:2px;margin-top:4px}
-.hero-cta{display:flex;gap:16px;margin-top:30px;justify-content:center;flex-wrap:wrap}
-.btn-hud{font-family:var(--font-mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;border:1px solid var(--neon);color:var(--neon);background:transparent;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;position:relative;overflow:hidden}
-.btn-hud::before{content:'';position:absolute;inset:0;background:var(--neon);transform:translateX(-101%);transition:transform .3s}
-.btn-hud:hover::before{transform:translateX(0)}
-.btn-hud:hover{color:#000}
-.btn-hud span{position:relative;z-index:1}
-.btn-hud2{border-color:rgba(200,230,245,0.3);color:rgba(200,230,245,0.6)}
-.btn-hud2::before{background:rgba(200,230,245,0.1)}
-.btn-hud2:hover{color:rgba(200,230,245,0.9)}
+/* ---------- Research ---------- */
+.papers{border-top:1px solid var(--line-strong)}
+.paper{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:44px 0;border-bottom:1px solid var(--line)}
+.paper h3{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:14px}
+.paper .lead{color:var(--text);max-width:64ch;margin-bottom:18px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 20px;font-size:15px;max-width:68ch;margin-bottom:16px}
+.kv dt{padding-top:3px}
+.kv dd{color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.status.done::before{background:var(--faint)}
+.figure{margin-top:32px;border:1px solid var(--line-strong);background:var(--bg-2);padding:22px 22px 18px}
+.figure-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:14px;align-items:baseline}
+.figure h4{font-family:var(--sans);font-size:14.5px;font-weight:600}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.toggles label{font-family:var(--mono);font-size:12px;border:1px solid var(--line-strong);padding:5px 12px;cursor:pointer;border-radius:2px;color:var(--muted);transition:all .2s;user-select:none}
+.toggles input{position:absolute;opacity:0;pointer-events:none}
+.toggles label:has(input:checked){border-color:var(--accent);color:var(--text);background:var(--accent-soft)}
+.toggles label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+#plaus{width:100%;height:330px;display:block}
+.figure figcaption{font-size:13.5px;color:var(--muted);margin-top:12px;max-width:80ch}
+.figure figcaption b{color:var(--text);font-weight:500}
+.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line-strong)}
+.interests>div{padding:22px 24px 0 0}
+.interests h4{font-family:var(--sans);font-weight:600;font-size:15.5px;margin-bottom:6px}
+.interests p{font-size:14.5px;color:var(--muted);line-height:1.55}
 
-/* HUD DECORATIONS */
-.hud-corner{position:absolute;width:20px;height:20px;border-color:var(--neon);border-style:solid;opacity:0.6}
-.hud-tl{top:0;left:0;border-width:2px 0 0 2px}
-.hud-tr{top:0;right:0;border-width:2px 2px 0 0}
-.hud-bl{bottom:0;left:0;border-width:0 0 2px 2px}
-.hud-br{bottom:0;right:0;border-width:0 2px 2px 0}
+/* ---------- Photos ---------- */
+.photo{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--bg-3);cursor:zoom-in;overflow:hidden;transition:transform .25s ease,border-color .2s,box-shadow .3s;transform-style:preserve-3d;will-change:transform;border-radius:2px}
+.photo:hover{border-color:var(--line-strong);box-shadow:0 24px 50px -22px rgba(0,0,0,.8)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.photo:hover img{transform:scale(1.025)}
+.ar-land{aspect-ratio:3/2}
+.ar-port{aspect-ratio:3/4}
+.ar-tall{aspect-ratio:9/16}
 
-/* SECTION HEADERS */
-.section-header{margin-bottom:60px;position:relative}
-.section-tag{font-family:var(--font-mono);font-size:11px;color:var(--neon);letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:12px}
-.section-tag::before{content:'';width:30px;height:1px;background:var(--neon)}
-.section-tag::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
-.section-title{font-family:var(--font-hud);font-size:clamp(24px,4vw,40px);font-weight:700;color:#fff;letter-spacing:3px;text-transform:uppercase}
+/* ---------- Recognition ---------- */
+.event{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,72px);padding:52px 0;border-top:1px solid var(--line)}
+.event:first-of-type{border-top-color:var(--line-strong)}
+.event>div:first-child{position:sticky;top:96px;align-self:start}
+.event .when{margin-bottom:10px}
+.event h3{font-size:clamp(1.55rem,2.6vw,2.1rem);margin-bottom:6px}
+.event .result{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--accent);margin-bottom:14px}
+.event p{color:var(--muted);max-width:50ch;font-size:16px;margin-bottom:12px}
+.shots{display:grid;gap:12px;align-content:start}
+.shots.s-land{grid-template-columns:repeat(2,1fr)}
+.shots.s-land .photo:first-child{grid-column:1/-1}
+.shots.s-port{grid-template-columns:repeat(3,1fr)}
+.shots.s-one{grid-template-columns:minmax(0,300px)}
+.shots.s-two{grid-template-columns:repeat(2,1fr)}
+.certs{margin-top:56px}
+.cert-list{list-style:none;border-top:1px solid var(--line-strong)}
+.cert-list li{display:grid;grid-template-columns:1fr auto;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.cert-list li span:last-child{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.04em}
 
-/* PANEL */
-.hud-panel{background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(12px);position:relative;padding:28px}
-.hud-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent)}
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.portrait{perspective:1000px}
+.portrait .photo{cursor:default}
+.about-copy p{color:var(--muted);margin-bottom:18px;max-width:60ch}
+.about-copy p:first-of-type{color:var(--text);font-size:1.25rem;font-family:var(--serif);line-height:1.5}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.cols h4,.skills h4{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line-strong);margin-bottom:6px}
+.rows>div{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows b{font-weight:500;font-size:16px}
+.rows small{font-size:14px;color:var(--muted);display:block;line-height:1.45}
+.rows .r{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.skills{margin-top:72px}
+.skills dl{border-top:0}
+.skills dl>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:15px 0;border-bottom:1px solid var(--line)}
+.skills dt{font-size:15px;font-weight:500}
+.skills dd{color:var(--muted);font-size:15.5px}
 
-/* SKILLS */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.skill-card{background:var(--glass);border:1px solid var(--border);padding:24px;position:relative;transition:border-color .3s,transform .3s}
-.skill-card:hover{border-color:var(--neon);transform:translateY(-4px)}
-.skill-card:hover .skill-icon-wrap{box-shadow:0 0 20px var(--neon)}
-.skill-icon-wrap{width:44px;height:44px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px;background:rgba(0,212,255,0.05)}
-.skill-name{font-family:var(--font-hud);font-size:14px;color:#fff;letter-spacing:2px;margin-bottom:6px;text-transform:uppercase}
-.skill-level{font-family:var(--font-mono);font-size:11px;color:var(--neon);margin-bottom:12px}
-.skill-bar{height:3px;background:rgba(0,212,255,0.1);position:relative;overflow:hidden}
-.skill-fill{height:100%;background:linear-gradient(90deg,var(--neon2),var(--neon));width:0;transition:width 1.5s ease;box-shadow:0 0 8px var(--neon)}
-.skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.skill-tag{font-family:var(--font-mono);font-size:10px;color:rgba(0,212,255,0.7);border:1px solid rgba(0,212,255,0.2);padding:2px 8px;letter-spacing:1px}
+/* ---------- Contact ---------- */
+.contact h2{font-size:clamp(2.6rem,7vw,6rem);max-width:14ch;margin-bottom:28px}
+.contact .sub{color:var(--muted);max-width:56ch;margin-bottom:48px;font-size:1.1rem}
+.links{list-style:none;border-top:1px solid var(--line-strong);max-width:760px}
+.links li a{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,color .2s}
+.links li a:hover{padding-left:12px;color:var(--accent)}
+.links li a span:nth-child(2){font-size:1.15rem}
+.links li a span:last-child{font-family:var(--mono);color:var(--faint)}
+footer{padding:36px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-/* PROJECTS */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.project-card{background:var(--panel);border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color .3s,transform .3s;cursor:pointer}
-.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--neon2),var(--neon),var(--neon3));transform:scaleX(0);transform-origin:left;transition:transform .4s}
-.project-card:hover::before{transform:scaleX(1)}
-.project-card:hover{border-color:var(--neon2);transform:translateY(-6px)}
-.project-img{height:180px;background:linear-gradient(135deg,rgba(0,136,255,0.2),rgba(0,212,255,0.05));display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
-.project-img::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(0,212,255,0.03) 4px,rgba(0,212,255,0.03) 8px)}
-.project-body{padding:20px}
-.project-num{font-family:var(--font-mono);font-size:10px;color:rgba(0,212,255,0.4);letter-spacing:3px;margin-bottom:8px}
-.project-title{font-family:var(--font-hud);font-size:15px;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;line-height:1.4}
-.project-desc{font-size:13px;color:rgba(200,230,245,0.6);line-height:1.6;margin-bottom:16px}
-.project-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.stack-tag{font-family:var(--font-mono);font-size:10px;color:var(--neon3);border:1px solid rgba(0,255,204,0.2);padding:2px 8px}
-.project-link{font-family:var(--font-mono);font-size:11px;color:var(--neon);letter-spacing:1px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid transparent;transition:border-color .2s}
-.project-link:hover{border-color:var(--neon)}
+/* ---------- Lightbox ---------- */
+dialog#lb{border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:var(--text)}
+dialog#lb::backdrop{background:rgba(6,7,9,.94)}
+.lb-in{height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:28px var(--pad) 22px}
+.lb-in img{max-height:calc(100vh - 130px);max-width:100%;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-cap{display:flex;gap:24px;justify-content:space-between;align-items:center;width:100%;max-width:1000px;padding-top:16px;font-size:14.5px;color:var(--muted)}
+.lb-btns{display:flex;gap:8px;flex-shrink:0}
+.lb-btns button{background:none;border:1px solid var(--line-strong);color:var(--text);font-family:var(--mono);font-size:12px;padding:8px 14px;cursor:pointer;border-radius:2px}
+.lb-btns button:hover{border-color:var(--accent)}
 
-/* ACHIEVEMENTS */
-.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.achievement-card{background:var(--glass);border:1px solid var(--border);padding:28px;position:relative;text-align:center;transition:all .3s}
-.achievement-card:hover{border-color:var(--neon);background:rgba(0,212,255,0.08)}
-.achievement-rank{font-family:var(--font-hud);font-size:36px;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--neon);margin-bottom:10px;line-height:1}
-.achievement-title{font-family:var(--font-body);font-size:16px;font-weight:600;color:#fff;margin-bottom:6px}
-.achievement-org{font-family:var(--font-mono);font-size:11px;color:rgba(0,212,255,0.5);letter-spacing:2px}
-.achievement-badge{position:absolute;top:16px;right:16px;font-family:var(--font-mono);font-size:9px;color:var(--neon3);border:1px solid rgba(0,255,204,0.3);padding:2px 8px;letter-spacing:1px}
+/* ---------- Reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
 
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.contact-links{display:flex;flex-direction:column;gap:16px}
-.contact-link{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--border);background:var(--glass);text-decoration:none;transition:all .3s;position:relative;overflow:hidden}
-.contact-link::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--neon);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
-.contact-link:hover::before{transform:scaleY(1)}
-.contact-link:hover{border-color:var(--neon);background:rgba(0,212,255,0.08)}
-.contact-icon{font-size:20px;width:36px;text-align:center}
-.contact-info{flex:1}
-.contact-label{font-family:var(--font-mono);font-size:10px;color:rgba(0,212,255,0.5);letter-spacing:2px;text-transform:uppercase}
-.contact-val{font-size:14px;color:#fff;margin-top:2px}
-
-/* TERMINAL */
-#terminal{background:#000;border:1px solid var(--border);font-family:var(--font-mono);font-size:13px;color:#00ff00;padding:20px;height:300px;overflow-y:auto;position:relative}
-.term-header{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(0,255,0,0.2)}
-.term-dot{width:10px;height:10px;border-radius:50%}
-.term-title{font-size:11px;color:rgba(0,255,0,0.5);letter-spacing:2px;flex:1;text-align:center}
-.term-line{margin:4px 0;line-height:1.5}
-.term-prompt{color:#00d4ff}
-.term-output{color:rgba(0,255,0,0.8)}
-.term-input-row{display:flex;align-items:center;gap:8px;margin-top:12px}
-.term-input{flex:1;background:transparent;border:none;color:#00ff00;font-family:var(--font-mono);font-size:13px;outline:none;caret-color:#00d4ff}
-
-/* ROBOT */
-#robot-container{position:fixed;bottom:30px;left:30px;z-index:200;cursor:pointer}
-#robot-body{width:60px;height:70px;position:relative;transition:transform .3s}
-.robot-svg{filter:drop-shadow(0 0 8px rgba(0,212,255,0.8))}
-#speech-bubble{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,20,40,0.95);border:1px solid var(--neon);padding:10px 14px;width:220px;font-family:var(--font-mono);font-size:11px;color:var(--neon);line-height:1.5;display:none;border-radius:4px;text-align:center}
-#speech-bubble::after{content:'';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--neon);border-bottom:none}
-
-/* CHATBOT */
-#chatbot{position:fixed;bottom:30px;right:30px;z-index:200;width:360px;display:none}
-.chat-panel{background:rgba(2,11,24,0.97);border:1px solid var(--border2);backdrop-filter:blur(20px)}
-.chat-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.chat-title{font-family:var(--font-hud);font-size:12px;color:var(--neon);letter-spacing:2px}
-.chat-close{background:none;border:none;color:rgba(200,230,245,0.5);cursor:pointer;font-size:16px;padding:0}
-.chat-messages{height:280px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:10px 14px;font-size:13px;line-height:1.5;border-radius:2px}
-.msg.bot{background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--text);align-self:flex-start}
-.msg.user{background:rgba(0,136,255,0.15);border:1px solid rgba(0,136,255,0.3);color:#fff;align-self:flex-end}
-.chat-input-row{display:flex;border-top:1px solid var(--border)}
-.chat-input{flex:1;background:transparent;border:none;color:var(--text);font-family:var(--font-mono);font-size:12px;padding:12px 16px;outline:none}
-.chat-send{background:rgba(0,212,255,0.1);border:none;border-left:1px solid var(--border);color:var(--neon);padding:12px 16px;cursor:pointer;font-family:var(--font-mono);font-size:12px;transition:background .2s}
-.chat-send:hover{background:rgba(0,212,255,0.2)}
-.quick-questions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-top:1px solid var(--border)}
-.quick-q{font-family:var(--font-mono);font-size:10px;color:rgba(0,212,255,0.6);border:1px solid rgba(0,212,255,0.2);padding:3px 8px;cursor:pointer;transition:all .2s;background:none}
-.quick-q:hover{border-color:var(--neon);color:var(--neon);background:rgba(0,212,255,0.05)}
-
-/* CHAT TOGGLE */
-#chat-toggle{position:fixed;bottom:30px;right:30px;z-index:199;width:52px;height:52px;border-radius:50%;border:2px solid var(--neon);background:rgba(0,20,40,0.9);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;box-shadow:0 0 20px rgba(0,212,255,0.3)}
-#chat-toggle:hover{box-shadow:0 0 30px rgba(0,212,255,0.5);transform:scale(1.1)}
-
-/* VOICE BTN */
-#voice-btn{position:fixed;bottom:95px;right:30px;z-index:199;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,255,204,0.5);background:rgba(0,20,40,0.9);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:18px}
-#voice-btn.listening{border-color:var(--neon3);box-shadow:0 0 20px rgba(0,255,204,0.5);animation:voicepulse 1s infinite}
-#voice-status{position:fixed;bottom:148px;right:30px;font-family:var(--font-mono);font-size:10px;color:var(--neon3);z-index:199;text-align:right;display:none}
-
-/* EDUCATION */
-.edu-panel{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
-.edu-year{font-family:var(--font-hud);font-size:13px;color:var(--neon);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:3px}
-.edu-content{}
-.edu-degree{font-family:var(--font-hud);font-size:20px;color:#fff;letter-spacing:2px;margin-bottom:6px}
-.edu-inst{font-size:15px;color:rgba(200,230,245,0.7);margin-bottom:16px}
-.edu-cgpa{display:inline-block;font-family:var(--font-hud);font-size:28px;color:var(--neon);font-weight:700}
-
-/* ANIMATIONS */
-@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(0.8)}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes scanline{0%{top:-50%}100%{top:150%}}
-@keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,2px)}}
-@keyframes floatup{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes voicepulse{0%,100%{box-shadow:0 0 0 0 rgba(0,255,204,0.4)}70%{box-shadow:0 0 0 14px rgba(0,255,204,0)}}
-@keyframes shimmer{0%{left:-100%}100%{left:200%}}
-
-/* LEADERSHIP */
-.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.lead-card{border:1px solid var(--border);padding:24px;background:var(--glass);position:relative}
-.lead-role{font-family:var(--font-hud);font-size:13px;color:var(--neon);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
-.lead-org{font-size:15px;color:#fff;margin-bottom:4px}
-.lead-icon{position:absolute;top:20px;right:20px;font-size:24px;opacity:0.3}
-
-/* SCROLLBAR */
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:var(--dark)}
-::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.3);border-radius:2px}
-::-webkit-scrollbar-thumb:hover{background:var(--neon)}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-  nav{padding:12px 20px}
-  .nav-links{display:none}
-  section{padding:80px 24px 60px}
-  .contact-grid{grid-template-columns:1fr}
-  #chatbot{width:calc(100vw - 48px);right:24px}
-  .hero-metrics{gap:16px}
-  .metric{padding:10px 16px}
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  .facts{grid-template-columns:1fr 1fr}
+  .sec-head,.case,.paper{grid-template-columns:1fr;gap:20px}
+  .case-meta dl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  .pipeline{grid-template-columns:1fr;border-left:1px solid var(--line-strong);margin-left:4px}
+  .pipeline li{border-top:0;padding:0 0 26px 26px}
+  .pipeline li::before{top:4px;left:-5px}
+  .pipeline li.human{border-left:0}
+  .event{grid-template-columns:1fr}
+  .event>div:first-child{position:static}
+  .about{grid-template-columns:1fr}
+  .portrait{max-width:340px}
+  .interests{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr;gap:36px}
+  .fig-note{display:none}
 }
-
-/* LOADING */
-#loading{position:fixed;inset:0;background:var(--dark);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
-.loading-logo{font-family:var(--font-hud);font-size:28px;font-weight:900;color:var(--neon);letter-spacing:8px;animation:glitch 0.3s infinite}
-.loading-bar{width:300px;height:2px;background:rgba(0,212,255,0.1);position:relative;overflow:hidden}
-.loading-fill{height:100%;background:var(--neon);width:0;transition:width 0.1s;box-shadow:0 0 8px var(--neon)}
-.loading-text{font-family:var(--font-mono);font-size:11px;color:rgba(0,212,255,0.5);letter-spacing:2px}
+@media(max-width:760px){
+  body{font-size:16px}
+  .menu-btn{display:block}
+  .nav-links{position:absolute;top:68px;left:0;right:0;background:rgba(13,14,17,.97);flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--pad) 20px;border-bottom:1px solid var(--line);display:none}
+  .nav-links.open{display:flex}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav-links .cta{border:0;padding:14px 0;border-radius:0}
+  .hero::after{background:linear-gradient(180deg,rgba(13,14,17,.2) 0%,rgba(13,14,17,.9) 62%,var(--bg) 100%)}
+  .hero h1{max-width:12ch}
+  .skills dl>div{grid-template-columns:1fr;gap:4px}
+  .links li a{grid-template-columns:90px 1fr auto;gap:12px}
+  .links li a span:nth-child(2){font-size:1rem;word-break:break-all}
+  .kv{grid-template-columns:1fr;gap:0}
+  .kv dd{margin-bottom:10px}
+  .shots.s-port{grid-template-columns:repeat(2,1fr)}
+  .shots.s-port .photo:first-child{grid-column:1/-1;max-width:50%}
+  .outcome{gap:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media print{.nav,#scene,.fig-note{display:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to content</a>
 
-<!-- LOADING -->
-<div id="loading">
-  <div class="loading-logo">A.M.O.L</div>
-  <div style="font-family:var(--font-mono);font-size:11px;color:rgba(0,212,255,0.5);letter-spacing:2px" id="loading-msg">INITIALIZING SYSTEMS...</div>
-  <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
-  <div class="loading-text" id="loading-pct">0%</div>
-</div>
-
-<!-- CURSOR -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-
-<!-- BG CANVAS -->
-<canvas id="bg-canvas"></canvas>
-
-<!-- NAVBAR -->
-<nav>
-  <div class="nav-logo">AK<span style="color:rgba(255,255,255,0.3)">//</span>PORTFOLIO</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#achievements">Awards</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-status">
-    <div class="status-dot"></div>
-    <span>SYSTEM ONLINE</span>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Amol Kumar — home">Amol Kumar<b>.</b></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">MENU</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#recognition">Recognition</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="cta" href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></li>
+    </ul>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hud-ring"></div>
-  <div class="hud-ring"></div>
-  <div class="hud-ring"></div>
-  <div class="hero-content">
-    <div class="init-text" id="init-text">▶ INITIALIZING AI PORTFOLIO SYSTEM...</div>
-    <div class="hero-name" id="hero-name">AMOL KUMAR</div>
-    <div class="hero-subtitle">BTech CSE · MAKAUT · SIT Siliguri</div>
-    <div class="typing-wrap">
-      <span id="typing-text"></span><span class="cursor-blink" style="color:var(--neon)">_</span>
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <p class="mono fig-note" aria-hidden="true">Generative figure — a verification signal propagating across a trust graph.</p>
+  <div class="wrap">
+    <div class="eyebrow mono">Amol Kumar · Software Engineer · Security Researcher</div>
+    <h1>Building AI systems that people can <em>trust</em>.</h1>
+    <p class="lede">I design and ship production AI workflows, and I research how to <strong>verify</strong> things that are easy to fake: certificates, sensor data and software. Full Stack Developer Intern at Algoritmo Lab. Final-year B.Tech CSE at SIT Siliguri.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="#research">Read the research</a>
+      <a class="btn" href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a>
     </div>
-    <div class="hero-metrics">
-      <div class="metric">
-        <div class="metric-val">8.11</div>
-        <div class="metric-label">CGPA</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">4</div>
-        <div class="metric-label">PROJECTS</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">TOP 10</div>
-        <div class="metric-label">HACKATHON</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">3+</div>
-        <div class="metric-label">AWARDS</div>
-      </div>
-    </div>
-    <div class="hero-cta">
-      <a href="#projects" class="btn-hud"><span>▶ VIEW PROJECTS</span></a>
-      <a href="#terminal-section" class="btn-hud btn-hud2"><span>$ OPEN TERMINAL</span></a>
-      <a href="mailto:revelamol@gmail.com" class="btn-hud btn-hud2"><span>✉ CONTACT</span></a>
-    </div>
+    <dl class="facts">
+      <div><dt class="mono">Now</dt><dd>Full Stack Developer Intern, Algoritmo Lab</dd></div>
+      <div><dt class="mono">Studying</dt><dd>B.Tech CSE, SIT Siliguri · CGPA 8.11 · 2027</dd></div>
+      <div><dt class="mono">Recognition</dt><dd>Top 10 of 1,400+ teams, National CyberShield 2025</dd></div>
+      <div><dt class="mono">Stack</dt><dd>Python · Next.js · PostgreSQL · Claude API</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-tag">SYS_INFO</div>
-      <div class="section-title">About Me</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
-      <div class="hud-panel">
-        <div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div>
-        <div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
-        <div style="font-family:var(--font-mono);font-size:11px;color:var(--neon);letter-spacing:2px;margin-bottom:16px">// IDENTITY_MATRIX</div>
-        <div class="edu-panel">
-          <div class="edu-year">2023–2027</div>
-          <div class="edu-content">
-            <div class="edu-degree">BTech Computer Science</div>
-            <div class="edu-inst">Siliguri Institute of Technology — MAKAUT</div>
-            <div style="margin-top:16px">
-              <div style="font-family:var(--font-mono);font-size:10px;color:rgba(0,212,255,0.5);letter-spacing:2px;margin-bottom:4px">CGPA RATING</div>
-              <div class="edu-cgpa" id="cgpa-counter">0.00</div>
-            </div>
-          </div>
-        </div>
-        <div style="margin-top:24px;font-size:14px;color:rgba(200,230,245,0.7);line-height:1.8">
-          Computer Science Engineering student with strong technical skills in Python, system debugging, and machine learning fundamentals, along with
-hands-on experience in building real-time and secure applications. Seeking to contribute by diagnosing, troubleshooting, and resolving technical issues,
-improving system reliability, supporting customer environments, collaborating with cross-functional teams, and continuously learning cloud and
-infrastructure technologies.
-
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <div class="hud-panel">
-          <div style="font-family:var(--font-mono);font-size:11px;color:var(--neon);letter-spacing:2px;margin-bottom:14px">// CONTACT_DATA</div>
-          <div style="display:flex;flex-direction:column;gap:12px">
-            <div style="display:flex;gap:12px;font-family:var(--font-mono);font-size:12px"><span style="color:rgba(0,212,255,0.4);min-width:70px">EMAIL</span><span style="color:#fff">revelamol@gmail.com</span></div>
-            <div style="display:flex;gap:12px;font-family:var(--font-mono);font-size:12px"><span style="color:rgba(0,212,255,0.4);min-width:70px">PHONE</span><span style="color:#fff">+91 6202540295</span></div>
-            <div style="display:flex;gap:12px;font-family:var(--font-mono);font-size:12px"><span style="color:rgba(0,212,255,0.4);min-width:70px">GITHUB</span><a href="https://github.com/Amol9934" target="_blank" style="color:var(--neon3);text-decoration:none">Amol9934</a></div>
-            <div style="display:flex;gap:12px;font-family:var(--font-mono);font-size:12px"><span style="color:rgba(0,212,255,0.4);min-width:70px">LINKEDIN</span><a href="https://www.linkedin.com/in/amol-kumar-3522a6330" target="_blank" style="color:var(--neon3);text-decoration:none">amol-kumar</a></div>
-          </div>
-        </div>
-        <div class="hud-panel">
-          <div style="font-family:var(--font-mono);font-size:11px;color:var(--neon);letter-spacing:2px;margin-bottom:14px">// LEADERSHIP_ROLES</div>
-          <div class="lead-grid" style="grid-template-columns:1fr;gap:12px">
-            <div style="border:1px solid var(--border);padding:14px;background:var(--glass)">
-              <div class="lead-role">Team Lead</div>
-              <div class="lead-org">Computer Engineering Society</div>
-            </div>
-            <div style="border:1px solid var(--border);padding:14px;background:var(--glass)">
-              <div class="lead-role">Event Manager</div>
-              <div class="lead-org">SIT Ideathon 4.0</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-tag">CAPABILITY_SCAN</div>
-      <div class="section-title">Technical Skills</div>
-    </div>
-    <div class="skills-grid" id="skills-grid">
-      <div class="skill-card" data-skill="95">
-        <div class="skill-icon-wrap">🐍</div>
-        <div class="skill-name">Python</div>
-        <div class="skill-level">PROFICIENCY: 95%</div>
-        <div class="skill-bar"><div class="skill-fill" data-w="95"></div></div>
-        <div class="skill-tags"><span class="skill-tag">OOP</span><span class="skill-tag">Scripting</span><span class="skill-tag">Automation</span></div>
-      </div>
-      <div class="skill-card" data-skill="88">
-        <div class="skill-icon-wrap">🤖</div>
-        <div class="skill-name">Machine Learning</div>
-        <div class="skill-level">PROFICIENCY: 88%</div>
-        <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
-        <div class="skill-tags"><span class="skill-tag">CNN</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Keras</span></div>
-      </div>
-      <div class="skill-card" data-skill="82">
-        <div class="skill-icon-wrap">👁</div>
-        <div class="skill-name">Computer Vision</div>
-        <div class="skill-level">PROFICIENCY: 82%</div>
-        <div class="skill-bar"><div class="skill-fill" data-w="82"></div></div>
-        <div class="skill-tags"><span class="skill-tag">OpenCV</span><span class="skill-tag">Detection</span><span class="skill-tag">Real-time</span></div>
-      </div>
-      <div class="skill-card" data-skill="80">
-        <div class="skill-icon-wrap">🔐</div>
-        <div class="skill-name">Cryptography</div>
-        <div class="skill-level">PROFICIENCY: 80%</div>
-        <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
-        <div class="skill-tags"><span class="skill-tag">RSA</span><span class="skill-tag">SHA-256</span><span class="skill-tag">OCR</span></div>
-      </div>
-      <div class="skill-card" data-skill="78">
-        <div class="skill-icon-wrap">🗄</div>
-        <div class="skill-name">Databases</div>
-        <div class="skill-level">PROFICIENCY: 78%</div>
-        <div class="skill-bar"><div class="skill-fill" data-w="78"></div></div>
-        <div class="skill-tags"><span class="skill-tag">MongoDB</span><span class="skill-tag">SQL</span></div>
-      </div>
-      <div class="skill-card" data-skill="85">
-        <div class="skill-icon-wrap">⚙</div>
-        <div class="skill-name">Frameworks</div>
-        <div class="skill-level">PROFICIENCY: 85%</div>
-        <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
-        <div class="skill-tags"><span class="skill-tag">Streamlit</span><span class="skill-tag">Django</span></div>
-      </div>
-      <div class="skill-card" data-skill="75">
-        <div class="skill-icon-wrap">☕</div>
-        <div class="skill-name">Java / C</div>
-        <div class="skill-level">PROFICIENCY: 75%</div>
-        <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
-        <div class="skill-tags"><span class="skill-tag">DSA</span><span class="skill-tag">OOP</span><span class="skill-tag">Algorithms</span></div>
-      </div>
-      <div class="skill-card" data-skill="90">
-        <div class="skill-icon-wrap">🛠</div>
-        <div class="skill-name">Dev Tools</div>
-        <div class="skill-level">PROFICIENCY: 90%</div>
-        <div class="skill-bar"><div class="skill-fill" data-w="90"></div></div>
-        <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">VS Code</span><span class="skill-tag">Jupyter</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-tag">PROJECT_DATABASE</div>
-      <div class="section-title">Projects</div>
-    </div>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-img" style="font-size:52px">🎓</div>
-        <div class="project-body">
-          <div class="project-num">// PROJECT_001</div>
-          <div class="project-title">Fake Degree & Certificate Verification</div>
-          <div class="project-desc">Secure system detecting forged academic certificates using RSA digital signatures, SHA hashing, and OCR-based data extraction. Prevents certificate fraud with cryptographic authenticity.</div>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">Streamlit</span><span class="stack-tag">RSA</span><span class="stack-tag">OCR</span><span class="stack-tag">AI/ML</span>
-          </div>
-          <a href="https://github.com/Amol9934" target="_blank" class="project-link">→ GitHub Repository</a>
-        </div>
-      </div>
-      <div class="project-card">
-        <div class="project-img" style="font-size:52px">😷</div>
-        <div class="project-body">
-          <div class="project-num">// PROJECT_002</div>
-          <div class="project-title">Face Mask Detection using CNN</div>
-          <div class="project-desc">Real-time mask detection system achieving 87% accuracy with live webcam integration. Convolutional neural network trained for binary classification of masked/unmasked faces.</div>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">OpenCV</span><span class="stack-tag">TensorFlow</span><span class="stack-tag">Keras</span><span class="stack-tag">CNN</span>
-          </div>
-          <a href="https://github.com/Amol9934" target="_blank" class="project-link">→ GitHub Repository</a>
-        </div>
-      </div>
-      <div class="project-card">
-        <div class="project-img" style="font-size:52px">🏥</div>
-        <div class="project-body">
-          <div class="project-num">// PROJECT_003</div>
-          <div class="project-title">Physiological Data Plausibility Engine</div>
-          <div class="project-desc">Anomaly detection engine for medical IoT systems that validates physiological sensor data at the edge. Ensures data integrity for critical medical monitoring applications.</div>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">TensorFlow</span><span class="stack-tag">Edge Computing</span><span class="stack-tag">IoT</span>
-          </div>
-          <a href="https://github.com/Amol9934" target="_blank" class="project-link">→ GitHub Repository</a>
-        </div>
-      </div>
-      <div class="project-card">
-        <div class="project-img" style="font-size:52px">🏦</div>
-        <div class="project-body">
-          <div class="project-num">// PROJECT_004</div>
-          <div class="project-title">Fake Banking APK Detection</div>
-          <div class="project-desc">Security system detecting tampered or malicious banking APK applications using SHA-256 hashing and RSA cryptography. Protects users from financial fraud via app integrity verification.</div>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">Streamlit</span><span class="stack-tag">SHA-256</span><span class="stack-tag">RSA</span>
-          </div>
-          <a href="https://github.com/Amol9934" target="_blank" class="project-link">→ GitHub Repository</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-tag">ACHIEVEMENT_LOG</div>
-      <div class="section-title">Achievements</div>
-    </div>
-    <div class="achievements-grid">
-      <div class="achievement-card">
-        <div class="achievement-badge">2025</div>
-        <div class="achievement-rank">TOP 10</div>
-        <div class="achievement-title">National CyberShield Hackathon</div>
-        <div class="achievement-org">FINALIST · 1400+ TEAMS · NATIONAL</div>
-      </div>
-      <div class="achievement-card">
-        <div class="achievement-badge">WINNER</div>
-        <div class="achievement-rank">🏆</div>
-        <div class="achievement-title">Smart India Hackathon</div>
-        <div class="achievement-org">INTERNAL ROUND WINNER · SIH</div>
-      </div>
-      <div class="achievement-card">
-        <div class="achievement-badge">2ND 🥉</div>
-        <div class="achievement-rank">2<sup style="font-size:18px">nd</sup></div>
-        <div class="achievement-title">SIT Ideathon 4.0</div>
-        <div class="achievement-org">RUNNER-UP · INNOVATION EVENT · SIT</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TERMINAL -->
-<section id="terminal-section">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-tag">COMMAND_INTERFACE</div>
-      <div class="section-title">Developer Terminal</div>
-    </div>
-    <div id="terminal">
-      <div class="term-header">
-        <div class="term-dot" style="background:#ff5f56"></div>
-        <div class="term-dot" style="background:#ffbd2e"></div>
-        <div class="term-dot" style="background:#27c93f"></div>
-        <div class="term-title">AMOL@JARVIS:~$</div>
-      </div>
-      <div id="term-output">
-        <div class="term-line term-output">A.M.O.L Terminal v2.0 — Amol Kumar AI Portfolio</div>
-        <div class="term-line term-output">Type <span style="color:var(--neon)">'help'</span> to see available commands.</div>
-      </div>
-      <div class="term-input-row">
-        <span class="term-prompt">AMOL@BYTES:~$</span>
-        <input class="term-input" id="term-input" type="text" placeholder="Enter command..." autocomplete="off" spellcheck="false">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-tag">COMM_UPLINK</div>
-      <div class="section-title">Contact</div>
-    </div>
-    <div class="contact-grid">
+<!-- ============ WORK ============ -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="mono sec-num">01 — Work</span></div>
       <div>
-        <div class="hud-panel" style="margin-bottom:20px">
-          <div style="font-family:var(--font-mono);font-size:11px;color:var(--neon);letter-spacing:2px;margin-bottom:16px">// TRANSMISSION_READY</div>
-          <div style="font-size:14px;color:rgba(200,230,245,0.7);line-height:1.8">
-            I am open to internships, collaborative projects, research opportunities, and freelance work. Let's build something extraordinary together.
-          </div>
-          <div style="margin-top:20px;font-family:var(--font-mono);font-size:12px;color:var(--neon3)">
-            ▶ STATUS: AVAILABLE FOR OPPORTUNITIES
-          </div>
-        </div>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:revelamol@gmail.com" class="contact-link">
-          <div class="contact-icon">✉</div>
-          <div class="contact-info">
-            <div class="contact-label">EMAIL</div>
-            <div class="contact-val">revelamol@gmail.com</div>
-          </div>
-        </a>
-        <a href="https://linkedin.com/in/amol-kumar-3522a6330" target="_blank" class="contact-link">
-          <div class="contact-icon">💼</div>
-          <div class="contact-info">
-            <div class="contact-label">LINKEDIN</div>
-            <div class="contact-val">amol-kumar-3522a6330</div>
-          </div>
-        </a>
-        <a href="https://github.com/Amol9934" target="_blank" class="contact-link">
-          <div class="contact-icon">⚡</div>
-          <div class="contact-info">
-            <div class="contact-label">GITHUB</div>
-            <div class="contact-val">github.com/Amol9934</div>
-          </div>
-        </a>
-        <div class="contact-link" style="cursor:default">
-          <div class="contact-icon">📱</div>
-          <div class="contact-info">
-            <div class="contact-label">PHONE</div>
-            <div class="contact-val">+91 6202540295</div>
-          </div>
-        </div>
+        <h2>Production systems, shipped for real clients.</h2>
+        <p>Two products built at Algoritmo Lab since March 2026. Both are live.</p>
       </div>
     </div>
-    <div style="text-align:center;margin-top:60px;font-family:var(--font-mono);font-size:11px;color:rgba(0,212,255,0.3);letter-spacing:3px">
-      © 2025 AMOL KUMAR · BUILT WITH AI · ALL SYSTEMS NOMINAL
+
+    <article class="case rv">
+      <aside class="case-meta">
+        <dl>
+          <div><dt class="mono">Client</dt><dd>RAAH Group</dd></div>
+          <div><dt class="mono">Role</dt><dd>Full Stack Developer Intern</dd></div>
+          <div><dt class="mono">Period</dt><dd>2026 · Production</dd></div>
+          <div><dt class="mono">Stack</dt><dd>Next.js, Supabase (PostgreSQL), Make.com, Microsoft Graph API, Claude API</dd></div>
+        </dl>
+      </aside>
+      <div>
+        <h3>Proc Desk — AI workflow for supplier RFQs</h3>
+        <p class="lead">Supplier RFQ emails used to be read and answered by hand. Proc Desk reads each email, finds the right suppliers, and writes a draft reply. A person checks it before anything is sent.</p>
+        <ol class="pipeline" aria-label="Proc Desk pipeline">
+          <li><span class="n">01</span><h4>Intake</h4><p>New RFQ email is read through the Microsoft Graph API.</p></li>
+          <li><span class="n">02</span><h4>Orchestrate</h4><p>Make.com moves the email through each step.</p></li>
+          <li><span class="n">03</span><h4>Match</h4><p>Claude matches suppliers from the standard product database.</p></li>
+          <li><span class="n">04</span><h4>Draft</h4><p>Claude writes the reply. Records update in Supabase.</p></li>
+          <li class="human"><span class="n">05</span><h4>Human approval</h4><p>A person reviews and approves every draft before it is sent.</p></li>
+        </ol>
+        <div class="callout"><span class="mono">Design decision</span>The model never sends email by itself. Approval is a required step, so a wrong match is caught by a person, not by the supplier.</div>
+        <div class="outcome">
+          <div><b>~60%</b><span>less manual RFQ handling (estimate)</span></div>
+          <div><b>1</b><span>flow: email, AI, database</span></div>
+        </div>
+        <span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Make.com</span><span class="tag">Microsoft Graph</span><span class="tag">Claude API</span>
+      </div>
+    </article>
+
+    <article class="case rv">
+      <aside class="case-meta">
+        <dl>
+          <div><dt class="mono">Client</dt><dd>Sustanix</dd></div>
+          <div><dt class="mono">Role</dt><dd>Full Stack Developer Intern</dd></div>
+          <div><dt class="mono">Period</dt><dd>2026 · Live on Vercel</dd></div>
+          <div><dt class="mono">Stack</dt><dd>Next.js, Vercel</dd></div>
+        </dl>
+      </aside>
+      <div>
+        <h3>Sustanix — ESG consulting platform</h3>
+        <p class="lead">An AI-powered platform for an ESG consulting business. It presents the services, publishes insights and whitepapers, and captures leads through automated workflows.</p>
+        <p>Built and deployed end to end. I worked directly with the client team to understand how they sell, then turned that into pages and workflows. Together with Proc Desk, two products went live in under eight months.</p>
+        <span class="tag">Next.js</span><span class="tag">Vercel</span><span class="tag">Lead workflows</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="block" id="research">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="mono sec-num">02 — Research</span></div>
+      <div>
+        <h2>How do we know a record is real?</h2>
+        <p>My research and security projects share one question. Documents, sensor readings and apps can all be faked. What is the cheapest reliable way to check them?</p>
+      </div>
+    </div>
+
+    <div class="papers">
+      <!-- Plausibility engine + figure -->
+      <article class="paper rv">
+        <aside class="case-meta">
+          <p class="mono status">In progress</p>
+          <p class="mono" style="margin-top:8px">Jun 2025 – Present</p>
+        </aside>
+        <div>
+          <h3>Physiological Data Plausibility Engine</h3>
+          <p class="lead">Medical IoT sensors can send readings that are impossible for a human body. The system catches those readings in real time, at the edge, before anyone relies on them.</p>
+          <dl class="kv">
+            <dt class="mono">Method</dt><dd>Rule layers (physiological limits, continuity, cross-sensor consistency) combined with an ML anomaly detection model.</dd>
+            <dt class="mono">Result</dt><dd>About 30–40% better anomaly detection and about 25% fewer false alerts, with latency under 200 ms at the edge.</dd>
+            <dt class="mono">Stack</dt><dd>Python, TensorFlow, Scikit-learn, Streamlit, Edge Computing</dd>
+          </dl>
+
+          <figure class="figure">
+            <div class="figure-top">
+              <h4>Fig. 1 — Rule layers on a synthetic heart-rate signal (bpm)</h4>
+              <div class="toggles" role="group" aria-label="Choose which rules to apply">
+                <label><input type="checkbox" id="r-limits" checked>Limits</label>
+                <label><input type="checkbox" id="r-cont" checked>Continuity</label>
+                <label><input type="checkbox" id="r-cross" checked>Cross-sensor</label>
+              </div>
+            </div>
+            <canvas id="plaus" role="img" aria-label="Line chart of two heart-rate sensors with flagged implausible samples"></canvas>
+            <figcaption><b id="plaus-count">—</b> Turn rules on and off to see what each one catches. <i>Illustrative: synthetic data and simplified thresholds (30–220 bpm, jump over 35 bpm, sensor gap over 15 bpm). The deployed system adds an ML anomaly model on top of these layers.</i></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Certificate research -->
+      <article class="paper rv">
+        <aside class="case-meta">
+          <p class="mono status">Manuscript in preparation</p>
+          <p class="mono" style="margin-top:8px">Oct 2025 – Jan 2026 (system)</p>
+        </aside>
+        <div>
+          <h3>Fake Degree &amp; Certificate Verification</h3>
+          <p class="lead">Forged academic certificates are hard to spot by eye. This research project checks them with cryptography first and AI second, and gives each party its own view of the result.</p>
+          <dl class="kv">
+            <dt class="mono">Method</dt><dd>RSA digital signatures and hashing prove who issued a certificate. OCR and ML check the printed content. Separate dashboards for universities, employers and authorities.</dd>
+            <dt class="mono">Now</dt><dd>Turning the system into a research paper: a verification protocol, its security analysis, and experiments. A protocol demo and a LaTeX manuscript are both in progress.</dd>
+            <dt class="mono">Stack</dt><dd>Python, Streamlit, RSA Cryptography, OCR</dd>
+          </dl>
+          <div class="shots s-one" style="max-width:640px;grid-template-columns:1fr;margin-top:24px">
+            <button class="photo ar-land tilt" data-lightbox data-full="assets/img/research-desk.jpg" data-caption="Protocol demo on the left, manuscript on the right. Working on both in parallel." aria-label="Open photo: research desk">
+              <img src="assets/img/research-desk.jpg" alt="Two laptops side by side: a protocol demo with an audit trail, and a LaTeX research manuscript" loading="lazy" width="1428" height="1071">
+            </button>
+          </div>
+          <p class="mono" style="margin-top:10px;text-transform:none;letter-spacing:.02em">Protocol demo (left) and manuscript (right).</p>
+        </div>
+      </article>
+
+      <!-- APK -->
+      <article class="paper rv">
+        <aside class="case-meta">
+          <p class="mono status done">Hackathon finalist</p>
+          <p class="mono" style="margin-top:8px">Aug – Sep 2025</p>
+        </aside>
+        <div>
+          <h3>Fake Banking APK Detection</h3>
+          <p class="lead">Tampered banking apps look real and steal credentials. This tool compares a trusted file with a suspicious one and proves whether the app is authentic.</p>
+          <dl class="kv">
+            <dt class="mono">Method</dt><dd>Compares SHA-256 fingerprints of the trusted and the suspicious APK. RSA signature verification confirms the app is genuine before it is installed.</dd>
+            <dt class="mono">Outcome</dt><dd>Took the team to the final round of the National CyberShield Hackathon 2025 (Top 10 of 1,400+ teams).</dd>
+            <dt class="mono">Stack</dt><dd>Python, Streamlit, SHA-256, RSA Cryptography</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <div class="interests rv">
+      <div><h4>Verifiable credentials</h4><p>Proving who issued a document and that nobody changed it, with small and cheap checks.</p></div>
+      <div><h4>Data plausibility</h4><p>Deciding if a sensor reading can be true before a system or a doctor relies on it.</p></div>
+      <div><h4>Software integrity</h4><p>Confirming an app is the one the publisher shipped, using hashes and signatures.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ROBOT -->
-<div id="robot-container" title="Click me!">
-  <div id="speech-bubble" id="speech-bubble">Hello! I'm Amol's AI assistant. Ask me anything!</div>
-  <div id="robot-body">
-    <svg class="robot-svg" width="60" height="70" viewBox="0 0 60 70" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="glow2"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <!-- Antenna -->
-      <line x1="30" y1="6" x2="30" y2="14" stroke="#00d4ff" stroke-width="1.5"/>
-      <circle cx="30" cy="4" r="3" fill="#00d4ff" filter="url(#glow2)"/>
-      <!-- Head -->
-      <rect x="12" y="14" width="36" height="26" rx="4" fill="#041428" stroke="#00d4ff" stroke-width="1.5"/>
-      <!-- Eyes -->
-      <ellipse id="eye-l" cx="22" cy="25" rx="5" ry="5" fill="#00d4ff" filter="url(#glow2)"/>
-      <ellipse id="eye-r" cx="38" cy="25" rx="5" ry="5" fill="#00d4ff" filter="url(#glow2)"/>
-      <ellipse id="pupil-l" cx="22" cy="25" rx="2" ry="2" fill="#000"/>
-      <ellipse id="pupil-r" cx="38" cy="25" rx="2" ry="2" fill="#000"/>
-      <!-- Mouth -->
-      <rect x="20" y="34" width="20" height="3" rx="1.5" fill="#00d4ff" opacity="0.5"/>
-      <!-- Body -->
-      <rect x="10" y="42" width="40" height="24" rx="4" fill="#041428" stroke="#00d4ff" stroke-width="1.5"/>
-      <!-- Body lights -->
-      <circle cx="22" cy="54" r="3" fill="#00ffcc" filter="url(#glow2)" id="light1"/>
-      <circle cx="30" cy="54" r="3" fill="#0088ff" filter="url(#glow2)" id="light2"/>
-      <circle cx="38" cy="54" r="3" fill="#00d4ff" filter="url(#glow2)" id="light3"/>
-      <!-- Arms -->
-      <rect id="arm-l" x="0" y="43" width="9" height="18" rx="4" fill="#041428" stroke="#00d4ff" stroke-width="1.5" transform-origin="9 43"/>
-      <rect id="arm-r" x="51" y="43" width="9" height="18" rx="4" fill="#041428" stroke="#00d4ff" stroke-width="1.5" transform-origin="51 43"/>
-    </svg>
-  </div>
-</div>
+<!-- ============ RECOGNITION ============ -->
+<section class="block" id="recognition">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="mono sec-num">03 — Recognition</span></div>
+      <div>
+        <h2>Competitions, events and field notes.</h2>
+        <p>Where the work was tested in front of judges, and where I went to learn. Click any photo to enlarge it.</p>
+      </div>
+    </div>
 
-<!-- CHATBOT -->
-<div id="chat-toggle" onclick="toggleChat()" title="Chat with AI">🤖</div>
-<div id="voice-btn" onclick="toggleVoice()" title="Voice Command">🎤</div>
-<div id="voice-status">🎙 LISTENING...</div>
+    <article class="event rv">
+      <div>
+        <p class="mono when">2025 · Bhopal</p>
+        <h3>National CyberShield Hackathon</h3>
+        <p class="result">Top 10 finalist · 1,400+ teams</p>
+        <p>Presented the Fake Banking APK Detection design to the final-round panel at MANIT Bhopal. The idea: the bank checks an APK’s hash first, then a signature, and only then lets the install finish.</p>
+      </div>
+      <div class="shots s-land">
+        <button class="photo ar-land tilt" data-lightbox data-full="assets/img/cybershield-final.jpg" data-caption="National CyberShield Hackathon 2025, final round, MANIT Bhopal." aria-label="Open photo"><img src="assets/img/cybershield-final.jpg" alt="Team presenting to the judges at the National CyberShield Hackathon 2025 final round" loading="lazy" width="1500" height="1000"></button>
+        <button class="photo ar-land tilt" data-lightbox data-full="assets/img/cybershield-idea.jpg" data-caption="Explaining the APK verification idea: hash comparison, then signature check." aria-label="Open photo"><img src="assets/img/cybershield-idea.jpg" alt="Presenting the APK verification idea slide" loading="lazy" width="1500" height="1000"></button>
+        <button class="photo ar-land tilt" data-lightbox data-full="assets/img/cybershield-arch.jpg" data-caption="Walking through the distributed architecture diagram." aria-label="Open photo"><img src="assets/img/cybershield-arch.jpg" alt="Pointing at the distributed architecture diagram" loading="lazy" width="1500" height="1000"></button>
+      </div>
+    </article>
 
-<div id="chatbot">
-  <div class="chat-panel">
-    <div class="chat-header">
-      <span class="chat-title">◉ A.M.O.L ASSISTANT</span>
-      <button class="chat-close" onclick="toggleChat()">✕</button>
-    </div>
-    <div class="chat-messages" id="chat-messages">
-      <div class="msg bot">Hello! I'm Amol's AI assistant. Ask me about his projects, skills, education, or achievements. How can I assist you?</div>
-    </div>
-    <div class="quick-questions">
-      <button class="quick-q" onclick="sendQuick('Who is Amol?')">Who is Amol?</button>
-      <button class="quick-q" onclick="sendQuick('Show his projects')">Projects</button>
-      <button class="quick-q" onclick="sendQuick('What are his skills?')">Skills</button>
-      <button class="quick-q" onclick="sendQuick('His achievements')">Awards</button>
-    </div>
-    <div class="chat-input-row">
-      <input class="chat-input" id="chat-input" placeholder="Ask anything about Amol..." onkeypress="if(event.key==='Enter')sendChat()">
-      <button class="chat-send" onclick="sendChat()">SEND</button>
+    <article class="event rv">
+      <div>
+        <p class="mono when">20 Jan 2026 · Siliguri</p>
+        <h3>SIT Ideathon 4.0</h3>
+        <p class="result">2nd Runner-up · Team TrustVitals</p>
+        <p>Won second place with Team TrustVitals. I also worked as Event Manager and Technical Support for the event.</p>
+      </div>
+      <div class="shots s-land">
+        <button class="photo ar-land tilt" data-lightbox data-full="assets/img/ideathon-team.jpg" data-caption="Team TrustVitals with the 2nd Runner-up trophy and certificates." aria-label="Open photo"><img src="assets/img/ideathon-team.jpg" alt="Team TrustVitals holding the trophy and certificates" loading="lazy" width="1500" height="844"></button>
+        <button class="photo ar-land tilt" data-lightbox data-full="assets/img/ideathon-group.jpg" data-caption="Winners and organizers on stage at SIT Ideathon 4.0." aria-label="Open photo"><img src="assets/img/ideathon-group.jpg" alt="Ideathon winners and organizers on stage" loading="lazy" width="1280" height="960"></button>
+        <button class="photo ar-land tilt" data-lightbox data-full="assets/img/ideathon-award.jpg" data-caption="Receiving the award on stage." aria-label="Open photo"><img src="assets/img/ideathon-award.jpg" alt="Team receiving an award on stage" loading="lazy" width="1296" height="864"></button>
+      </div>
+    </article>
+
+    <article class="event rv">
+      <div>
+        <p class="mono when">Internal round · SIT Siliguri</p>
+        <h3>Smart India Hackathon</h3>
+        <p class="result">Winner, two times</p>
+        <p>Won the college internal round twice. In the photo I present the technical approach: an email-forensics pipeline that checks SPF, DKIM and DMARC, traces the route, and scores risk.</p>
+      </div>
+      <div class="shots s-two">
+        <button class="photo ar-land tilt" data-lightbox data-full="assets/img/sih-present.jpg" data-caption="Presenting the technical approach to the internal-round judges." aria-label="Open photo"><img src="assets/img/sih-present.jpg" alt="Presenting a technical approach slide to judges" loading="lazy" width="1428" height="1071"></button>
+        <button class="photo ar-land tilt" data-lightbox data-full="assets/img/sih-team.jpg" data-caption="The team with the winner's trophy, Siliguri Institute of Technology." aria-label="Open photo"><img src="assets/img/sih-team.jpg" alt="Team holding the winner's trophy on stage" loading="lazy" width="1400" height="1050"></button>
+      </div>
+    </article>
+
+    <article class="event rv">
+      <div>
+        <p class="mono when">30 Oct 2026 · Kolkata</p>
+        <h3>AWS Builder Center: Future Builders Connect</h3>
+        <p class="result">Attendee</p>
+        <p>Attended the Future Builders Connect event at Biswa Bangla Mela Prangan, Kolkata.</p>
+      </div>
+      <div class="shots s-port">
+        <button class="photo ar-port tilt" data-lightbox data-full="assets/img/aws-wall.jpg" data-caption="AWS Builder Center: Future Builders Connect, Kolkata." aria-label="Open photo"><img src="assets/img/aws-wall.jpg" alt="At the Future Builders Connect backdrop" loading="lazy" width="900" height="1200"></button>
+        <button class="photo ar-port tilt" data-lightbox data-full="assets/img/aws-bag.jpg" data-caption="With the event kit." aria-label="Open photo"><img src="assets/img/aws-bag.jpg" alt="Holding the AWS Builder Center event bag" loading="lazy" width="900" height="1200"></button>
+        <button class="photo ar-port tilt" data-lightbox data-full="assets/img/aws-connect.jpg" data-caption="With the event passport." aria-label="Open photo"><img src="assets/img/aws-connect.jpg" alt="Holding the Future Builders Connect passport in front of a green neon sign" loading="lazy" width="900" height="1200"></button>
+      </div>
+    </article>
+
+    <article class="event rv">
+      <div>
+        <p class="mono when">16–20 Feb 2026 · Siliguri</p>
+        <h3>Gravitational Waves and LIGO-India</h3>
+        <p class="result">Five-day workshop · Certificate of participation</p>
+        <p>Took part in a five-day workshop on gravitational waves and the LIGO-India project. It was run by SIT and the University of North Bengal, and sponsored by IUCAA, Pune.</p>
+      </div>
+      <div class="shots s-one">
+        <button class="photo ar-tall tilt" data-lightbox data-full="assets/img/ligo-certificate.jpg" data-caption="Certificate of participation, Gravitational Waves and LIGO-India workshop, February 2026." aria-label="Open photo"><img src="assets/img/ligo-certificate.jpg" alt="Certificate of participation for the Gravitational Waves and LIGO-India workshop" loading="lazy" width="900" height="1600"></button>
+      </div>
+    </article>
+
+    <div class="certs rv">
+      <h4 class="mono" style="padding-bottom:12px">Certifications</h4>
+      <ul class="cert-list">
+        <li><span>Computer Networks &amp; Network Security</span><span>Coursera</span></li>
+        <li><span>Data Analysis &amp; Data Visualization</span><span>Coursera</span></li>
+        <li><span>Cyber Security Virtual Experience</span><span>Deloitte Forage</span></li>
+      </ul>
     </div>
   </div>
-</div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="mono sec-num">04 — About</span></div>
+      <div><h2>Engineer first, researcher by habit.</h2></div>
+    </div>
+
+    <div class="about">
+      <div class="portrait rv">
+        <div class="photo ar-tall-p tilt" style="aspect-ratio:2/3">
+          <img src="assets/img/portrait.jpg" alt="Portrait of Amol Kumar in a navy suit and red tie" width="1000" height="1500" loading="lazy">
+        </div>
+      </div>
+      <div class="about-copy rv">
+        <p>I am a final-year Computer Science student with eight months of hands-on experience building production web apps and AI workflows.</p>
+        <p>At Algoritmo Lab I built a live system that uses the Claude API to draft supplier replies, with a human review step before anything is sent. I like systems that are clear about where the AI stops and where a person decides.</p>
+        <p>Outside work I do research on input validation, cryptographic verification and real-time anomaly detection. I am looking for a team that builds reliable and secure enterprise software.</p>
+
+        <div class="cols">
+          <div>
+            <h4>Education</h4>
+            <div class="rows">
+              <div><div><b>Siliguri Institute of Technology</b><small>B.Tech, Computer Science &amp; Engineering (MAKAUT) · CGPA 8.11 / 10</small></div><span class="r">2023 – 2027</span></div>
+              <div><div><b>SBP Vidya Vihar, Bounsi</b><small>Higher Secondary, CBSE · 84%</small></div><span class="r">2022</span></div>
+              <div><div><b>Adwaita Mission High School</b><small>Secondary, CBSE · 81%</small></div><span class="r">2020</span></div>
+            </div>
+          </div>
+          <div>
+            <h4>Leadership</h4>
+            <div class="rows">
+              <div><div><b>Team Lead</b><small>Computer Engineering Society, CSE Department</small></div></div>
+              <div><div><b>Event Manager &amp; Technical Support</b><small>SIT Ideathon 4.0</small></div><span class="r">2026</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills rv">
+      <h4>Technical skills</h4>
+      <dl>
+        <div><dt>Languages</dt><dd>Python, Java, JavaScript, C, SQL</dd></div>
+        <div><dt>Backend &amp; APIs</dt><dd>REST APIs, Webhooks, Node.js, Express.js, Microsoft Graph API, Claude API</dd></div>
+        <div><dt>Frontend</dt><dd>React.js, Next.js</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, SQL, MongoDB, Supabase (Auth, Storage, Row Level Security)</dd></div>
+        <div><dt>AI &amp; Agents</dt><dd>LLM integration, Prompt engineering, RAG, MCP, AI agents, Make.com, n8n</dd></div>
+        <div><dt>ML &amp; Data</dt><dd>TensorFlow, Keras, Scikit-learn, OpenCV, OCR, Anomaly detection</dd></div>
+        <div><dt>Security</dt><dd>RSA cryptography, SHA-256 hashing, Digital signatures, Input validation</dd></div>
+        <div><dt>Core CS</dt><dd>Data structures &amp; algorithms, OOP, Operating systems, SDLC, Testing, Debugging</dd></div>
+        <div><dt>Cloud &amp; Tools</dt><dd>Git, GitHub, Azure Static Web Apps, Vercel, Render, Railway, VS Code, IntelliJ</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="block contact" id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <p class="mono rv" style="margin-bottom:22px"><span class="sec-num">05 — Contact</span></p>
+    <h2 class="rv">Let’s build something <em>reliable</em>.</h2>
+    <p class="sub rv">I am open to software engineering and AI engineering roles, internships, and research collaboration. Email is the fastest way to reach me.</p>
+    <ul class="links rv">
+      <li><a href="mailto:revelamol@gmail.com"><span class="mono">Email</span><span>revelamol@gmail.com</span><span>→</span></a></li>
+      <li><a href="https://www.linkedin.com/in/amol-kumar-3522a6330" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><span>amol-kumar-3522a6330</span><span>↗</span></a></li>
+      <li><a href="https://github.com/Amol9934" target="_blank" rel="noopener"><span class="mono">GitHub</span><span>github.com/Amol9934</span><span>↗</span></a></li>
+      <li><a href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener"><span class="mono">Résumé</span><span>Download PDF</span><span>↓</span></a></li>
+      <li><a href="tel:+916202540295"><span class="mono">Phone</span><span>+91 62025 40295</span><span>→</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr">2026</span> Amol Kumar</span>
+    <span>Bounsi, Bihar · Siliguri, West Bengal</span>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<dialog id="lb" aria-label="Photo viewer">
+  <div class="lb-in">
+    <img id="lb-img" alt="">
+    <div class="lb-cap">
+      <span id="lb-text"></span>
+      <div class="lb-btns">
+        <button id="lb-prev" aria-label="Previous photo">←</button>
+        <button id="lb-next" aria-label="Next photo">→</button>
+        <button id="lb-close" aria-label="Close viewer">Close ✕</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <script>
-// ============== LOADING SCREEN ==============
 (function(){
-  const fill = document.getElementById('loading-fill');
-  const pct = document.getElementById('loading-pct');
-  const msgs = document.getElementById('loading-msg');
-  const phases = ['INITIALIZING CORE SYSTEMS...','LOADING NEURAL NETWORKS...','CALIBRATING HOLOGRAPHIC HUD...','SYNCING PORTFOLIO DATA...','SYSTEM READY'];
-  let p = 0;
-  const interval = setInterval(()=>{
-    p += Math.random()*15 + 5;
-    if(p>100)p=100;
-    fill.style.width = p+'%';
-    pct.textContent = Math.floor(p)+'%';
-    msgs.textContent = phases[Math.min(Math.floor(p/25),4)];
-    if(p>=100){
-      clearInterval(interval);
-      setTimeout(()=>{
-        document.getElementById('loading').style.opacity='0';
-        document.getElementById('loading').style.transition='opacity 0.8s';
-        setTimeout(()=>{
-          document.getElementById('loading').style.display='none';
-          startPortfolio();
-        },800);
-      },400);
+'use strict';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* ---------- Nav ---------- */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('is-solid', scrollY > 30);
+onScroll(); addEventListener('scroll', onScroll, {passive:true});
+const menuBtn = document.getElementById('menu-btn'), links = document.getElementById('nav-links');
+menuBtn.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', e => { if(e.target.closest('a')){ links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }});
+
+/* Active link */
+const navMap = {};
+links.querySelectorAll('a[href^="#"]').forEach(a => navMap[a.getAttribute('href').slice(1)] = a);
+const secObs = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){
+    Object.values(navMap).forEach(a => a.classList.remove('is-active'));
+    if(navMap[e.target.id]) navMap[e.target.id].classList.add('is-active');
+  }
+}), {rootMargin:'-45% 0px -50% 0px'});
+Object.keys(navMap).forEach(id => { const s = document.getElementById(id); if(s) secObs.observe(s); });
+
+/* ---------- Reveal ---------- */
+const revObs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => revObs.observe(el));
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- 3D tilt on photos ---------- */
+if(finePointer && !reduce){
+  document.querySelectorAll('.tilt').forEach(el => {
+    const host = el.parentElement;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transition = 'transform .08s linear, border-color .2s, box-shadow .3s';
+      el.style.transform = `perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateZ(6px)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.transition = 'transform .5s ease, border-color .2s, box-shadow .3s';
+      el.style.transform = '';
+    });
+  });
+}
+
+/* ---------- Lightbox ---------- */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbText = document.getElementById('lb-text');
+const items = [...document.querySelectorAll('[data-lightbox]')];
+let cur = 0;
+function show(i){
+  cur = (i + items.length) % items.length;
+  const it = items[cur];
+  lbImg.src = it.dataset.full; lbImg.alt = it.querySelector('img').alt;
+  lbText.textContent = it.dataset.caption || '';
+}
+items.forEach((it, i) => it.addEventListener('click', () => { show(i); lb.showModal(); }));
+document.getElementById('lb-close').onclick = () => lb.close();
+document.getElementById('lb-prev').onclick = () => show(cur - 1);
+document.getElementById('lb-next').onclick = () => show(cur + 1);
+lb.addEventListener('click', e => { if(e.target === lb || e.target.classList.contains('lb-in')) lb.close(); });
+lb.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') show(cur - 1); if(e.key === 'ArrowRight') show(cur + 1); });
+
+/* ---------- Figure 1: plausibility rules on synthetic signal ---------- */
+(function(){
+  const cv = document.getElementById('plaus'); if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const N = 140, LIM = [30,220], JUMP = 35, GAP = 15;
+  // seeded noise so the figure is identical on every load
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const A = [], B = [];
+  for(let i = 0; i < N; i++){
+    const base = 72 + 6*Math.sin(i/9) + 2.5*Math.sin(i/3.1);
+    A.push(base + (rnd()-.5)*3);
+    B.push(base + (rnd()-.5)*3.4);
+  }
+  A[38] = B[38] = 236; A[39] = B[39] = 234;                       // fault 1: spike, both sensors
+  for(let i = 68; i <= 82; i++){ const k = Math.min(i-67, 82-i+1); B[i] += Math.min(k*6, 46); } // fault 2: sensor B drifts
+  for(let i = 112; i <= 117; i++){ A[i] = 118 + (rnd()-.5)*3; B[i] = 117 + (rnd()-.5)*3; }       // fault 3: sudden shift, sensors agree
+  const flags = {limits:[], cont:[], cross:[]};
+  for(let i = 0; i < N; i++){
+    if([A[i],B[i]].some(v => v < LIM[0] || v > LIM[1])) flags.limits.push(i);
+    if(i > 0 && (Math.abs(A[i]-A[i-1]) > JUMP || Math.abs(B[i]-B[i-1]) > JUMP)) flags.cont.push(i);
+    if(Math.abs(A[i]-B[i]) > GAP) flags.cross.push(i);
+  }
+  const on = {limits:document.getElementById('r-limits'), cont:document.getElementById('r-cont'), cross:document.getElementById('r-cross')};
+  const countEl = document.getElementById('plaus-count');
+  const css = getComputedStyle(document.documentElement);
+  const C = {text:css.getPropertyValue('--text').trim(), muted:css.getPropertyValue('--muted').trim(), faint:css.getPropertyValue('--faint').trim(), line:'rgba(236,232,224,.1)', acc:css.getPropertyValue('--accent').trim()};
+  function draw(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const W = cv.clientWidth, H = cv.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    const L = 56, R = 8, T = 8, laneH = 20, lanes = 3, chartB = H - lanes*laneH - 26;
+    const x = i => L + (W-L-R) * i/(N-1);
+    const yMin = 0, yMax = 260, y = v => T + (chartB-T) * (1 - (v-yMin)/(yMax-yMin));
+    ctx.font = '11px IBM Plex Mono, monospace'; ctx.textBaseline = 'middle';
+    // grid
+    [0,60,120,180,240].forEach(v => {
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L,y(v)); ctx.lineTo(W-R,y(v)); ctx.stroke();
+      ctx.fillStyle = C.faint; ctx.textAlign = 'right'; ctx.fillText(v, L-8, y(v));
+    });
+    // limits band
+    if(on.limits.checked){
+      ctx.fillStyle = 'rgba(217,164,65,.07)'; ctx.fillRect(L, y(LIM[1]), W-L-R, y(LIM[0])-y(LIM[1]));
+      ctx.strokeStyle = 'rgba(217,164,65,.45)'; ctx.setLineDash([4,4]);
+      [LIM[0],LIM[1]].forEach(v => { ctx.beginPath(); ctx.moveTo(L,y(v)); ctx.lineTo(W-R,y(v)); ctx.stroke(); });
+      ctx.setLineDash([]);
     }
-  },80);
+    // traces
+    const trace = (arr, col, w) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); arr.forEach((v,i) => i ? ctx.lineTo(x(i),y(v)) : ctx.moveTo(x(i),y(v))); ctx.stroke(); };
+    trace(B, 'rgba(160,163,170,.75)', 1.2); trace(A, C.text, 1.6);
+    ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.fillText('— Sensor A (ECG)', L+8, T+8); ctx.fillStyle = 'rgba(160,163,170,.8)'; ctx.fillText('— Sensor B (pulse-ox)', L+130, T+8);
+    // flagged samples on chart
+    const union = new Set(); const names = {limits:'Limits', cont:'Contin.', cross:'Cross'};
+    Object.keys(flags).forEach(k => { if(on[k].checked) flags[k].forEach(i => union.add(i)); });
+    ctx.fillStyle = C.acc;
+    union.forEach(i => [A[i],B[i]].forEach(v => { ctx.beginPath(); ctx.arc(x(i), y(v), 3.4, 0, 7); ctx.fill(); }));
+    // lanes
+    Object.keys(flags).forEach((k, row) => {
+      const ly = chartB + 18 + row*laneH;
+      ctx.fillStyle = on[k].checked ? C.muted : C.faint; ctx.textAlign = 'right'; ctx.fillText(names[k], L-8, ly);
+      ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(L,ly); ctx.lineTo(W-R,ly); ctx.stroke();
+      if(on[k].checked){ ctx.strokeStyle = C.acc; ctx.lineWidth = 2; flags[k].forEach(i => { ctx.beginPath(); ctx.moveTo(x(i), ly-6); ctx.lineTo(x(i), ly+6); ctx.stroke(); }); ctx.lineWidth = 1; }
+    });
+    ctx.fillStyle = C.faint; ctx.textAlign = 'center'; ctx.fillText('time →', W/2, H-6);
+    countEl.textContent = union.size + ' of ' + N + ' samples flagged.';
+  }
+  Object.values(on).forEach(c => c.addEventListener('change', draw));
+  addEventListener('resize', draw); draw();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 
-// ============== THREE.JS SPACE BG ==============
-function initThreeJS(){
-  const canvas = document.getElementById('bg-canvas');
-  const renderer = new THREE.WebGLRenderer({canvas,alpha:true});
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+/* ---------- Hero 3D: verification wave on a trust graph ---------- */
+function initScene(){
+  const cv = document.getElementById('scene');
+  if(!cv || typeof THREE === 'undefined') { if(cv) cv.style.display = 'none'; return; }
+  const hero = cv.parentElement;
+  const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
-  camera.position.z = 5;
+  const camera = new THREE.PerspectiveCamera(38, 1, .1, 50); camera.position.z = 4.4;
+  const group = new THREE.Group(); scene.add(group);
 
-  // Stars
-  const starsGeo = new THREE.BufferGeometry();
-  const starCount = 3000;
-  const positions = new Float32Array(starCount*3);
-  for(let i=0;i<starCount*3;i++) positions[i]=(Math.random()-0.5)*200;
-  starsGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-  const starMat = new THREE.PointsMaterial({color:0x88ccff,size:0.12,transparent:true,opacity:0.8});
-  scene.add(new THREE.Points(starsGeo,starMat));
-
-  // Planet
-  const planetGeo = new THREE.SphereGeometry(0.8,32,32);
-  const planetMat = new THREE.MeshPhongMaterial({color:0x041428,emissive:0x001133,wireframe:false});
-  const planet = new THREE.Mesh(planetGeo,planetMat);
-  planet.position.set(4,-1,-3);
-  scene.add(planet);
-
-  // Planet ring
-  const ringGeo = new THREE.TorusGeometry(1.3,0.05,8,60);
-  const ringMat = new THREE.MeshBasicMaterial({color:0x00d4ff,transparent:true,opacity:0.3,wireframe:true});
-  const ring = new THREE.Mesh(ringGeo,ringMat);
-  ring.rotation.x = Math.PI/2.5;
-  planet.add(ring);
-
-  // Grid particles
-  const particleGeo = new THREE.BufferGeometry();
-  const pCount = 500;
-  const pPos = new Float32Array(pCount*3);
-  for(let i=0;i<pCount;i++){
-    pPos[i*3]=(Math.random()-0.5)*30;
-    pPos[i*3+1]=(Math.random()-0.5)*30;
-    pPos[i*3+2]=(Math.random()-0.5)*30;
+  // points on a slightly warped sphere (Fibonacci lattice)
+  const N = 420, P = [], ga = Math.PI * (3 - Math.sqrt(5));
+  for(let i = 0; i < N; i++){
+    const yy = 1 - (i/(N-1))*2, r = Math.sqrt(1 - yy*yy), th = ga*i;
+    let v = new THREE.Vector3(Math.cos(th)*r, yy, Math.sin(th)*r);
+    const warp = 1 + .13*Math.sin(v.x*3.1+1.2)*Math.cos(v.y*2.4) + .07*Math.sin(v.z*4.2+v.x*2);
+    P.push({dir:v.clone(), pos:v.clone().multiplyScalar(warp)});
   }
-  particleGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
-  const pMat = new THREE.PointsMaterial({color:0x00ffcc,size:0.06,transparent:true,opacity:0.5});
-  scene.add(new THREE.Points(particleGeo,pMat));
-
-  // Lights
-  scene.add(new THREE.AmbientLight(0x001133,1));
-  const pLight = new THREE.PointLight(0x0088ff,2,50);
-  pLight.position.set(5,5,5);
-  scene.add(pLight);
-
-  let t=0;
-  function animate(){
-    requestAnimationFrame(animate);
-    t+=0.005;
-    planet.rotation.y+=0.003;
-    starMat.opacity = 0.7+Math.sin(t)*0.1;
-    camera.position.x = Math.sin(t*0.3)*0.5;
-    camera.position.y = Math.cos(t*0.2)*0.3;
-    camera.lookAt(0,0,0);
-    renderer.render(scene,camera);
-  }
-  animate();
-
-  window.addEventListener('resize',()=>{
-    camera.aspect = window.innerWidth/window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth,window.innerHeight);
-  });
-}
-
-// ============== CURSOR ==============
-function initCursor(){
-  const c = document.getElementById('cursor');
-  const r = document.getElementById('cursor-ring');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',e=>{
-    mx=e.clientX; my=e.clientY;
-    c.style.left=mx+'px'; c.style.top=my+'px';
-    robotFollowMouse(mx,my);
-  });
-  function animRing(){
-    rx+=(mx-rx)*0.15; ry+=(my-ry)*0.15;
-    r.style.left=rx+'px'; r.style.top=ry+'px';
-    requestAnimationFrame(animRing);
-  }
-  animRing();
-  document.querySelectorAll('a,button,.btn-hud,.project-card,.skill-card,.quick-q').forEach(el=>{
-    el.addEventListener('mouseenter',()=>r.style.transform='translate(-50%,-50%) scale(1.8)');
-    el.addEventListener('mouseleave',()=>r.style.transform='translate(-50%,-50%) scale(1)');
-  });
-}
-
-// ============== HERO ANIMATIONS ==============
-function startHero(){
-  // Init text
-  const initEl = document.getElementById('init-text');
-  setTimeout(()=>{gsap.to(initEl,{opacity:1,duration:0.5});},300);
-  setTimeout(()=>{gsap.to(initEl,{opacity:0,duration:0.5});},2000);
-
-  // Typing animation
-  const roles = ['BTech CSE Student','Python Developer','ML Engineer','AI Enthusiast','Security Researcher', 'Prompt Engineer'];
-  let ri=0,ci=0,deleting=false;
-  const el = document.getElementById('typing-text');
-  function typeLoop(){
-    const word = roles[ri];
-    if(!deleting){
-      el.textContent = word.slice(0,ci+1);
-      ci++;
-      if(ci===word.length){deleting=true;setTimeout(typeLoop,1500);return;}
-    } else {
-      el.textContent = word.slice(0,ci-1);
-      ci--;
-      if(ci===0){deleting=false;ri=(ri+1)%roles.length;}
-    }
-    setTimeout(typeLoop, deleting ? 60 : 100);
-  }
-  setTimeout(typeLoop,2500);
-
-  // CGPA counter
-  let cgpa=0;
-  const cgpaEl = document.getElementById('cgpa-counter');
-  const cgpaInt = setInterval(()=>{
-    cgpa+=0.05;
-    if(cgpa>=8.11){cgpa=8.11;clearInterval(cgpaInt);}
-    cgpaEl.textContent=cgpa.toFixed(2);
-  },30);
-}
-
-// ============== SKILL BARS ==============
-function initSkillBars(){
-  const observer = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.querySelectorAll('.skill-fill').forEach(bar=>{
-          bar.style.width = bar.dataset.w + '%';
-        });
-        observer.unobserve(e.target);
-      }
+  // edges: 3 nearest neighbours
+  const edgeSet = new Set(), E = [];
+  P.forEach((a, i) => {
+    P.map((b, j) => ({j, d:a.pos.distanceToSquared(b.pos)})).filter(o => o.j !== i).sort((p,q) => p.d - q.d).slice(0,3).forEach(o => {
+      const k = i < o.j ? i+'-'+o.j : o.j+'-'+i; if(!edgeSet.has(k)){ edgeSet.add(k); E.push([i,o.j]); }
     });
-  },{threshold:0.3});
-  document.getElementById('skills-grid').querySelectorAll('.skill-card').forEach(c=>observer.observe(c));
-}
-
-// ============== ROBOT ==============
-function robotFollowMouse(mx,my){
-  const rb = document.querySelector('#robot-container');
-  const rect = rb.getBoundingClientRect();
-  const cx = rect.left+30, cy = rect.top+30;
-  const dx = mx-cx, dy = my-cy;
-  const angle = Math.atan2(dy,dx);
-  const dist = Math.min(3, Math.sqrt(dx*dx+dy*dy)/50);
-  const px = dist*Math.cos(angle);
-  const py = dist*Math.sin(angle);
-  const pl = document.getElementById('pupil-l');
-  const pr = document.getElementById('pupil-r');
-  if(pl){pl.setAttribute('cx',22+px);pl.setAttribute('cy',25+py);}
-  if(pr){pr.setAttribute('cx',38+px);pr.setAttribute('cy',25+py);}
-}
-
-function initRobot(){
-  // Wave on load
-  const armL = document.getElementById('arm-l');
-  const armR = document.getElementById('arm-r');
-  if(armR){
-    gsap.to(armR,{rotation:-30,transformOrigin:'51px 43px',duration:0.3,yoyo:true,repeat:5,ease:'power1.inOut'});
-  }
-  // Float animation
-  gsap.to('#robot-body',{y:-6,duration:1.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
-  // Lights blink
-  setInterval(()=>{
-    ['light1','light2','light3'].forEach((id,i)=>{
-      setTimeout(()=>{
-        const el=document.getElementById(id);
-        if(el){el.setAttribute('opacity','0.3');setTimeout(()=>el.setAttribute('opacity','1'),150);}
-      },i*100);
-    });
-  },2000);
-  // Click to show speech
-  const rb = document.getElementById('robot-container');
-  const bubble = document.getElementById('speech-bubble');
-  const speeches = [
-    "Hello! I'm Amol's AI assistant. Ask me anything!",
-    "Amol is a Top 10 finalist in National CyberShield 2025!",
-    "Check out Amol's Face Mask Detection project — 87% accuracy!",
-    "Amol is available for internships and collaborations!",
-    "Type 'help' in the terminal for more commands!"
-  ];
-  let si=0;
-  rb.addEventListener('click',()=>{
-    bubble.textContent=speeches[si%speeches.length];si++;
-    bubble.style.display='block';
-    clearTimeout(rb._bubbleT);
-    rb._bubbleT = setTimeout(()=>bubble.style.display='none',3000);
   });
-  // Auto greet
-  setTimeout(()=>{
-    bubble.textContent="Hello! I'm R.E.B.E.L — Amol's AI assistant!";
-    bubble.style.display='block';
-    setTimeout(()=>bubble.style.display='none',4000);
-  },4000);
-}
+  const pPos = new Float32Array(N*3), pCol = new Float32Array(N*3);
+  P.forEach((p,i) => p.pos.toArray(pPos, i*3));
+  const lPos = new Float32Array(E.length*6), lCol = new Float32Array(E.length*6);
+  E.forEach(([a,b], i) => { P[a].pos.toArray(lPos, i*6); P[b].pos.toArray(lPos, i*6+3); });
 
-// ============== TERMINAL ==============
-const termCmds = {
-  help:()=>`Available commands:\n  about       — Who is Amol Kumar\n  skills      — Technical skills & expertise\n  projects    — All portfolio projects\n  achievements — Awards & recognitions\n  contact     — Get in touch\n  github      — Open GitHub profile\n  linkedin    — Open LinkedIn\n  education   — Academic background\n  clear       — Clear terminal`,
-  about:()=>`Amol Kumar is a BTech Computer Science Engineering student at Siliguri Institute of Technology (MAKAUT) with a CGPA of 8.11.\nSpecializes in Python, AI/ML systems, cryptographic security, and computer vision.\nTeam Lead at the Computer Engineering Society and Event Manager for SIT Ideathon 4.0.`,
-  skills:()=>`PROGRAMMING: Python, C, Java\nML/AI: TensorFlow, Keras, OpenCV, CNN, Computer Vision\nFRAMEWORKS: Streamlit, Django\nDATABASES: MongoDB, SQL\nTOOLS: Git, GitHub, VS Code, Jupyter, Google Colab\nCORE CS: DSA, OOP, Algorithms, SDLC`,
-  projects:()=>`[001] Fake Degree & Certificate Verification System\n      → Python, Streamlit, RSA, OCR, AI/ML\n[002] Face Mask Detection using CNN — 87% Accuracy\n      → Python, OpenCV, TensorFlow, Keras\n[003] Physiological Data Plausibility Engine (Medical IoT)\n      → Python, TensorFlow, Edge Computing\n[004] Fake Banking APK Detection System\n      → Python, Streamlit, SHA-256, RSA`,
-  achievements:()=>`★ TOP 10 Finalist — National CyberShield Hackathon 2025 (1400+ teams)\n★ WINNER — Smart India Hackathon Internal Round\n★ 2nd Runner-Up — SIT Ideathon 4.0`,
-  contact:()=>`EMAIL   : revelamol@gmail.com\nPHONE   : +91 6202540295\nGITHUB  : github.com/Amol9934\nLINKEDIN: linkedin.com/in/amol-kumar-3522a6330`,
-  education:()=>`DEGREE     : BTech Computer Science Engineering\nINSTITUTE  : Siliguri Institute of Technology\nUNIVERSITY : MAKAUT\nCGPA       : 8.11`,
-  github:()=>{window.open('https://github.com/Amol9934','_blank');return'Opening GitHub profile...'},
-  linkedin:()=>{window.open('https://linkedin.com/in/amol-kumar-3522a6330','_blank');return'Opening LinkedIn profile...'},
-  clear:()=>'__CLEAR__',
-};
+  const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'#fff'); gr.addColorStop(.35,'#fff'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+  const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3)); pGeo.setAttribute('color', new THREE.BufferAttribute(pCol,3));
+  const lGeo = new THREE.BufferGeometry(); lGeo.setAttribute('position', new THREE.BufferAttribute(lPos,3)); lGeo.setAttribute('color', new THREE.BufferAttribute(lCol,3));
+  const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({size:.05, map:tex, vertexColors:true, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+  const lines = new THREE.LineSegments(lGeo, new THREE.LineBasicMaterial({vertexColors:true, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+  group.add(lines, pts);
 
-function initTerminal(){
-  const input = document.getElementById('term-input');
-  const output = document.getElementById('term-output');
-  const term = document.getElementById('terminal');
-  input.addEventListener('keypress',e=>{
-    if(e.key!=='Enter') return;
-    const cmd = input.value.trim().toLowerCase();
-    input.value='';
-    if(!cmd) return;
-    // Echo input
-    const inputLine = document.createElement('div');
-    inputLine.className='term-line';
-    inputLine.innerHTML=`<span class="term-prompt">AMOL@JARVIS:~$</span> <span style="color:#fff">${cmd}</span>`;
-    output.appendChild(inputLine);
-    // Process
-    let result;
-    if(termCmds[cmd]){
-      result = termCmds[cmd]();
-    } else {
-      result = `Command not found: '${cmd}'. Type 'help' for available commands.`;
+  const base = new THREE.Color(.30,.34,.40), hot = new THREE.Color(.95,.68,.24);
+  const bright = new Float32Array(N);
+  let origin = P[0].dir, t0 = 0;
+  const WAVE = 3.6;
+  function updateColors(t){
+    let ph = (t - t0) / WAVE;
+    if(ph > 1.25){ t0 = t; ph = 0; origin = P[Math.floor(Math.random()*N)].dir; }
+    const front = ph * Math.PI * 1.05;
+    for(let i = 0; i < N; i++){
+      const ang = Math.acos(Math.max(-1, Math.min(1, P[i].dir.dot(origin))));
+      const d = (ang - front) / .2;
+      bright[i] = Math.exp(-d*d) * Math.max(0, 1 - ph*.8);
+      const b = bright[i];
+      pCol[i*3]   = base.r*1.5 + (hot.r-base.r*1.5)*b;
+      pCol[i*3+1] = base.g*1.5 + (hot.g-base.g*1.5)*b;
+      pCol[i*3+2] = base.b*1.5 + (hot.b-base.b*1.5)*b;
     }
-    if(result==='__CLEAR__'){
-      output.innerHTML='<div class="term-line term-output">Terminal cleared.</div>';
-    } else {
-      result.split('\n').forEach(line=>{
-        const d = document.createElement('div');
-        d.className='term-line term-output';
-        d.textContent=line;
-        output.appendChild(d);
+    E.forEach(([a,b], i) => {
+      [a,b].forEach((n, k) => {
+        const v = bright[n];
+        lCol[i*6+k*3]   = base.r*.55 + (hot.r-base.r*.55)*v;
+        lCol[i*6+k*3+1] = base.g*.55 + (hot.g-base.g*.55)*v;
+        lCol[i*6+k*3+2] = base.b*.55 + (hot.b-base.b*.55)*v;
       });
-    }
-    term.scrollTop=term.scrollHeight;
-  });
-}
-
-// ============== CHATBOT ==============
-const chatDB = {
-  'who is amol':()=>`Amol Kumar is a BTech CSE student at SIT (MAKAUT) with CGPA 8.11. He specializes in Python, AI/ML, computer vision, and cryptographic security systems.`,
-  'skills':()=>`Amol's skills include:\n• Python, Java, C\n• TensorFlow, Keras, CNN, OpenCV\n• RSA Cryptography, SHA-256\n• Streamlit, Django\n• MongoDB, SQL\n• Git, Jupyter, Google Colab`,
-  'projects':()=>`Amol has built 4 major projects:\n1. Fake Degree Verification System (RSA + OCR)\n2. Face Mask Detection CNN (87% accuracy)\n3. Medical IoT Plausibility Engine\n4. Fake Banking APK Detector`,
-  'github':()=>{window.open('https://github.com/Amol9934','_blank');return'Opening Amol\'s GitHub profile...'},
-  'linkedin':()=>{window.open('https://linkedin.com/in/amol-kumar-3522a6330','_blank');return'Opening Amol\'s LinkedIn...'},
-  'achievements':()=>`Amol's achievements:\n🏅 Top 10 — National CyberShield 2025 (1400+ teams)\n🏆 Winner — Smart India Hackathon Internal Round\n🥉 2nd Runner-Up — SIT Ideathon 4.0`,
-  'contact':()=>`Contact Amol:\n📧 revelamol@gmail.com\n📱 +91 6202540295\n💼 linkedin.com/in/amol-kumar-3522a6330`,
-  'education':()=>`Amol is pursuing BTech CSE at Siliguri Institute of Technology (MAKAUT) with a CGPA of 8.11.`,
-  'hackathon':()=>`Amol was a Top 10 Finalist in the National CyberShield Hackathon 2025, competing against 1400+ teams!`,
-  'resume':()=>`To get Amol's resume, please contact him directly at revelamol@gmail.com`,
-};
-
-function getBotReply(msg){
-  const m = msg.toLowerCase();
-  for(const [key,fn] of Object.entries(chatDB)){
-    if(m.includes(key)) return fn();
-  }
-  if(m.includes('hello')||m.includes('hi')) return "Hello! I'm Amol's AI assistant. Ask me about his skills, projects, achievements, or contact info!";
-  if(m.includes('machine learning')||m.includes('ml')||m.includes('ai')) return "Amol specializes in ML using TensorFlow, Keras, and OpenCV. His CNN-based Face Mask Detector achieves 87% accuracy!";
-  if(m.includes('security')||m.includes('crypto')) return "Amol has built security systems using RSA cryptography, SHA-256 hashing, and OCR. He was Top 10 in CyberShield 2025!";
-  return "I'm not sure about that. Try asking about Amol's skills, projects, achievements, or contact info!";
-}
-
-function appendMsg(text, role){
-  const msgs = document.getElementById('chat-messages');
-  const div = document.createElement('div');
-  div.className=`msg ${role}`;
-  div.style.whiteSpace='pre-line';
-  div.textContent=text;
-  msgs.appendChild(div);
-  msgs.scrollTop=msgs.scrollHeight;
-}
-
-function sendChat(){
-  const input = document.getElementById('chat-input');
-  const msg = input.value.trim();
-  if(!msg) return;
-  appendMsg(msg,'user');
-  input.value='';
-  setTimeout(()=>appendMsg(getBotReply(msg),'bot'),400);
-}
-
-function sendQuick(msg){
-  appendMsg(msg,'user');
-  if(document.getElementById('chatbot').style.display==='none')toggleChat();
-  setTimeout(()=>appendMsg(getBotReply(msg),'bot'),400);
-}
-
-let chatOpen=false;
-function toggleChat(){
-  chatOpen=!chatOpen;
-  const chatbot = document.getElementById('chatbot');
-  const toggle = document.getElementById('chat-toggle');
-  chatbot.style.display=chatOpen?'block':'none';
-  toggle.textContent=chatOpen?'✕':'🤖';
-  toggle.style.display=chatOpen?'none':'flex';
-}
-
-// ============== VOICE ==============
-let recognition=null,listening=false;
-function toggleVoice(){
-  const btn = document.getElementById('voice-btn');
-  const status = document.getElementById('voice-status');
-  if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){
-    alert('Speech recognition not supported in this browser. Try Chrome.');
-    return;
-  }
-  if(listening){
-    recognition&&recognition.stop();
-    listening=false;
-    btn.classList.remove('listening');
-    status.style.display='none';
-    return;
-  }
-  const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
-  recognition = new SR();
-  recognition.lang='en-US';
-  recognition.interimResults=false;
-  recognition.onresult=e=>{
-    const t=e.results[0][0].transcript.toLowerCase();
-    status.style.display='none';
-    status.textContent='HEARD: '+t.toUpperCase();
-    status.style.display='block';
-    handleVoiceCmd(t);
-    listening=false;btn.classList.remove('listening');
-  };
-  recognition.onerror=()=>{listening=false;btn.classList.remove('listening');status.style.display='none';};
-  recognition.onend=()=>{listening=false;btn.classList.remove('listening');};
-  recognition.start();
-  listening=true;btn.classList.add('listening');
-  status.textContent='🎙 LISTENING...';status.style.display='block';
-}
-
-function handleVoiceCmd(t){
-  if(t.includes('project')) document.getElementById('projects').scrollIntoView({behavior:'smooth'});
-  else if(t.includes('skill')) document.getElementById('skills').scrollIntoView({behavior:'smooth'});
-  else if(t.includes('contact')) document.getElementById('contact').scrollIntoView({behavior:'smooth'});
-  else if(t.includes('about')||t.includes('who')) document.getElementById('about').scrollIntoView({behavior:'smooth'});
-  else if(t.includes('terminal')) document.getElementById('terminal-section').scrollIntoView({behavior:'smooth'});
-  else if(t.includes('chat')||t.includes('amol')){if(!chatOpen)toggleChat();}
-  else if(t.includes('github')) window.open('https://github.com/Amol9934','_blank');
-  else if(t.includes('achievement')) document.getElementById('achievements').scrollIntoView({behavior:'smooth'});
-}
-
-
-// ============== GSAP SCROLL REVEAL ==============
-function initScrollReveal(){
-  if(typeof ScrollTrigger!=='undefined'){
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.utils.toArray('.skill-card,.project-card,.achievement-card,.contact-link').forEach((el,i)=>{
-      gsap.from(el,{opacity:0,y:40,duration:0.6,delay:i*0.08,scrollTrigger:{trigger:el,start:'top 85%'}});
     });
-    gsap.utils.toArray('.section-title,.section-tag').forEach(el=>{
-      gsap.from(el,{opacity:0,x:-30,duration:0.7,scrollTrigger:{trigger:el,start:'top 90%'}});
-    });
+    pGeo.attributes.color.needsUpdate = true; lGeo.attributes.color.needsUpdate = true;
   }
-}
 
-// ============== MAIN INIT ==============
-function startPortfolio(){
-  initThreeJS();
-  initCursor();
-  startHero();
-  initRobot();
-  initTerminal();
-  initSkillBars();
-  initScrollReveal();
+  function size(){
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
+    const wide = w > 900;
+    group.position.x = wide ? 1.2 : 0; group.position.y = wide ? 0 : 1.1;
+    const sc = wide ? .92 : .9; group.scale.setScalar(sc);
+  }
+  size(); addEventListener('resize', size);
+
+  let mx = 0, my = 0, rx = 0, ry = 0, visible = true, raf = 0;
+  addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; }, {passive:true});
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible && !reduce && !raf) loop(0); }).observe(hero);
+
+  function frame(t){
+    const s = t/1000;
+    updateColors(s);
+    ry += (mx*.5 - ry) * .04; rx += (my*.35 - rx) * .04;
+    group.rotation.y = s*.12 + ry; group.rotation.x = .18 + rx;
+    renderer.render(scene, camera);
+  }
+  function loop(t){ raf = 0; if(!visible) return; frame(performance.now()); raf = requestAnimationFrame(loop); }
+  if(reduce){ frame(2200); } else { loop(0); }
 }
+if(document.readyState === 'complete') initScene(); else addEventListener('load', initScene);
+})();
 </script>
 </body>
 </html>
