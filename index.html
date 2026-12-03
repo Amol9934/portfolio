@@ -10,11 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
-:root{--text:#222;--muted:#666;--faint:#999;--line:#e5e5e5;--link:#1772d0;--hover:#f09228;--bg-soft:#f7f7f7;--hl:#fffbe6}
+:root{--bg:#fff;--text:#222;--text-2:#333;--muted:#666;--faint:#999;--line:#e5e5e5;--link:#1772d0;--hover:#f09228;--bg-soft:#f7f7f7;--hl:#fffbe6;--red:#c0392b;--nav-bg:rgba(255,255,255,.96);--panel:rgba(255,255,255,.93);--stage-a:#fbfcfd;--stage-b:#e9edf1;--btn-line:#ccd3db;color-scheme:light}
+[data-theme="dark"]{--bg:#121417;--text:#e6e8eb;--text-2:#cdd1d6;--muted:#9aa1ab;--faint:#6f7781;--line:#2b3037;--link:#5aa9ff;--hover:#f5a84a;--bg-soft:#1b1f24;--hl:#1a2230;--red:#ff6b5b;--nav-bg:rgba(18,20,23,.94);--panel:rgba(24,27,32,.93);--stage-a:#1c2128;--stage-b:#0f1216;--btn-line:#3a414a;color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{font:16px/1.6 'Lato',Verdana,Helvetica,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+body{font:16px/1.6 'Lato',Verdana,Helvetica,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
 a{color:var(--link);text-decoration:none}
 a:hover,a:focus{color:var(--hover)}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -23,7 +25,7 @@ img{display:block;max-width:100%}
 .skip:focus{left:8px;color:#fff}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);border-bottom:1px solid var(--line)}
 .nav-in{max-width:900px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
 .nav .home{font-weight:700;color:var(--text);font-size:17px}
 .nav .home span{font-weight:400}
@@ -65,9 +67,15 @@ h2 small{font-size:14px;font-weight:400;color:var(--faint);margin-left:8px}
 .entry .t{font-weight:700;font-size:16.5px;line-height:1.4;display:block;margin-bottom:2px}
 .entry .au{margin-bottom:2px}
 .entry .v{font-style:italic;color:var(--muted)}
-.entry .note{color:#c0392b;font-style:normal;font-weight:700}
-.entry .desc{margin:6px 0 4px;color:#333}
+.entry .note{color:var(--red);font-style:normal;font-weight:700}
+.entry .desc{margin:6px 0 4px;color:var(--text-2)}
 .btns{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:15px}
+.nav-r{display:flex;align-items:center;gap:18px}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;color:var(--text);font-size:15px;line-height:1;transition:border-color .2s}
+.theme-btn:hover{border-color:var(--link);color:var(--link)}
+.visits{position:fixed;right:14px;bottom:14px;z-index:30;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px;font-size:12.5px;color:var(--muted);box-shadow:0 2px 10px rgba(0,0,0,.08);text-decoration:none}
+.visits img{height:18px;display:block}
+.visits:hover{color:var(--text)}
 .lnk{background:none;border:0;padding:0;font:inherit;color:var(--link);cursor:pointer}
 .lnk:hover{color:var(--hover)}
 .btns button{background:none;border:0;font:inherit;color:var(--link);cursor:pointer;padding:0}
@@ -81,9 +89,9 @@ h2 small{font-size:14px;font-weight:400;color:var(--faint);margin-left:8px}
 .abs figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
 .abs svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px}
 .abs svg text{font-family:Lato,Arial,sans-serif}
-table.sz{border-collapse:collapse;width:100%;margin:6px 0 8px;font-size:14.5px;background:#fff}
+table.sz{border-collapse:collapse;width:100%;margin:6px 0 8px;font-size:14.5px;background:var(--bg)}
 table.sz th,table.sz td{border:1px solid var(--line);padding:5px 8px;text-align:left}
-table.sz th{background:#efefef}
+table.sz th{background:var(--bg-soft)}
 table.sz td.n{text-align:right;white-space:nowrap}
 table.sz tr.tot td{font-weight:700}
 
@@ -91,7 +99,7 @@ table.sz tr.tot td{font-weight:700}
 ul.plain{list-style:none}
 ul.plain>li{padding:7px 0}
 ul.plain .when{color:var(--muted);float:right;margin-left:12px;font-size:15px}
-ul.plain .role{color:#444}
+ul.plain .role{color:var(--text-2)}
 ul.awards{list-style:none}
 ul.awards li{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:4px 0}
 ul.awards .y{color:var(--muted)}
@@ -99,10 +107,12 @@ ul.dot{margin-left:20px}
 ul.dot li{padding:2px 0}
 
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:720px){.gal{grid-template-columns:repeat(3,1fr)}}
 .gal button{padding:0;border:0;background:var(--bg-soft);aspect-ratio:1;overflow:hidden;cursor:zoom-in;border-radius:4px;position:relative}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .gal button:hover img{transform:scale(1.05)}
+.gal .gl{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:12.5px;line-height:1.3;text-align:left;pointer-events:none}
 .gal-note{color:var(--muted);font-size:14.5px;margin-bottom:10px}
 
 footer{max-width:900px;margin:30px auto 0;padding:18px 24px 40px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -117,23 +127,23 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 .lb-bar button:hover{border-color:#fff}
 
 /* 3D simulations */
-.sim{grid-column:1/-1;margin-top:4px;border:1px solid #d9dee4;border-radius:6px;overflow:hidden;background:#fff}
+.sim{grid-column:1/-1;margin-top:4px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
 .sim-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
 .sim-bar b{margin-right:6px;font-size:14px}
-.sim-bar button{border:1px solid #ccd3db;background:#fff;border-radius:4px;padding:3px 10px;font:inherit;font-size:13.5px;color:#333;cursor:pointer}
+.sim-bar button{border:1px solid var(--btn-line);background:var(--bg);border-radius:4px;padding:3px 10px;font:inherit;font-size:13.5px;color:var(--text-2);cursor:pointer}
 .sim-bar button:hover{border-color:var(--link);color:var(--link)}
 .sim-bar button[aria-pressed="true"]{background:var(--link);border-color:var(--link);color:#fff}
 .sim-bar .sp{flex:1}
-.sim-stage{position:relative;height:460px;background:linear-gradient(#fbfcfd,#e9edf1);cursor:grab;touch-action:pan-y;overflow:hidden}
+.sim-stage{position:relative;height:460px;background:linear-gradient(var(--stage-a),var(--stage-b));cursor:grab;touch-action:pan-y;overflow:hidden}
 .sim-stage:active{cursor:grabbing}
 .sim-stage canvas{display:block;width:100%;height:100%}
-.sim-panel{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.93);border:1px solid #dde2e7;border-radius:4px;padding:6px 10px;font-size:13px;line-height:1.55;pointer-events:none;font-variant-numeric:tabular-nums;min-width:170px}
+.sim-panel{position:absolute;right:10px;top:10px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:4px;padding:6px 10px;font-size:13px;line-height:1.55;pointer-events:none;font-variant-numeric:tabular-nums;min-width:170px}
 .sim-panel div{display:flex;justify-content:space-between;gap:14px}
 .sim-panel b{font-weight:700}
-.sim-legend{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.93);border:1px solid #dde2e7;border-radius:4px;padding:6px 10px;font-size:12.5px;line-height:1.7;pointer-events:none}
+.sim-legend{position:absolute;left:10px;top:10px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:4px;padding:6px 10px;font-size:12.5px;line-height:1.7;pointer-events:none}
 .sim-legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:7px;border-radius:2px}
 .sim-legend i.dot{width:9px;height:9px;border-radius:50%;margin-right:10px}
-.sim-step{position:absolute;left:10px;bottom:10px;right:10px;max-width:620px;background:rgba(255,255,255,.95);border:1px solid #dde2e7;border-left:3px solid var(--link);border-radius:4px;padding:6px 10px;font-size:14px;pointer-events:none}
+.sim-step{position:absolute;left:10px;bottom:10px;right:10px;max-width:620px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-left:3px solid var(--link);border-radius:4px;padding:6px 10px;font-size:14px;pointer-events:none}
 .sim-step small{display:block;color:var(--muted);font-size:12px}
 .sim-hint{position:absolute;right:10px;bottom:10px;font-size:12px;color:var(--faint);pointer-events:none}
 .sim-cap{padding:8px 12px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
@@ -169,6 +179,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 <header class="nav">
   <div class="nav-in">
     <a class="home" href="#top"><b>Amol</b> <span>Kumar</span></a>
+    <div class="nav-r">
     <ul id="navlinks">
       <li><a href="#about">about</a></li>
       <li><a href="#news">news</a></li>
@@ -177,6 +188,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
       <li class="hide-sm"><a href="#awards">awards</a></li>
       <li><a href="assets/Amol_Kumar_Resume.pdf" target="_blank" rel="noopener">cv</a></li>
     </ul>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Dark / light mode">&#9790;</button>
+    </div>
   </div>
 </header>
 
@@ -187,7 +200,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
       <h1><b>Amol</b> Kumar</h1>
       <p class="sub">B.Tech CSE, Siliguri Institute of Technology &nbsp;|&nbsp; Full Stack Developer Intern, Algoritmo Lab</p>
       <p>I am a final-year B.Tech student in Computer Science &amp; Engineering at <b>Siliguri Institute of Technology</b> (MAKAUT, West Bengal), graduating in June 2027. Since March 2026 I work as a Full Stack Developer Intern at <b>Algoritmo Lab</b>.</p>
-      <p>At Algoritmo Lab I built <b>Proc Desk</b> for <b>RAAH Group</b> (headquartered in Singapore). It is a production AI workflow that reads supplier RFQ emails, matches suppliers with the Claude API, and drafts replies. A person approves every draft before it is sent. I also built and deployed <b>Sustanix</b>, an ESG consulting platform.</p>
+      <p>At Algoritmo Lab I built <b>Proc Desk</b> for <b>RAAH Group</b> (headquartered in Singapore). It is a production AI workflow that reads supplier RFQ emails, matches suppliers with the Claude API, and drafts replies. A person approves every draft before it is sent. I also built <b>NumiDoc</b>, a SaaS app for Singapore company incorporation onboarding (React, NestJS, Postgres, AWS S3), and the <b>Sustanix</b> ESG consulting platform.</p>
       <p>My research is about <b>verification</b>: cheap, reliable ways to check that something is genuine. I work on a lightweight protocol that lets a bank confirm a mobile app is authentic, on certificate verification with digital signatures and threshold key sharing, and on plausibility checks for medical IoT sensor data. I am also Senior Coordinator of the Computer Engineers’ Society at my department. I am looking for roles in software engineering, AI engineering and security research, and I am happy to talk about collaboration.</p>
       <p class="interests"><b>Interests:</b> applied cryptography · software integrity · AI workflows with human review · anomaly detection · edge computing</p>
     </div>
@@ -208,7 +221,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <!-- ===== NEWS ===== -->
   <h2 id="news">News</h2>
   <ul class="news">
-    <li><span class="d">Now</span><span>Working on a <a href="#v2x">V2X network simulation</a>: V2V and V2I communication, roadside units (RSUs), and attacker models.</span></li>
+    <li><span class="d">Now</span><span>Working on a <a href="#v2x">V2X network simulation</a> in ns-3, with AVISPA for formal security analysis: V2V and V2I communication, roadside units (RSUs), and attacker models.</span></li>
     <li><span class="d">2026</span><span>Wrote <i>“When AI Hacking Tools Get Hacked”</i>, an article on prompt-injection attacks against AI security agents, for the magazine of the Computer Engineers’ Society (CES), CSE Department, SIT. <button class="lnk" data-lb="assets/img/magazine-ces-article.jpg" data-cap="“When AI Hacking Tools Get Hacked” by Amol Kumar, CES club magazine, CSE Department, SIT.">[read]</button></span></li>
     <li><span class="d">2026</span><span>Won the <b>Smart India Hackathon 2026</b> internal round at SIT, for the second year in a row.</span></li>
     <li><span class="d">Oct 2026</span><span>Attended <a href="#gallery">AWS Builder Center: Future Builders Connect</a> in Kolkata.</span></li>
@@ -216,7 +229,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     <li><span class="d">Feb 2026</span><span>Took part in the five-day <a href="#gallery">Workshop on Gravitational Waves &amp; LIGO-India</a> (SIT, University of North Bengal, sponsored by IUCAA Pune).</span></li>
     <li><span class="d">Jan 2026</span><span>Team TrustVitals won <b>2nd Runner-up</b> at SIT Ideathon 4.0. I was also event manager for the event.</span></li>
     <li><span class="d">Jun 2025</span><span>Received a Certificate of Recognition from the Head of the CSE Department for my work in the Computer Engineers’ Society.</span></li>
-    <li><span class="d">2025</span><span>Our CyberShield team was featured in the <b>Techno India Group magazine</b>: Amol Kumar, Bhaskar Kumar, Rohini Kumari and Masaddur Rahaman, mentored by Dr. Prasanta Kumar Roy. <button class="lnk" data-lb="assets/img/magazine-techno-india.jpg" data-cap="Techno India Group magazine on the team’s result at the National CyberShield Hackathon 2025.">[view]</button></span></li>
+    <li><span class="d">2025</span><span>Our CyberShield team was featured in the <b>Techno India Group magazine</b>: Amol Kumar, Bhaskar Kumar, Rohini Kumari and Masuddar Rahaman, mentored by Dr. Prasanta Kumar Roy. <button class="lnk" data-lb="assets/img/magazine-techno-india.jpg" data-cap="Techno India Group magazine on the team’s result at the National CyberShield Hackathon 2025.">[view]</button></span></li>
     <li><span class="d">2025</span><span>Won the <b>Smart India Hackathon 2025</b> internal round at SIT.</span></li>
     <li><span class="d">2025</span><span>Our APK authenticity design reached the <b>Top 10</b> of 1,400+ teams at the National CyberShield Hackathon 2025. Final round at MANIT Bhopal.</span></li>
   </ul>
@@ -231,14 +244,15 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     <div>
       <span class="t">Secure V2X Communication: V2V, V2I, Roadside Units and Attackers</span>
       <div class="au"><b>Amol Kumar</b></div>
-      <div class="v">Ongoing research, 2026 &nbsp;<span class="note">network simulation</span></div>
-      <p class="desc">Vehicles talk to each other (V2V) and to roadside units (V2I). An attacker can inject fake messages, such as a false position. I am building a network simulation to study how vehicles and RSUs can detect and reject these messages without slowing down normal traffic.</p>
+      <div class="v">Ongoing research, 2026 &nbsp;<span class="note">ns-3 · AVISPA</span></div>
+      <p class="desc">Vehicles talk to each other (V2V) and to roadside units (V2I). An attacker can inject fake messages, such as a false position. I simulate the network in <b>ns-3</b> and check the security of the message protocol with <b>AVISPA</b>, a tool for formal verification of security protocols. The goal is to detect and reject fake messages without slowing down normal traffic.</p>
       <div class="btns"><button data-abs="v1">[Details]</button></div>
       <div class="abs" id="v1">
         <ul>
           <li><b>V2V:</b> vehicles in range share beacons and relay messages when no RSU is near.</li>
           <li><b>V2I:</b> vehicles inside an RSU&rsquo;s coverage send messages to it for checking.</li>
           <li><b>Attacker:</b> a malicious vehicle broadcasts fake beacons (for example a spoofed position).</li>
+          <li><b>Tools:</b> ns-3 for network simulation; AVISPA for formal security analysis of the protocol.</li>
           <li><b>Goal:</b> find checks that reject fake messages quickly and cheaply, using the same verification idea as my other work.</li>
         </ul>
       </div>
@@ -271,8 +285,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <div class="entry hl">
     <button class="thumb" data-lb="assets/img/cybershield-arch.jpg" data-cap="Presenting the protocol architecture at the CyberShield Hackathon 2025 final round." aria-label="Enlarge photo"><img src="assets/img/cybershield-arch.jpg" alt="Presenting the APK verification architecture" loading="lazy"></button>
     <div>
-      <span class="t">A Lightweight Hash-and-Signature Protocol for Verifying Banking App Authenticity</span>
-      <div class="au"><b>Amol Kumar</b></div>
+      <span class="t">HDAVM: A Hash-Based Dual-Phase APK Verification Methodology for Detecting Fake Banking Applications</span>
+      <div class="au"><b>Amol Kumar</b>, Masuddar Rahaman, Rohini Kumari, Prasanta Kumar Roy, Pankaj Kumar, Krittibas Parai</div>
       <div class="v">Manuscript in preparation, 2026 &nbsp;<span class="note">Top 10, National CyberShield Hackathon 2025</span></div>
       <p class="desc">Lets a bank confirm that the exact APK on a phone is the one it published, before installation finishes. The full exchange is three messages and 332 bytes.</p>
       <div class="btns"><button data-abs="a1">[Details]</button><button data-abs="a1f">[Protocol figure]</button></div>
@@ -330,14 +344,14 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <div class="entry">
     <button class="thumb" data-lb="assets/img/research-desk.jpg" data-cap="Prototype and manuscript in progress." aria-label="Enlarge photo"><img src="assets/img/research-desk.jpg" alt="Two laptops with a protocol demo and a LaTeX manuscript" loading="lazy"></button>
     <div>
-      <span class="t">Certificate Verification with RSA Signatures, Threshold Key Sharing, QR and OCR</span>
-      <div class="au"><b>Amol Kumar</b></div>
+      <span class="t">TRUECRED: A Security Framework for Digital Academic Certificate Verification using Threshold Cryptography and Adaptive Risk Score</span>
+      <div class="au">Masuddar Rahaman, <b>Amol Kumar</b>, Rohini Kumari, Prasanta Kumar Roy, Krittibas Parai, Pankaj Kumar</div>
       <div class="v">Manuscript in preparation, 2026 &nbsp;·&nbsp; research project, Oct 2025 – Jan 2026</div>
-      <p class="desc">Detects forged academic certificates. Cryptography proves who issued a certificate; OCR and ML check its printed content. Separate role-based dashboards for universities, employers and authorities.</p>
+      <p class="desc">A framework to detect forged academic certificates. Threshold cryptography means no single party holds the signing key, and an adaptive risk score combines several checks to decide if a certificate is genuine. Role-based dashboards for universities, employers and authorities.</p>
       <div class="btns"><button data-abs="a2">[Details]</button></div>
       <div class="abs" id="a2">
         <p><b>System.</b> RSA digital signatures and hashing prove the issuer and detect any change. OCR and machine learning check the printed text. Built in Python and Streamlit.</p>
-        <p><b>Paper in progress.</b> The draft extends the system in two ways. First, no single party holds the signing key: the master key is split with Shamir secret sharing, so a threshold of parties must cooperate to issue. Second, the decision combines several kinds of evidence: QR-embedded data, signatures, and an OCR confidence threshold.</p>
+        <p><b>Paper in progress.</b> The draft extends the system in two ways. First, no single party holds the signing key: the master key is split with Shamir secret sharing, so a threshold of parties must cooperate to issue. Second, an adaptive risk score combines several kinds of evidence (QR-embedded data, signatures, and OCR confidence) to decide whether a certificate is accepted.</p>
       </div>
     </div>
   </div>
@@ -391,6 +405,31 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     </div>
   </div>
 
+  <div class="entry hl">
+    <div class="thumb svg" aria-hidden="true">
+      <svg viewBox="0 0 180 124"><rect width="180" height="124" fill="#f7f7f7"/><rect x="12" y="12" width="156" height="100" rx="4" fill="#fff" stroke="#222"/><g font-family="Lato,Arial" font-size="8.5" fill="#222"><text x="20" y="27" font-weight="700">New company</text></g><g fill="#1772d0"><circle cx="26" cy="42" r="6"/><circle cx="56" cy="42" r="6"/></g><circle cx="86" cy="42" r="6" fill="#fff" stroke="#1772d0" stroke-width="1.5"/><circle cx="116" cy="42" r="6" fill="#fff" stroke="#aaa"/><path d="M32 42 H50 M62 42 H80" stroke="#1772d0" stroke-width="1.5"/><path d="M92 42 H110" stroke="#aaa" stroke-width="1.5"/><g font-family="Lato,Arial" font-size="6.5" fill="#666" text-anchor="middle"><text x="26" y="57">Firm</text><text x="56" y="57">Directors</text><text x="86" y="57">Owners</text><text x="116" y="57">KYC</text></g><rect x="20" y="66" width="100" height="7" rx="2" fill="#e5e5e5"/><rect x="20" y="78" width="80" height="7" rx="2" fill="#e5e5e5"/><rect x="20" y="92" width="34" height="12" rx="2" fill="#1772d0"/><rect x="128" y="70" width="32" height="34" rx="3" fill="#fff8e6" stroke="#f09228"/><text x="144" y="91" font-family="Lato,Arial" font-size="8" text-anchor="middle" fill="#b36b00">S3</text></svg>
+    </div>
+    <div>
+      <span class="t">NumiDoc — Company Incorporation Onboarding (Numisora SaaS)</span>
+      <div class="au">Client: <b>Numisora</b>, corporate services, Singapore &nbsp;·&nbsp; built at Algoritmo Lab</div>
+      <div class="v">In production, 2026 &nbsp;<span class="note">React · NestJS · Postgres · AWS S3</span></div>
+      <p class="desc">A SaaS app that takes a new Singapore company from first details to ready documents. It replaced a manual Excel process with a guided online form, uses NumisFin single sign-on and plan-based access, and creates documents automatically through Make.com.</p>
+      <div class="btns"><button data-abs="p2">[Details]</button></div>
+      <div class="abs" id="p2">
+        <ul>
+          <li><b>Onboarding form:</b> multi-step React form for company details, directors, shareholders and CDD/KYC checks (PEP, source of wealth, source of funds).</li>
+          <li><b>Two dashboards:</b> admins see all companies; clients see only their own.</li>
+          <li><b>Backend:</b> moved from direct Supabase calls in the browser to a NestJS API with its own Postgres schema.</li>
+          <li><b>Files:</b> moved uploads from Supabase Storage to AWS S3, organised by firm and company; old files still open.</li>
+          <li><b>Automation:</b> Make.com webhooks create documents automatically, protected with a shared secret.</li>
+          <li><b>Plans:</b> trial vs paid firms, download gating, company limits and a trial banner, using the NumisFin access API.</li>
+          <li><b>Migration and safety:</b> migrated live client data with a script that runs as a dry-run by default; deployed on Railway with startup guards that block unsafe production settings.</li>
+        </ul>
+        <p>React · Vite · NestJS · TypeScript · Supabase/Postgres · AWS S3 · Make.com · Railway</p>
+      </div>
+    </div>
+  </div>
+
   <div class="entry">
     <div class="thumb svg" aria-hidden="true">
       <svg viewBox="0 0 180 124"><rect width="180" height="124" fill="#f7f7f7"/><rect x="14" y="14" width="152" height="96" rx="4" fill="#fff" stroke="#222"/><path d="M14 30 H166" stroke="#222"/><g fill="#ccc"><circle cx="22" cy="22" r="2.5"/><circle cx="30" cy="22" r="2.5"/><circle cx="38" cy="22" r="2.5"/></g><rect x="24" y="40" width="70" height="10" fill="#2e7d32" opacity=".8"/><rect x="24" y="56" width="110" height="5" fill="#ccc"/><rect x="24" y="66" width="96" height="5" fill="#ccc"/><rect x="24" y="84" width="40" height="14" rx="2" fill="#1772d0"/><text x="104" y="96" font-size="10" fill="#666" font-family="Lato,Arial">ESG</text></svg>
@@ -406,7 +445,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <!-- ===== EXPERIENCE ===== -->
   <h2 id="experience">Experience</h2>
   <ul class="plain">
-    <li><span class="when">Mar 2026 – present</span><b>Algoritmo Lab</b>, Remote<br><span class="role">Full Stack Developer Intern. Built Proc Desk for RAAH Group and the Sustanix platform; delivered two web products in under 8 months.</span></li>
+    <li><span class="when">Mar 2026 – present</span><b>Algoritmo Lab</b>, Remote<br><span class="role">Full Stack Developer Intern. Built Proc Desk for RAAH Group, NumiDoc for Numisora, and the Sustanix platform.</span></li>
   </ul>
 
   <h2 id="education">Education</h2>
@@ -420,10 +459,10 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <h2 id="awards">Awards &amp; honors</h2>
   <ul class="awards">
     <li><span class="y">2026</span><span><b>2nd Runner-up</b>, SIT Ideathon 4.0 (Team TrustVitals)</span></li>
-    <li><span class="y">2025</span><span><b>Top 10 Finalist</b>, National CyberShield Hackathon 2025, among 1,400+ teams (final round at MANIT Bhopal)</span></li>
-    <li><span class="y">2025</span><span><b>Certificate of Recognition</b>, Head of CSE Department, SIT, for the Computer Engineers’ Society 2024–25 session</span></li>
     <li><span class="y">2026</span><span><b>Winner</b>, Smart India Hackathon 2026, internal round, SIT</span></li>
+    <li><span class="y">2025</span><span><b>Top 10 Finalist</b>, National CyberShield Hackathon 2025, among 1,400+ teams (final round at MANIT Bhopal)</span></li>
     <li><span class="y">2025</span><span><b>Winner</b>, Smart India Hackathon 2025, internal round, SIT</span></li>
+    <li><span class="y">2025</span><span><b>Certificate of Recognition</b>, Head of CSE Department, SIT, for the Computer Engineers’ Society 2024–25 session</span></li>
   </ul>
 
   <h2 id="service">Service &amp; leadership</h2>
@@ -448,33 +487,37 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <h2 id="skills">Skills</h2>
   <ul class="dot">
     <li><b>Languages:</b> Python, Java, JavaScript, C, SQL</li>
-    <li><b>Backend &amp; APIs:</b> REST APIs, Webhooks, Node.js, Express.js, Microsoft Graph API, Claude API</li>
+    <li><b>Backend &amp; APIs:</b> NestJS, Node.js, Express.js, TypeScript, REST APIs, Webhooks, Microsoft Graph API, Claude API</li>
     <li><b>Frontend:</b> React.js, Next.js</li>
-    <li><b>Data:</b> PostgreSQL, MongoDB, Supabase (Auth, Storage, Row Level Security)</li>
+    <li><b>Data &amp; Cloud:</b> PostgreSQL, MongoDB, Supabase (Auth, Storage, Row Level Security), AWS S3</li>
     <li><b>AI &amp; ML:</b> LLM integration, prompt engineering, RAG, MCP, AI agents, Make.com, n8n, TensorFlow, Keras, Scikit-learn, OpenCV, OCR</li>
     <li><b>Security:</b> RSA, SHA-256, digital signatures, secret sharing, input validation</li>
-    <li><b>Tools:</b> Git, GitHub, Vercel, Render, Railway, Azure Static Web Apps, VS Code, IntelliJ, LaTeX</li>
+    <li><b>Research tools:</b> ns-3, AVISPA, LaTeX</li>
+    <li><b>Tools:</b> Git, GitHub, Vercel, Render, Railway, Azure Static Web Apps, VS Code, IntelliJ</li>
   </ul>
 
   <!-- ===== GALLERY ===== -->
   <h2 id="gallery">Memories</h2>
   <p class="gal-note">Competitions, workshops and events. Click a photo to enlarge.</p>
   <div class="gal">
-    <button data-lb="assets/img/cybershield-final.jpg" data-cap="National CyberShield Hackathon 2025, final round, MANIT Bhopal."><img src="assets/img/cybershield-final.jpg" alt="Final-round presentation at MANIT Bhopal" loading="lazy"></button>
-    <button data-lb="assets/img/cybershield-idea.jpg" data-cap="Explaining the APK verification idea to the jury."><img src="assets/img/cybershield-idea.jpg" alt="Presenting the idea slide" loading="lazy"></button>
-    <button data-lb="assets/img/manit-team.jpg" data-cap="The team at MANIT Bhopal."><img src="assets/img/manit-team.jpg" alt="Team at MANIT Bhopal" loading="lazy"></button>
-    <button data-lb="assets/img/manit-selfie.jpg" data-cap="In front of the main building, MANIT Bhopal."><img src="assets/img/manit-selfie.jpg" alt="Team selfie at MANIT Bhopal" loading="lazy"></button>
-    <button data-lb="assets/img/cybershield-judges.jpg" data-cap="A teammate discusses the prototype with the evaluators."><img src="assets/img/cybershield-judges.jpg" alt="Teammate with evaluators" loading="lazy"></button>
-    <button data-lb="assets/img/ideathon-team.jpg" data-cap="Team TrustVitals, 2nd Runner-up at SIT Ideathon 4.0 (January 2026)."><img src="assets/img/ideathon-team.jpg" alt="Team TrustVitals with trophy" loading="lazy"></button>
-    <button data-lb="assets/img/ideathon-award.jpg" data-cap="Receiving the award at SIT Ideathon 4.0."><img src="assets/img/ideathon-award.jpg" alt="Receiving the Ideathon award" loading="lazy"></button>
-    <button data-lb="assets/img/sih-award.jpg" data-cap="Smart India Hackathon internal round, winner’s award."><img src="assets/img/sih-award.jpg" alt="Receiving the SIH internal round award" loading="lazy"></button>
-    <button data-lb="assets/img/sih-present.jpg" data-cap="Presenting the technical approach at the SIH internal round."><img src="assets/img/sih-present.jpg" alt="Presenting the technical approach" loading="lazy"></button>
-    <button data-lb="assets/img/ligo-team.jpg" data-cap="Workshop on Gravitational Waves &amp; LIGO-India, February 2026."><img src="assets/img/ligo-team.jpg" alt="Participants at the LIGO-India workshop" loading="lazy"></button>
-    <button data-lb="assets/img/ligo-certificate.jpg" data-cap="Certificate of participation, LIGO-India workshop."><img src="assets/img/ligo-certificate.jpg" alt="LIGO-India workshop certificate" loading="lazy"></button>
-    <button data-lb="assets/img/aws-wall.jpg" data-cap="AWS Builder Center: Future Builders Connect, Kolkata, October 2026."><img src="assets/img/aws-wall.jpg" alt="At the AWS Future Builders Connect backdrop" loading="lazy"></button>
-    <button data-lb="assets/img/aws-connect.jpg" data-cap="With the Future Builders Connect passport."><img src="assets/img/aws-connect.jpg" alt="Holding the event passport" loading="lazy"></button>
-    <button data-lb="assets/img/ces-recognition.jpg" data-cap="Certificate of Recognition from the Head of the CSE Department, June 2025."><img src="assets/img/ces-recognition.jpg" alt="Receiving the certificate of recognition" loading="lazy"></button>
-    <button data-lb="assets/img/hackverse.jpg" data-cap="SIT HackVerse, April 2025, presented by the Computer Engineers’ Society."><img src="assets/img/hackverse.jpg" alt="At the SIT HackVerse banner" loading="lazy"></button>
+    <button data-lb="assets/img/cybershield-final.jpg" data-cap="National CyberShield Hackathon 2025, final round, MANIT Bhopal."><img src="assets/img/cybershield-final.jpg" alt="Final-round presentation at MANIT Bhopal" loading="lazy"><span class="gl">CyberShield 2025 · Final round, MANIT Bhopal</span></button>
+    <button data-lb="assets/img/cybershield-idea.jpg" data-cap="Explaining the APK verification idea to the jury."><img src="assets/img/cybershield-idea.jpg" alt="Presenting the idea slide" loading="lazy"><span class="gl">CyberShield 2025 · Pitch to the jury</span></button>
+    <button data-lb="assets/img/manit-team.jpg" data-cap="The team at MANIT Bhopal."><img src="assets/img/manit-team.jpg" alt="Team at MANIT Bhopal" loading="lazy"><span class="gl">CyberShield 2025 · Team at MANIT</span></button>
+    <button data-lb="assets/img/manit-selfie.jpg" data-cap="In front of the main building, MANIT Bhopal."><img src="assets/img/manit-selfie.jpg" alt="Team selfie at MANIT Bhopal" loading="lazy"><span class="gl">CyberShield 2025 · MANIT Bhopal</span></button>
+    <button data-lb="assets/img/cybershield-judges.jpg" data-cap="A teammate discusses the prototype with the evaluators."><img src="assets/img/cybershield-judges.jpg" alt="Teammate with evaluators" loading="lazy"><span class="gl">CyberShield 2025 · Jury review</span></button>
+    <button data-lb="assets/img/ideathon-team.jpg" data-cap="Team TrustVitals, 2nd Runner-up at SIT Ideathon 4.0 (January 2026)."><img src="assets/img/ideathon-team.jpg" alt="Team TrustVitals with trophy" loading="lazy"><span class="gl">SIT Ideathon 4.0 · 2nd Runner-up</span></button>
+    <button data-lb="assets/img/ideathon-award.jpg" data-cap="Receiving the award at SIT Ideathon 4.0."><img src="assets/img/ideathon-award.jpg" alt="Receiving the Ideathon award" loading="lazy"><span class="gl">SIT Ideathon 4.0 · Award</span></button>
+    <button data-lb="assets/img/sih-award.jpg" data-cap="Smart India Hackathon internal round, winner’s award."><img src="assets/img/sih-award.jpg" alt="Receiving the SIH internal round award" loading="lazy"><span class="gl">Smart India Hackathon · Winner</span></button>
+    <button data-lb="assets/img/sih-present.jpg" data-cap="Presenting the technical approach at the SIH internal round."><img src="assets/img/sih-present.jpg" alt="Presenting the technical approach" loading="lazy"><span class="gl">Smart India Hackathon · Pitch</span></button>
+    <button data-lb="assets/img/ligo-team.jpg" data-cap="Workshop on Gravitational Waves &amp; LIGO-India, February 2026."><img src="assets/img/ligo-team.jpg" alt="Participants at the LIGO-India workshop" loading="lazy"><span class="gl">LIGO-India Workshop · Feb 2026</span></button>
+    <button data-lb="assets/img/ligo-certificate.jpg" data-cap="Certificate of participation, LIGO-India workshop."><img src="assets/img/ligo-certificate.jpg" alt="LIGO-India workshop certificate" loading="lazy"><span class="gl">LIGO-India Workshop · Certificate</span></button>
+    <button data-lb="assets/img/aws-wall.jpg" data-cap="AWS Builder Center: Future Builders Connect, Kolkata, October 2026."><img src="assets/img/aws-wall.jpg" alt="At the AWS Future Builders Connect backdrop" loading="lazy"><span class="gl">AWS Future Builders · Oct 2026</span></button>
+    <button data-lb="assets/img/aws-connect.jpg" data-cap="With the Future Builders Connect passport."><img src="assets/img/aws-connect.jpg" alt="Holding the event passport" loading="lazy"><span class="gl">AWS Future Builders · Kolkata</span></button>
+    <button data-lb="assets/img/ces-recognition.jpg" data-cap="Certificate of Recognition from the Head of the CSE Department, June 2025."><img src="assets/img/ces-recognition.jpg" alt="Receiving the certificate of recognition" loading="lazy"><span class="gl">CES · HoD Recognition, 2025</span></button>
+    <button data-lb="assets/img/hackverse.jpg" data-cap="SIT HackVerse, April 2025, presented by the Computer Engineers’ Society."><img src="assets/img/hackverse.jpg" alt="At the SIT HackVerse banner" loading="lazy"><span class="gl">SIT HackVerse · Apr 2025</span></button>
+    <button data-lb="assets/img/ideathon-certificate.jpg" data-cap="Receiving a certificate on stage at SIT Ideathon 4.0."><img src="assets/img/ideathon-certificate.jpg" alt="Holding a certificate on stage at SIT Ideathon 4.0" loading="lazy"><span class="gl">SIT Ideathon 4.0 · Certificate</span></button>
+    <button data-lb="assets/img/cybershield-team-manit.jpg" data-cap="The CyberShield 2025 team outside the CSE Department, MANIT Bhopal."><img src="assets/img/cybershield-team-manit.jpg" alt="Team of five outside the CSE Department at MANIT Bhopal" loading="lazy"><span class="gl">CyberShield 2025 · MANIT CSE Dept.</span></button>
+    <button data-lb="assets/img/ictdsc-2024.jpg" data-cap="ICTDsC 2024 at Siliguri Institute of Technology."><img src="assets/img/ictdsc-2024.jpg" alt="Group photo at ICTDsC 2024, Siliguri Institute of Technology" loading="lazy"><span class="gl">ICTDsC 2024 · SIT</span></button>
   </div>
 </main>
 
@@ -482,6 +525,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <span>© <span id="yr">2026</span> Amol Kumar</span>
   <span>Last updated: December 2026</span>
 </footer>
+
+<a class="visits" href="https://hits.sh/amol9934.github.io/portfolio/" target="_blank" rel="noopener" title="Page views (counted by hits.sh)"><span>views</span><img src="https://hits.sh/amol9934.github.io/portfolio.svg?label=%20&amp;color=1772d0&amp;labelColor=1772d0" alt="page view count" loading="lazy" referrerpolicy="no-referrer"></a>
 
 <dialog id="lb" aria-label="Photo viewer">
   <div class="lb-in">
@@ -495,6 +540,17 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 
 <script>
 (function(){
+  // dark / light toggle
+  const tb = document.getElementById('theme-btn');
+  const setIcon = () => { const d = document.documentElement.getAttribute('data-theme') === 'dark'; tb.innerHTML = d ? '&#9728;' : '&#9790;'; tb.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); };
+  tb.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+    setIcon();
+  });
+  setIcon();
+
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // [Details] toggles
@@ -556,7 +612,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     canvas.addEventListener('pointermove', e => { if(!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * .006; pitch = Math.max(.12, Math.min(1.4, drag.pitch + (e.clientY - drag.y) * .005)); });
     const end = () => { drag = null; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
     let visible = false, raf = 0, last = 0, tick = null;
-    function loop(t){ raf = 0; if(!visible) return; const dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t; if(tick) tick(dt); render(); raf = requestAnimationFrame(loop); }
+    function loop(t){ raf = 0; if(!visible) return; const dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t; if(tick){ try { tick(dt); } catch(e){ console.error(e); } } render(); raf = requestAnimationFrame(loop); }
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible && !raf){ last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(host);
     addEventListener('resize', size); size();
     return {scene, label, render, onTick(f){ tick = f; }, resetView(){ yaw = o.yaw; pitch = o.pitch; }};
@@ -684,18 +740,18 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
         tNorm += dt; tAtt += dt;
         if(tNorm > .35){ tNorm = 0;
           const pool = act.filter(c => !c.att), c = pool[Math.floor(Math.random()*pool.length)];
-          if(opt.v2i && c.rsu) send(c, c.rsu, GREEN, () => verify(c.rsu, true));
+          if(opt.v2i && c.rsu){ const r = c.rsu; send(c, r, GREEN, () => verify(r, true)); }
           else if(opt.v2v && c.nbrs.length){
             const nb = c.nbrs.find(x => x.rsu && !x.att) || c.nbrs.find(x => !x.att);
-            if(nb) send(c, nb, BLUE, () => { stats.relay++; if(opt.v2i && nb.rsu) send(nb, nb.rsu, GREEN, () => verify(nb.rsu, true)); });
+            if(nb) send(c, nb, BLUE, () => { stats.relay++; const r = nb.rsu; if(opt.v2i && r) send(nb, r, GREEN, () => verify(r, true)); });
           }
         }
         if(opt.att && tAtt > 1.1){ tAtt = 0; stats.fake++;
           ghostT = 1.2; ghost.g.visible = true; ghostLab.on = true;
           ghost.g.position.set(attacker.pos.x + 4, 0, attacker.pos.z + 3); ghost.g.rotation.y = attacker.g.rotation.y;
           ghostLab.pos.set(ghost.g.position.x, 2.1, ghost.g.position.z);
-          if(opt.v2i && attacker.rsu) send(attacker, attacker.rsu, RED, () => verify(attacker.rsu, false));
-          if(opt.v2v) attacker.nbrs.filter(x => !x.att).slice(0,2).forEach(nb => send(attacker, nb, RED, () => { if(opt.v2i && nb.rsu) send(nb, nb.rsu, RED, () => verify(nb.rsu, false)); }));
+          if(opt.v2i && attacker.rsu){ const r = attacker.rsu; send(attacker, r, RED, () => verify(r, false)); }
+          if(opt.v2v) attacker.nbrs.filter(x => !x.att).slice(0,2).forEach(nb => send(attacker, nb, RED, () => { const r = nb.rsu; if(opt.v2i && r) send(nb, r, RED, () => verify(r, false)); }));
         }
       }
       if(ghostT > 0){ ghostT -= dt0; if(ghostT <= 0){ ghost.g.visible = false; ghostLab.on = false; } }
