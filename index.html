@@ -60,7 +60,9 @@ h2 small{font-size:14px;font-weight:400;color:var(--faint);margin-left:8px}
 .news .d{font-weight:700;color:var(--text);white-space:nowrap}
 
 /* entries (research + projects) */
-.entry{display:grid;grid-template-columns:180px 1fr;gap:22px;padding:18px 10px;margin:0 -10px;border-radius:6px}
+.entry{display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px;padding:18px 10px;margin:0 -10px;border-radius:6px}
+.entry>*,.intro>*,.news li>*,.org>*{min-width:0}
+.entry,.intro p,.news li{overflow-wrap:anywhere}
 .org{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
 .org-logo{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);padding:4px;object-fit:contain}
 .thumb{width:180px;height:124px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg-soft);cursor:zoom-in;padding:0;display:block}
@@ -181,12 +183,25 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   .nav ul{gap:14px}.nav ul li.hide-sm{display:none}
   .intro{grid-template-columns:1fr;gap:22px}
   .portrait{order:-1;max-width:190px;margin:0 auto}
-  .intro h1{font-size:32px;text-align:center}.sub{text-align:center}
+  .intro h1{font-size:32px;text-align:center}.intro .sub{text-align:center}
+  main{padding:28px 16px 32px}
+  .nav-in{padding:0 16px}
+  .entry{margin:0;padding:14px 0}
+  table.sz{display:block;overflow-x:auto}
+  footer{padding:18px 16px 32px}
   .intro p{text-align:left}
   .entry{grid-template-columns:1fr;gap:12px}
   .thumb{width:100%;height:180px}
   .news li{grid-template-columns:1fr;gap:0}
   ul.plain .when{float:none;display:block;margin:0}
+}
+@media(max-width:430px){
+  .nav .home span{display:none}
+  .nav-r{gap:10px}
+  .nav ul{gap:10px}
+  .nav ul a{font-size:14px}
+  .intro h1{font-size:28px}
+  .visits{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
